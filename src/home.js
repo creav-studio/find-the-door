@@ -1,0 +1,7 @@
+// 이름을 적으면: 목록에 있는 가게는 바로 고르게 하고, 없는 가게도 한글이면 카메라로 찾는다.
+import {roman} from './roman.js';import {open as find} from './find.js';
+const $=i=>document.getElementById(i),I=$('name'),cap=s=>s[0].toUpperCase()+s.slice(1),nz=s=>s.toLowerCase().replace(/[^a-z0-9가-힣]/g,'');
+const A=JSON.parse($('all').textContent).flatMap(([slug,kind,en,signs])=>signs.map(s=>({s,en,r:cap(roman(s)),k:nz(s)+' '+nz(roman(s)),u:`${slug}/${kind}/#${encodeURIComponent(s)}`})));
+const kr=()=>/[가-힣]/.test(I.value),say=t=>$('tip').textContent=t,TIP=$('tip').textContent;
+I.oninput=()=>{const q=nz(I.value),W=I.value.split(/\s+/).map(nz).filter(Boolean);say(TIP);$('hits').replaceChildren(...(q.length<(kr()?1:2)?[]:A.map(x=>[x.k.split(' ').some(k=>k.startsWith(q))?0:q.length>2&&(x.k.includes(q)||W.length>1&&W.every(w=>x.k.includes(w)))?1:2,x]).filter(v=>v[0]<2).sort((a,b)=>a[0]-b[0]||a[1].k.length-b[1].k.length).slice(0,5).map(v=>v[1])).map(x=>{const l=document.createElement('li'),a=document.createElement('a'),b=document.createElement('strong'),c=document.createElement('span');a.href=x.u;b.lang='ko';b.textContent=x.s;c.textContent=`${x.r}, ${x.en}`;a.append(b,c);l.append(a);return l}))};
+$('go').onsubmit=e=>{e.preventDefault();const s=I.value.replace(/[^가-힣A-Za-z0-9 ]/g,'').trim();if(!kr()||nz(s).length<2){say($('hits').children.length?'Pick it from the list above.':'We need the Korean spelling to read the sign. Copy it from your map app or booking.');return}I.blur();find({sign:s},[],true)};

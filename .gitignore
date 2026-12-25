@@ -1,0 +1,7 @@
+site/
+node_modules/
+collect/raw/
+collect/joined.json
+shops.json
+.env*
+.DS_Store

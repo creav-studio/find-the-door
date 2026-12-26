@@ -1,39 +1,42 @@
-"""AI 답변이 가게 이름을 알려 줄 때 읽는 법(영문)과 도로명 주소를 함께 주는지 센다. 이번 주 답변 전문(responses)만 쓴다."""
-import json,glob,re,random,sys
-import importlib.util as u
-s=open('join.py').read().replace('\nmain()\n','\n');J={};exec(compile(s,'잇기','exec'),J)
-T=N=L=A=0;ans_l=ans_a=0;ex=[];no=0;sm=[];cat={};one={}
-for f in sorted(glob.glob('raw/places-*.json')):
-    d=json.load(open(f));k='cafes' if 'cafes' in f else 'food'
-    for r in d['responses']:
-        t=r['response_text'] or ''
-        if not t: continue
-        T+=1;al=aa=0;es=r['entities'];core=lambda n:re.sub(r'\s*\(.*?\)','',n).strip()
-        pos={}
-        for e in es:
-            c=core(e['name']);q=[c,*re.findall(r'\((.*?)\)',e['name'])]
-            m=next((m for x in q if x and re.search('[가-힣]',x) for m in [re.search(re.escape(x),t)] if m),None)
-            if m: pos[e['id']]=(m.start(),m.end(),e['name'])
-            else: no+=1
-        P=sorted(pos.values())
-        for i,(a,b,n) in enumerate(P):
-            end=min(P[i+1][0] if i+1<len(P) else len(t),b+450)
-            N+=1
-            # 이름 바로 앞뒤 괄호·병기로 라틴 글자 3자 이상
-            near=t[max(0,a-40):a].split('\n')[-1]+'§'+t[b:b+45].split('\n')[0]
-            la=bool(re.search(r'§[^가-힣A-Za-z]{0,4}\(?[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ&\'. ]{2,}',near) or re.search(r'[A-Za-zÀ-ÿ]{3,}[A-Za-z .&\']*\s?\($|[A-Za-z]{3,}\s?\(§',near.split('§')[0]))
-            ad=bool(J['road'](t[b:end]))
-            L+=la;A+=ad;al|=la;aa|=ad;sm.append((la,ad,n,t[max(0,a-25):b+60].replace('\n','⏎')))
-        ans_l+=al;ans_a+=aa
-    C=d['cells_4w']['cells'];by={}
-    for c in C:
-        if c['mentions']: by.setdefault(c['entity_id'],set()).add(c['model_id'])
-    for v in by.values(): one[len(v)]=one.get(len(v),0)+1
-print('답변',T,'이름 언급',N,'본문에서 못 찾은 이름',no)
-print('영문 병기',L,f'{L/N:.1%}','한 번이라도 있는 답변',ans_l,f'{ans_l/T:.1%}')
-print('도로명 주소',A,f'{A/N:.1%}','한 번이라도 있는 답변',ans_a,f'{ans_a/T:.1%}')
-tot=sum(one.values());print('4주 동안 이름을 낸 AI 서비스 수별 가게',dict(sorted(one.items())),tot,f'한 곳만 {one[1]/tot:.1%}')
-random.seed(int(sys.argv[1]) if len(sys.argv)>1 else 1)
-for want in((1,None),(0,None),(None,1),(None,0)):
-    x=[s for s in sm if (want[0] is None or s[0]==want[0]) and (want[1] is None or s[1]==want[1])];print('\n==',want,len(x))
-    for s in random.sample(x,min(14,len(x))): print(' ',s[2],'|',s[3])
+"""보관한 모든 주의 답변에서 화면에 적을 사실을 센다 → ../src/fact.json
+1) AI 가 가게 간판을 말한 횟수  2) 1층이 아닌 가게  3) 주소가 하나뿐인 가게를 다른 동네에 추천한 경우"""
+import json,re,pathlib,collections
+from join import F,AREA,WEEKS,nz
+from pages import core
+IDIOM=re.compile(r'(?:의|대표) 간판|간판 ?(?:메뉴|스타|요리)') # "K푸드의 간판"처럼 대표라는 뜻
+NONE=re.compile(r'간판(?:이|은|도)? ?(?:거의 ?)?없')
+# 화면에 보일 문장. 원문에 그대로 있을 때만 쓴다: 이름, 원문, 영어
+SHOW=[('호텔수선화','간판이 거의 없는 오래된 건물의 4층','Fourth floor of an old building with hardly any sign'),('템플오브템포','간판 없이 문에 로고만 있는 독특한 곳','No sign, only a logo on the door'),('커피사','간판 없이 골목 안쪽 입구를 찾아 들어가야 해서','No sign, you have to find the way in down an alley')]
+def main():
+    names=answers=0;sign=[];show={};where=collections.defaultdict(dict)
+    for w in WEEKS:
+        for f in sorted(pathlib.Path(w).glob('*.json')):
+            for r in json.loads(f.read_text())['responses']:
+                t=r['response_text'] or ''
+                if not t: continue
+                answers+=1;names+=len(r['entities']);week=w[-10:]
+                for e in r['entities']: where[core(e['name'])][f.stem]=week
+                for line in t.split('\n'):
+                    s=IDIOM.sub('',line)
+                    if '간판' in s and any(nz(core(e['name'])) and nz(core(e['name'])) in nz(t) for e in r['entities']): sign.append((week,f.stem,line.strip()))
+                for n,q,en in SHOW:
+                    if q in t: show[n]=dict(name=n,quote=q,en=en,q=f.stem,week=week)
+    # 동네 전체를 말한 문장("을지로 특성상 간판이 작거나")은 가게 간판이 아니다
+    place=[x for x in sign if '특성상' not in x[2]];none=[x for x in place if NONE.search(x[2])]
+    reg=collections.defaultdict(set)
+    for r in json.load(open(F)): reg[nz(r[1])].add(r[7])
+    away=[]
+    for n,v in where.items():
+        a=reg.get(nz(n),set())
+        if len(a)!=1: continue
+        a=next(iter(a));out=[k for k in v if not(a.startswith(AREA[k.split('--')[1]][0]) and f" {AREA[k.split('--')[1]][1]}" in ' '+a[:22])]
+        home=[k for k in v if k not in out]
+        if home and len(out)>1: away.append((len(out),n,a,home[0],sorted(out,key=lambda k:a.startswith(AREA[k.split('--')[1]][0]))))
+    away.sort(reverse=True);_,n,a,home,out=away[0]
+    P=[q for p in json.load(open('../src/pages.json')) for q in p['places']];seen={(q['sign'],q['addr']):q for q in P}.values()
+    d=dict(sign=dict(names=names,answers=answers,weeks=len(WEEKS),**{'from':WEEKS[0][-10:]},to=WEEKS[-1][-10:],n=len(place),none=len(none),show=list(show.values())),
+        up=dict(known=sum(q['known'] for q in seen),up=sum(bool(q['floor']) for q in seen)),
+        away=dict(name=n,addr=a,home=home,places=[dict(q=k,week=where[n][k]) for k in out]))
+    json.dump(d,open('../src/fact.json','w'),ensure_ascii=False,indent=1)
+    print(json.dumps(d,ensure_ascii=False));print('간판 문장');[print(' ',*x) for x in sign];print('엇갈린 가게',away[:4])
+if __name__=='__main__': main()

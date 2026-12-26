@@ -25,7 +25,7 @@ const typed=()=>I.value.replace(/[^가-힣A-Za-z0-9 ]/g,'').trim();
 I.oninput=()=>{say(TIP);const m=match(I.value),s=typed();
   if(m.length)light(m[0]);else if(kr(s)&&nz(s).length>1)light({s,floor:''});else if(nz(s).length>2)say('Not on our list in English. Paste the Korean name from your map app or booking.');
   $('hits').replaceChildren(...(m.length>1?m.slice(1):[]).map(x=>{const b=el('button',{type:'button',onclick:()=>{light(x);$('hits').replaceChildren()}},ko('strong',x.s),el('span',{textContent:`${name(x.s)}, ${x.en}`}));return el('li',{},b)}))};
-const want=x=>({sign:x.s,floor:x.floor,said:x.said,of:x.of,src:x.src});
+const want=x=>({sign:x.s,floor:x.floor,said:x.said,of:x.of,src:x.src,when:day(week)});
 const go=()=>{I.blur();find(want(now),WALL.map(b=>b.dataset.s),true)};
 $('go').onsubmit=e=>{e.preventDefault();const s=typed();if(s&&!match(I.value).length&&!(kr(s)&&nz(s).length>1)){say('We need the Korean spelling to read the sign. Paste it from your map app or booking.');return}go()};
 $('find').onclick=go;$('practice').onclick=()=>find(want(now),WALL.map(b=>b.dataset.s),'drawn');

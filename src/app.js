@@ -10,7 +10,7 @@ function show(n,move){i=n;const p=P[n];if(rows.length){rows[n].append($('panel')
   if(move)rows[n].scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 rows.forEach((r,n)=>r.firstElementChild.onclick=()=>show(n,true));addEventListener('resize',fit);
 const others=()=>[...P.map(p=>p.sign),...(D.near||[]),...P[i].decoy];
-const want=p=>({...p,of:D.of,src:D.src});
+const want=p=>({...p,of:D.of,src:D.src,when:D.when});
 $('find').onclick=()=>find(want(P[i]),others(),true);
 $('save').onclick=()=>{const s=P[i].sign;doors.has(s)?doors.drop(s):doors.save({s,at:Date.now()});mark()};
 addEventListener('door-found',e=>{doors.save({...e.detail,found:Date.now()});mark()});

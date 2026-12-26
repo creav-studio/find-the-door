@@ -18,7 +18,7 @@ async function check(im){const B=await look(im);return{B,hit:B.find(b=>isIt(b.re
 function tell(im,h){const m=Math.min(h.w,h.h)*.12,k=Math.min(1,280/(h.w+2*m)),c=document.createElement('canvas');c.width=(h.w+2*m)*k;c.height=(h.h+2*m)*k;c.getContext('2d').drawImage(im,h.x-m,h.y-m,h.w+2*m,h.h+2*m,0,0,c.width,c.height);dispatchEvent(new CustomEvent('door-found',{detail:{s:P.sign,pic:c.toDataURL('image/jpeg',.72)}}))}
 const found=()=>`This one is ${name(P.sign)}. ${lookUp(P.floor)}`.trim();
 // 찾은 가게가 AI 답변에 몇 번 나왔는지, 근거가 된 GenRank.com 질문과 함께 보여 준다
-const named=()=>{if(!P.of)return;L.hidden=false;L.firstChild.href=P.src;L.firstChild.textContent=`Named in ${P.said} of ${P.of} AI answers on GenRank.com`};
+const named=()=>{if(!P.of)return;L.hidden=false;L.firstChild.href=P.src;L.firstChild.textContent=`Named in ${P.said} of ${P.of} AI answers on GenRank.com, ${P.when}`};
 const word=n=>n===1?'1 sign':n+' signs';
 async function ready(id){say('Getting the sign reader, 30 MB, once.');const slow=setTimeout(()=>{late=true},15000);let late=false;try{await load(n=>{if(id===run)say(late?`Slow connection, ${n}% so far. Keep this open. You only need it once.`:`Getting the sign reader, ${n}%.`)})}finally{clearTimeout(slow)}}
 const fail=e=>{say(e?.message==='download'?'The sign reader did not download. Check your connection and try again.':'This browser could not run the sign reader. Try Chrome or Safari, up to date.');btn(['Try again',()=>open(P,O)],CLOSE)};

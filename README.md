@@ -5,7 +5,9 @@
 - 사용: https://door.creav.kr (설치와 가입 없음, 휴대폰 브라우저)
 - 데이터 출처: GenRank.com
 
-![휴대폰 화면 다섯 장: 간판 벽, 카메라로 찾은 간판, 저장한 가게, 연습 그림과 층 안내, 가게 화면](docs/phone.png)
+![휴대폰 화면 다섯 장: 간판 벽, 실제 거리 사진에서 찾은 봉봉방앗간, 찾은 간판이 남은 목록, 연습 그림과 층 안내, 가게 화면](docs/phone.png)
+
+두 번째 화면이 핵심 결과입니다. GenRank.com의 [강릉 카페 답변](https://www.genrank.com/ko-kr/q/places-cafes--gangneung) 26개 중 3개에 나온 "봉봉방앗간"을 실제 거리 사진에서 읽고, 그 간판만 켰습니다. https://door.creav.kr 의 "Run it on this photo yourself" 단추로 누구나 같은 사진을 자기 브라우저에서 다시 읽혀 볼 수 있습니다.
 
 ## 누가 언제 쓰나
 
@@ -48,8 +50,37 @@
 - 가게 순서는 최근 4주 언급 횟수(`cells_4w`)의 합입니다. GenRank.com이 매긴 순위가 아니며 화면에도 그렇게 적었습니다.
 - 가게 이름을 소상공인시장진흥공단 상가 정보의 주소와 잇습니다. 주소가 하나로 정해지지 않는 가게는 싣지 않습니다. 434곳 중 57곳은 AI 답변에 적힌 주소와도 같았습니다.
 - AI가 여러 도시에 추천한 이름은 주소가 두 번 확인되지 않으면 뺍니다. 이번 회차에 17건을 뺐습니다.
-- 첫 화면, 지역 목록, 가게 화면의 언급 횟수 옆에 근거가 된 GenRank.com 질문 화면으로 가는 링크가 있습니다.
-- 새 회차가 9일 넘게 오지 않으면 화면에 어느 날짜 자료인지 알립니다.
+- 언급 횟수를 적은 글 자체가 근거가 된 GenRank.com 질문 화면으로 가는 링크입니다. 카메라로 간판을 찾은 결과 화면에도 같은 링크가 나옵니다.
+
+### GenRank.com으로 가는 주소
+
+| 화면 | 연결된 곳 |
+|---|---|
+| 첫 화면 "Named in 10 of 18 AI answers on GenRank.com" | https://www.genrank.com/ko-kr/q/places-dining-korean--seoul-seongdong |
+| 실제 사진 "Named in 3 of 26 AI answers on GenRank.com" | https://www.genrank.com/ko-kr/q/places-cafes--gangneung |
+| 지역 목록과 가게 화면 "This shop on GenRank.com" | 가게마다 GenRank.com의 그 가게 화면(434곳). 예: https://www.genrank.com/ko-kr/e/난포-seoul-seongdong |
+| 첫 화면 "The 34 questions behind these numbers" | 숫자를 센 질문 34개 전부 |
+
+자료 하나하나가 어느 답변에서 왔는지 방문자가 바로 확인할 수 있습니다.
+
+## 느리거나 실패할 때
+
+![상태 화면 여섯 장: 느린 확인, 확인 실패와 다시 시도, 새 회차 알림, 카메라 거부, 간판 읽기 파일 실패, 목록에 없는 이름](docs/states.png)
+
+| 상황 | 화면에 나오는 말과 다음 행동 |
+|---|---|
+| 새 회차를 확인하는 중 | Checking for a newer edition than 20 December 2026. |
+| 3초 넘게 걸림 | Still checking, the connection is slow. You can already use the names from 20 December 2026. |
+| 확인 실패 | We could not check for a newer edition. 지금 이름은 그대로 쓸 수 있고 Try again 단추가 나옵니다. |
+| 인터넷 끊김 | You are offline. 저장된 회차 날짜를 밝히고 카메라는 계속 됩니다. |
+| 새 회차가 나옴 | The edition of (날짜) is ready. Show it 단추가 나옵니다. |
+| 새 회차가 9일 넘게 늦음 | The next edition is late. 지금 회차 날짜를 밝힙니다. |
+| 간판 읽기 파일을 못 받음 | The sign reader did not download. Try again 단추가 나옵니다. |
+| 카메라가 막힘 | 사진 고르기와 연습 거리로 이어집니다. |
+| 이름이 목록에 없음 | 한글 이름을 붙여 넣으라고 알립니다. 한글이면 목록에 없어도 찾습니다. |
+| GenRank API가 응답하지 않음 | `collect/fetch.py`가 기다렸다 다시 부르고, 끝내 안 되면 지난 회차 화면을 그대로 둡니다. |
+
+그림의 2099년 날짜는 새 회차 알림을 시험하려고 넣은 것입니다. 위 상황은 인터넷 끊김까지 모두 일부러 일으켜 화면에서 확인했습니다. API 응답 없음은 화면이 아니라 자료를 받는 명령에서 처리합니다.
 
 ## 간판을 읽는 방법
 
@@ -62,6 +93,7 @@ PaddleOCR PP-OCRv5 모델을 ONNX Runtime Web으로 휴대폰 안에서 돌립�
 ### 시험 결과와 한계
 
 - 자유 이용 거리 사진 10장에서 고른 간판 이름 22개 중 19개를 찾았습니다. 이름은 만든 사람이 사진을 보고 골랐으므로 실제 성적은 더 낮을 수 있습니다.
+- 위 10장과 별도로, GenRank 답변에 나온 가게의 자유 이용 사진 한 장(봉봉방앗간)에서 비슷한 이름을 섞어 두고 찾았습니다. 첫 글자가 기둥에 가려 "*봉방앗간"으로 읽었지만 맞게 켰습니다. GenRank 목록의 가게를 실제 사진으로 확인한 것은 아직 이 한 곳입니다.
 - 사진에 없는 이름으로 100번 확인했을 때 잘못 켜진 적은 없었습니다.
 - 흘려 쓴 네온, 나무에 새긴 글씨, 영문만 있는 간판은 못 읽을 수 있습니다.
 - 카메라를 쓸 수 없으면 사진 고르기와 연습 거리(그림)로 씁니다. 연습 거리는 실제 거리가 아닙니다.
@@ -91,9 +123,22 @@ GENRANK_API_KEY=... SHOPS=shops.json BASE=https://... python3 collect/refresh.py
 ## 화면을 정한 기준
 
 - 색은 켜진 간판과 찾기 단추에만 씁니다. 나머지는 회색입니다. 도구가 하는 일이 첫 화면에서 그대로 보이게 했습니다.
-- 폭 320, 390, 1280에서 가로로 넘치는 것이 없고, 단추 높이는 44px 이상입니다.
+- 폭 320, 390, 1280에서 가로로 넘치는 것이 없고, 단추 높이는 44px 이상입니다. 아래가 그 폭에서 찍은 첫 화면과 지역 목록입니다.
+- 글자는 15, 17, 20, 28, 34px을 기본으로 쓰고 간격은 4의 배수입니다.
+- 숫자는 그림으로도 보여 줍니다. 답변 745개를 표시 745개로 그리고 간판을 말한 9개만 켰습니다. 층은 건물 모양 막대로 그렸습니다.
 - 움직임 줄이기 설정을 켜면 간판이 켜지는 움직임이 없습니다.
-- 지역 34쪽과 가게 434쪽에 각각 주소, 제목, 설명이 있습니다.
+
+![폭 320, 390, 1280의 첫 화면과 폭 320, 390의 지역 목록](docs/widths.png)
+
+## 주소마다 다른 제목과 공유 정보
+
+첫 화면, 지역 34쪽, 가게 434쪽을 합친 469쪽에 서로 다른 주소, 제목, 설명, 대표 주소(canonical), 공유 제목(og:title)이 있습니다. 공유 그림(og:image)은 지역과 종류마다 다른 35장입니다. 모두 [sitemap.xml](https://door.creav.kr/sitemap.xml)에 있습니다.
+
+| 주소 | 제목 |
+|---|---|
+| https://door.creav.kr/ | Find the Door: your phone lights up the right Korean sign |
+| https://door.creav.kr/gangneung/cafes/ | Gangneung cafes: read the Korean sign, find the door |
+| https://door.creav.kr/seongsu/korean-food/nanpo/ | Nanpo (난포), Seongsu: find the door |
 
 ## AI 사용
 
@@ -103,4 +148,5 @@ GENRANK_API_KEY=... SHOPS=shops.json BASE=https://... python3 collect/refresh.py
 
 - PaddleOCR PP-OCRv5 (Apache License 2.0), ONNX Runtime Web 1.31.1 (MIT). 전문은 `src/m/licences.txt`
 - 글꼴: Google Fonts의 Black Han Sans, Do Hyeon, Song Myung, IBM Plex Sans KR
-- 위 화면 속 거리 사진: Wikimedia Commons, CC0 ([사진 1](https://commons.wikimedia.org/wiki/File:20200806_164450_things_places_in_south_korea_IMG_9606.jpg), [사진 2](https://commons.wikimedia.org/wiki/File:2020-07-05_things_places_in_south_korea_IMG_2265.jpg))
+- 봉봉방앗간 사진: Wikimedia Commons, [최광모, 2016년, CC0](https://commons.wikimedia.org/wiki/File:2016%EB%85%84_4%EC%9B%94_%EA%B0%95%EC%9B%90%EB%8F%84_%EA%B0%95%EB%A6%89%EC%8B%9C_%EB%B4%89%EB%B4%89%EB%B0%A9%EC%95%97%EA%B0%84_DSC00109.jpg). 켜진 결과 그림(`src/real-lit.jpg`)은 이 도구가 그린 그대로입니다.
+- 시험과 화면 그림에 쓴 다른 거리 사진: Wikimedia Commons, CC0 ([사진 1](https://commons.wikimedia.org/wiki/File:20200806_164450_things_places_in_south_korea_IMG_9606.jpg), [사진 2](https://commons.wikimedia.org/wiki/File:2020-07-05_things_places_in_south_korea_IMG_2265.jpg))

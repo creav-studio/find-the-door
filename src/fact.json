@@ -1,1 +1,89 @@
-{"answers": 204, "names": 1385, "addr": 127}
+{
+ "sign": {
+  "names": 5567,
+  "answers": 745,
+  "weeks": 4,
+  "from": "2026-11-29",
+  "to": "2026-12-20",
+  "n": 9,
+  "none": 9,
+  "show": [
+   {
+    "name": "템플오브템포",
+    "quote": "간판 없이 문에 로고만 있는 독특한 곳",
+    "en": "No sign, only a logo on the door",
+    "q": "places-cafes--busan-seomyeon",
+    "week": "2026-12-06"
+   },
+   {
+    "name": "커피사",
+    "quote": "간판 없이 골목 안쪽 입구를 찾아 들어가야 해서",
+    "en": "No sign, you have to find the way in down an alley",
+    "q": "places-cafes--seoul-jung",
+    "week": "2026-12-13"
+   },
+   {
+    "name": "호텔수선화",
+    "quote": "간판이 거의 없는 오래된 건물의 4층",
+    "en": "Fourth floor of an old building with hardly any sign",
+    "q": "places-cafes--seoul-jung",
+    "week": "2026-12-20"
+   }
+  ]
+ },
+ "up": {
+  "known": 295,
+  "up": 100
+ },
+ "away": {
+  "name": "필경재",
+  "addr": "서울특별시 강남구 광평로 205",
+  "home": "places-dining-korean--seoul-gangnam",
+  "places": [
+   {
+    "q": "places-dining-korean--busan-haeundae",
+    "week": "2026-12-20"
+   },
+   {
+    "q": "places-dining-korean--incheon-songdo",
+    "week": "2026-12-20"
+   },
+   {
+    "q": "places-dining-korean--jeonju",
+    "week": "2026-12-06"
+   },
+   {
+    "q": "places-dining-korean--gangneung",
+    "week": "2026-12-20"
+   },
+   {
+    "q": "places-dining-korean--seoul-jongno",
+    "week": "2026-12-20"
+   },
+   {
+    "q": "places-dining-korean--seoul-mapo",
+    "week": "2026-12-06"
+   },
+   {
+    "q": "places-dining-korean--seoul-seodaemun",
+    "week": "2026-12-20"
+   },
+   {
+    "q": "places-dining-korean--seoul-yongsan",
+    "week": "2026-12-20"
+   },
+   {
+    "q": "places-dining-korean--seoul-gwangjin",
+    "week": "2026-12-20"
+   },
+   {
+    "q": "places-dining-korean--seoul-jung",
+    "week": "2026-12-13"
+   },
+   {
+    "q": "places-dining-korean--seoul-songpa",
+    "week": "2026-12-20"
+   }
+  ]
+ }
+}

@@ -1,11 +1,19 @@
-import {roman} from './roman.js';import {open as find} from './find.js';
-const $=i=>document.getElementById(i),D=JSON.parse($('data').textContent),P=D.places,cap=s=>s[0].toUpperCase()+s.slice(1),rows=[...document.querySelectorAll('#list>li')];let i=0,ko=null;
-const pick=()=>ko=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ko'));if('speechSynthesis'in window){pick();speechSynthesis.onvoiceschanged=pick}
+// 지역 목록과 가게 화면
+import {name,floor,cap} from './words.js';import {open as find} from './find.js';import * as doors from './doors.js';
+const $=i=>document.getElementById(i),D=JSON.parse($('data').textContent),P=D.places,rows=[...document.querySelectorAll('#list>li')];let i=0,ko=null;
+if('speechSynthesis'in window){const pick=()=>ko=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ko'));pick();speechSynthesis.onvoiceschanged=pick}
 const fit=()=>{const s=$('sign').firstElementChild;s.style.fontSize='100px';s.style.fontSize=Math.min(96,100*($('sign').clientWidth-40)/s.offsetWidth)+'px'};
-function show(n,move){i=n;const p=P[n];rows[n].append($('panel'));rows.forEach((r,k)=>r.firstElementChild.setAttribute('aria-expanded',k===n));const s=document.createElement('span');s.lang='ko';s.textContent=p.sign;$('sign').replaceChildren(s);fit();document.fonts.load('96px "Black Han Sans"',p.sign).then(fit,()=>{});
-$('count').textContent=`Named in ${p.said} of ${D.of} answers.`;$('map').href='https://map.naver.com/p/search/'+encodeURIComponent(p.addr);$('hear').textContent='Hear it';if(move)rows[n].scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+const mark=()=>{const d=doors.all().find(d=>d.s===P[i].sign);$('save').textContent=d?.found?'Found':d?'Saved':'Save';$('save').setAttribute('aria-pressed',!!d)};
+function show(n,move){i=n;const p=P[n];if(rows.length){rows[n].append($('panel'));rows.forEach((r,k)=>r.firstElementChild.setAttribute('aria-expanded',k===n));
+  const s=document.createElement('span');s.lang='ko';s.textContent=p.sign;$('sign').replaceChildren(s);$('count').textContent=`Named in ${p.said} of ${D.of} AI answers.`;$('map').href='https://map.naver.com/p/search/'+encodeURIComponent(p.addr);$('page').href=p.path}
+  $('hear').textContent='Hear it';fit();mark();document.fonts.load('96px "Black Han Sans"',p.sign).then(fit,()=>{});
+  if(move)rows[n].scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 rows.forEach((r,n)=>r.firstElementChild.onclick=()=>show(n,true));addEventListener('resize',fit);
-$('find').onclick=()=>find(P[i],[...P.map(p=>p.sign),...P[i].decoy],true);
+const others=()=>[...P.map(p=>p.sign),...(D.near||[]),...P[i].decoy];
+$('find').onclick=()=>find(P[i],others(),true);
+$('save').onclick=()=>{const s=P[i].sign;doors.has(s)?doors.drop(s):doors.save({s,at:Date.now()});mark()};
+addEventListener('door-found',e=>{doors.save({...e.detail,found:Date.now()});mark()});
 $('hear').onclick=e=>{if(!ko){e.target.textContent='No Korean voice';return}const u=new SpeechSynthesisUtterance(P[i].sign);u.voice=ko;u.lang='ko-KR';u.rate=.75;speechSynthesis.cancel();speechSynthesis.speak(u)};
-$('driver').onclick=()=>{const p=P[i];$('card').innerHTML=`<div class="kr" lang="ko">기사님, 여기로 가 주세요.</div><div class="big" lang="ko">${p.ko}</div><div class="ad" lang="ko">${p.addr}</div><div>Driver, please take me here. ${cap(roman(p.sign))}, ${D.en}.</div><p class="note">${p.two?'Public shop records and an AI answer give this same address.':'This address comes from public shop records only. Places move, so call or check a map before a long ride.'}</p><button class="close">Close</button>`;$('dlg').showModal();$('card').querySelector('.close').onclick=()=>$('dlg').close()};
-const at=P.findIndex(p=>p.sign===decodeURIComponent(location.hash.slice(1)));show(at<0?0:at,at>0);if(location.hash==='#practice')find(P[0],[...P.map(p=>p.sign),...P[0].decoy],'drawn');
+$('driver').onclick=()=>{const p=P[i];$('card').innerHTML=`<div class="kr" lang="ko">기사님, 여기로 가 주세요.</div><div class="big" lang="ko">${p.ko}</div><div class="ad" lang="ko">${p.addr}${p.floor?`<br>${p.floor==='B'?'지하':p.floor+'층'}`:''}</div><div>Driver, please take me here. ${name(p.sign)}, ${D.en}.</div><p class="note">${p.two?'Public shop records and an AI answer give this same address.':'This address comes from public shop records only. Places move, so call or check a map before a long ride.'}</p><button class="close">Close</button>`;$('dlg').showModal();$('card').querySelector('.close').onclick=()=>$('dlg').close()};
+const at=P.findIndex(p=>{try{return p.sign===decodeURIComponent(location.hash.slice(1))}catch{return false}});show(at<0?0:at,at>0);if(location.hash==='#practice')find(P[0],others(),'drawn');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});

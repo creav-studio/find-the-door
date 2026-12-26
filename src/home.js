@@ -2,7 +2,7 @@
 import {roman} from './roman.js';import {name,floor,hue} from './words.js';import {open as find} from './find.js';import * as doors from './doors.js';
 const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},ko=(t,s,c='')=>el(t,{lang:'ko',textContent:s,className:c});
 const nz=s=>s.toLowerCase().replace(/[^a-z0-9가-힣]/g,''),I=$('name'),WALL=[...$('wall').children],LIT=$('wall').querySelector('.on');
-const {week,pages}=JSON.parse($('all').textContent);
+const {week,pages,real}=JSON.parse($('all').textContent);
 const A=pages.flatMap(p=>p.places.map(([s,said,f,path])=>({s,said,floor:f,of:p.of,en:p.en,url:path,src:p.src,k:[nz(s),nz(roman(s)),nz(name(s))]})));
 const known=s=>A.find(x=>x.s===s),info=s=>known(s)||{s,floor:''};let now=info(LIT.dataset.s);
 const TIP=$('tip').textContent,say=t=>$('tip').textContent=t,kr=v=>/[가-힣]/.test(v);
@@ -13,7 +13,7 @@ function light(x,cell){now=x;
   WALL.forEach(b=>{const on=b===cell;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.dataset.hue=on?hue(x.s):''});
   const t=cell.firstElementChild,n=[...x.s].length;t.style.setProperty('--n',n);
   $('who').textContent=name(x.s);$('where').textContent=x.en?[x.en,floor(x.floor)].filter(Boolean).join(', '):'Not on our list. The camera can still find it.';
-  $('told').hidden=!x.of;if(x.of){$('said').textContent=`Named in ${x.said} of ${x.of} AI answers.`;$('src').href=x.src;$('more').href=x.url}
+  $('told').hidden=$('more').hidden=!x.of;if(x.of){$('said').textContent=`Named in ${x.said} of ${x.of} AI answers`;$('src').href=x.src;$('more').href=x.url}
   $('find').textContent=`Find ${name(x.s)} with my camera`;mark()}
 const mark=()=>{const on=doors.has(now.s);$('save').textContent=on?'Saved':'Save';$('save').setAttribute('aria-pressed',on)};
 WALL.forEach(b=>b.onclick=()=>{I.value='';$('hits').replaceChildren();light(info(b.dataset.s),b)});
@@ -25,9 +25,11 @@ const typed=()=>I.value.replace(/[^가-힣A-Za-z0-9 ]/g,'').trim();
 I.oninput=()=>{say(TIP);const m=match(I.value),s=typed();
   if(m.length)light(m[0]);else if(kr(s)&&nz(s).length>1)light({s,floor:''});else if(nz(s).length>2)say('Not on our list in English. Paste the Korean name from your map app or booking.');
   $('hits').replaceChildren(...(m.length>1?m.slice(1):[]).map(x=>{const b=el('button',{type:'button',onclick:()=>{light(x);$('hits').replaceChildren()}},ko('strong',x.s),el('span',{textContent:`${name(x.s)}, ${x.en}`}));return el('li',{},b)}))};
-const go=()=>{I.blur();find({sign:now.s,floor:now.floor},WALL.map(b=>b.dataset.s),true)};
+const want=x=>({sign:x.s,floor:x.floor,said:x.said,of:x.of,src:x.src});
+const go=()=>{I.blur();find(want(now),WALL.map(b=>b.dataset.s),true)};
 $('go').onsubmit=e=>{e.preventDefault();const s=typed();if(s&&!match(I.value).length&&!(kr(s)&&nz(s).length>1)){say('We need the Korean spelling to read the sign. Paste it from your map app or booking.');return}go()};
-$('find').onclick=go;$('practice').onclick=()=>find({sign:now.s,floor:now.floor},WALL.map(b=>b.dataset.s),'drawn');
+$('find').onclick=go;$('practice').onclick=()=>find(want(now),WALL.map(b=>b.dataset.s),'drawn');
+if(real&&$('real'))$('real').onclick=()=>find(want(info(real.s)),real.others,'/real.jpg');
 $('save').onclick=()=>{doors.has(now.s)?doors.drop(now.s):doors.save({s:now.s,at:Date.now()})||say('This browser does not let us save.');mark();list()};
 addEventListener('door-found',e=>{doors.save({...e.detail,found:Date.now()});mark();list()});
 
@@ -38,6 +40,15 @@ function list(){const D=doors.all();$('mine').replaceChildren(...D.map(d=>{const
   $('empty').hidden=!!D.length;$('send').hidden=!D.length}
 $('send').onclick=async()=>{const url=doors.link(),n=doors.all().length;try{if(navigator.share)await navigator.share({title:'Doors to find in Korea',text:`${n} ${n===1?'place':'places'} to find`,url});else{await navigator.clipboard.writeText(url);$('send').textContent='Link copied'}}catch(e){if(e.name!=='AbortError')$('send').textContent='Could not copy the link'}};
 const S=doors.sent();if(S.length){const box=$('gift');box.hidden=false;box.firstElementChild.textContent=`Someone sent you ${S.length} ${S.length===1?'door':'doors'}: ${S.map(name).join(', ')}.`;$('take').onclick=()=>{S.forEach(s=>doors.has(s)||doors.save({s,at:Date.now()}));box.hidden=true;history.replaceState(null,'',location.pathname);mark();list();$('doors').scrollIntoView()}}
-// 새 회차가 늦으면 지금 보는 것이 언제 것인지 알린다
-if(Date.now()-Date.parse(week)>9*864e5)$('late').hidden=false;
+// 새 회차가 있는지 묻는다. 기다림, 느림, 실패, 늦음, 새 회차를 모두 말로 알리고 지금 보는 날짜를 밝힌다
+const day=w=>new Date(w+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const state=(is,t,act)=>{const B=$('state'),b=$('again');B.dataset.is=is;B.firstElementChild.textContent=t;b.hidden=!act;if(act){b.textContent=act[0];b.onclick=act[1]}};
+async function check(){state('wait',`Checking for a newer edition than ${day(week)}.`);const slow=setTimeout(()=>state('slow',`Still checking, the connection is slow. You can already use the names from ${day(week)}.`),3000);
+  try{const r=await fetch('/week.json',{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error(r.status);const w=(await r.json()).week;if(!/^\d{4}-\d\d-\d\d$/.test(w))throw Error('week');
+    if(w>week)state('new',`The edition of ${day(w)} is ready. You are looking at ${day(week)}.`,['Show it',()=>location.reload()]);
+    else if(Date.now()-Date.parse(week)>9*864e5)state('late',`The next edition is late. These names are from ${day(week)}.`);
+    else state('ok',`Names from GenRank.com, ${day(week)}. This is the newest we have.`)}
+  catch{state('fail',navigator.onLine?`We could not check for a newer edition. The names from ${day(week)} still work.`:`You are offline. The names from ${day(week)} are saved on this phone and the camera still works.`,['Try again',check])}
+  finally{clearTimeout(slow)}}
+check();
 list();mark();if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});

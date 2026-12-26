@@ -5,6 +5,7 @@ from join import F,AREA,WEEKS,nz
 from pages import core
 IDIOM=re.compile(r'(?:의|대표) 간판|간판 ?(?:메뉴|스타|요리)') # "K푸드의 간판"처럼 대표라는 뜻
 NONE=re.compile(r'간판(?:이|은|도)? ?(?:거의 ?)?없')
+# lit 은 간판을 말한 답변이 전체 답변에서 몇 번째인지다(오래된 주부터). 첫 화면 그림에 쓴다
 # 화면에 보일 문장. 원문에 그대로 있을 때만 쓴다: 이름, 원문, 영어
 SHOW=[('호텔수선화','간판이 거의 없는 오래된 건물의 4층','Fourth floor of an old building with hardly any sign'),('템플오브템포','간판 없이 문에 로고만 있는 독특한 곳','No sign, only a logo on the door'),('커피사','간판 없이 골목 안쪽 입구를 찾아 들어가야 해서','No sign, you have to find the way in down an alley')]
 def main():
@@ -14,11 +15,11 @@ def main():
             for r in json.loads(f.read_text())['responses']:
                 t=r['response_text'] or ''
                 if not t: continue
-                answers+=1;names+=len(r['entities']);week=w[-10:]
+                at=answers;answers+=1;names+=len(r['entities']);week=w[-10:]
                 for e in r['entities']: where[core(e['name'])][f.stem]=week
                 for line in t.split('\n'):
                     s=IDIOM.sub('',line)
-                    if '간판' in s and any(nz(core(e['name'])) and nz(core(e['name'])) in nz(t) for e in r['entities']): sign.append((week,f.stem,line.strip()))
+                    if '간판' in s and any(nz(core(e['name'])) and nz(core(e['name'])) in nz(t) for e in r['entities']): sign.append((week,f.stem,line.strip(),at))
                 for n,q,en in SHOW:
                     if q in t: show[n]=dict(name=n,quote=q,en=en,q=f.stem,week=week)
     # 동네 전체를 말한 문장("을지로 특성상 간판이 작거나")은 가게 간판이 아니다
@@ -34,7 +35,7 @@ def main():
         if home and len(out)>1: away.append((len(out),n,a,home[0],sorted(out,key=lambda k:a.startswith(AREA[k.split('--')[1]][0]))))
     away.sort(reverse=True);_,n,a,home,out=away[0]
     P=[q for p in json.load(open('../src/pages.json')) for q in p['places']];seen={(q['sign'],q['addr']):q for q in P}.values()
-    d=dict(sign=dict(names=names,answers=answers,weeks=len(WEEKS),**{'from':WEEKS[0][-10:]},to=WEEKS[-1][-10:],n=len(place),none=len(none),show=list(show.values())),
+    d=dict(sign=dict(names=names,answers=answers,weeks=len(WEEKS),**{'from':WEEKS[0][-10:]},to=WEEKS[-1][-10:],n=len(place),none=len(none),lit=sorted({x[3] for x in place}),show=list(show.values())),
         up=dict(known=sum(q['known'] for q in seen),up=sum(bool(q['floor']) for q in seen)),
         away=dict(name=n,addr=a,home=home,places=[dict(q=k,week=where[n][k]) for k in out]))
     json.dump(d,open('../src/fact.json','w'),ensure_ascii=False,indent=1)

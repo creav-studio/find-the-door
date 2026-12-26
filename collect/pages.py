@@ -31,7 +31,7 @@ def main():
             if len(city[core(r['name'])])>1 and r['st']!='두번확인': dropped.append((x['region'],r['name']));continue
             s=sign(r['name']);fresh=r['id'] in now[qk] and r['id'] not in old[qk]
             if not re.fullmatch(r'[가-힣0-9 ]{2,10}',s) or len(re.findall('[가-힣]',s))<2 or any(q['sign']==s for q in P+N): continue
-            q=dict(ko=core(r['name']),sign=s,addr=re.sub(r'^(서울특별시|부산광역시|인천광역시)',lambda m:m[0][:2],r['addr']),said=r['said'],two=r['st']=='두번확인',floor=floor(r['floor']),known=bool(str(r['floor'] or '').strip()),lat=round(float(r['lat']),5),lng=round(float(r['lng']),5))
+            q=dict(ko=core(r['name']),gr=r['slug'],sign=s,addr=re.sub(r'^(서울특별시|부산광역시|인천광역시)',lambda m:m[0][:2],r['addr']),said=r['said'],two=r['st']=='두번확인',floor=floor(r['floor']),known=bool(str(r['floor'] or '').strip()),lat=round(float(r['lat']),5),lng=round(float(r['lng']),5))
             if fresh: q['new']=True
             if r['said']>1 and len(P)<10: P.append(q)
             elif fresh and len(N)<3: N.append(q)

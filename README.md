@@ -56,8 +56,8 @@
 
 | 화면 | 연결된 곳 |
 |---|---|
-| 첫 화면 "Named in 10 of 18 AI answers on GenRank.com" | https://www.genrank.com/ko-kr/q/places-dining-korean--seoul-seongdong |
-| 실제 사진 "Named in 3 of 26 AI answers on GenRank.com" | https://www.genrank.com/ko-kr/q/places-cafes--gangneung |
+| 첫 화면 "Named in 10 of 18 AI answers on GenRank.com, 20 December 2026" | https://www.genrank.com/ko-kr/q/places-dining-korean--seoul-seongdong |
+| 실제 사진 "Named in 3 of 26 AI answers on GenRank.com, 20 December 2026" | https://www.genrank.com/ko-kr/q/places-cafes--gangneung |
 | 지역 목록과 가게 화면 "This shop on GenRank.com" | 가게마다 GenRank.com의 그 가게 화면(434곳). 예: https://www.genrank.com/ko-kr/e/난포-seoul-seongdong |
 | 첫 화면 "The 34 questions behind these numbers" | 숫자를 센 질문 34개 전부 |
 

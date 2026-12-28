@@ -1,12 +1,12 @@
 {
  "sign": {
-  "names": 5567,
-  "answers": 745,
-  "weeks": 4,
+  "names": 7115,
+  "answers": 949,
+  "weeks": 5,
   "from": "2026-11-29",
-  "to": "2026-12-20",
-  "n": 9,
-  "none": 9,
+  "to": "2026-12-27",
+  "n": 12,
+  "none": 12,
   "lit": [
    73,
    139,
@@ -16,7 +16,10 @@
    393,
    396,
    596,
-   597
+   597,
+   781,
+   800,
+   801
   ],
   "show": [
    {
@@ -44,7 +47,7 @@
  },
  "up": {
   "known": 295,
-  "up": 100
+  "up": 94
  },
  "away": {
   "name": "필경재",
@@ -65,11 +68,11 @@
    },
    {
     "q": "places-dining-korean--gangneung",
-    "week": "2026-12-20"
+    "week": "2026-12-27"
    },
    {
     "q": "places-dining-korean--seoul-jongno",
-    "week": "2026-12-20"
+    "week": "2026-12-27"
    },
    {
     "q": "places-dining-korean--seoul-mapo",
@@ -77,11 +80,11 @@
    },
    {
     "q": "places-dining-korean--seoul-seodaemun",
-    "week": "2026-12-20"
+    "week": "2026-12-27"
    },
    {
     "q": "places-dining-korean--seoul-yongsan",
-    "week": "2026-12-20"
+    "week": "2026-12-27"
    },
    {
     "q": "places-dining-korean--seoul-gwangjin",
@@ -93,7 +96,7 @@
    },
    {
     "q": "places-dining-korean--seoul-songpa",
-    "week": "2026-12-20"
+    "week": "2026-12-27"
    }
   ]
  }

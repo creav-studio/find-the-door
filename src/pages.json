@@ -7,16 +7,32 @@
   "ko": "성수",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "성수 카페 추천해 줘",
   "places": [
+   {
+    "ko": "로우키",
+    "gr": "로우키-seoul-seongdong",
+    "sign": "로우키",
+    "addr": "서울 성동구 연무장3길 6",
+    "said": 5,
+    "two": true,
+    "floor": "",
+    "known": true,
+    "lat": 37.5442,
+    "lng": 127.05158,
+    "decoy": [
+     "고우넷",
+     "깡우동"
+    ]
+   },
    {
     "ko": "브루크 성수",
     "gr": "브루크-성수-seoul-seongdong",
     "sign": "브루크",
     "addr": "서울 성동구 뚝섬로15길 29-1",
-    "said": 8,
+    "said": 5,
     "two": false,
     "floor": "",
     "known": true,
@@ -44,43 +60,11 @@
     ]
    },
    {
-    "ko": "하이라인",
-    "gr": "하이라인-highline-seoul-seongdong",
-    "sign": "하이라인",
-    "addr": "서울 성동구 성덕정9길 10",
-    "said": 4,
-    "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 37.53906,
-    "lng": 127.04994,
-    "decoy": [
-     "하이김밥",
-     "하이꼬꼬"
-    ]
-   },
-   {
-    "ko": "와이덴 성수",
-    "gr": "와이덴-성수-seoul-seongdong",
-    "sign": "와이덴",
-    "addr": "서울 성동구 성수일로12길 34",
-    "said": 4,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.54755,
-    "lng": 127.05445,
-    "decoy": [
-     "와이제이",
-     "금이네"
-    ]
-   },
-   {
     "ko": "본지르르",
     "gr": "본지르르-seoul-seongdong",
     "sign": "본지르르",
     "addr": "서울 성동구 광나루로4가길 13",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "2",
     "known": true,
@@ -96,7 +80,7 @@
     "gr": "따우전드-성수점-seoul-seongdong",
     "sign": "따우전드",
     "addr": "서울 성동구 연무장1길 7",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -105,6 +89,22 @@
     "decoy": [
      "우리푸드",
      "한우드림"
+    ]
+   },
+   {
+    "ko": "단일서울",
+    "gr": "단일서울-seoul-seongdong",
+    "sign": "단일서울",
+    "addr": "서울 성동구 왕십리로 66-33",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.54303,
+    "lng": 127.0455,
+    "decoy": [
+     "가치서울",
+     "바오서울"
     ]
    },
    {
@@ -124,43 +124,11 @@
     ]
    },
    {
-    "ko": "카페 마트리",
-    "gr": "카페-마트리-seoul-seongdong",
-    "sign": "카페 마트리",
-    "addr": "서울 성동구 서울숲4길 17",
-    "said": 2,
-    "two": false,
-    "floor": "3",
-    "known": true,
-    "lat": 37.54742,
-    "lng": 127.04294,
-    "decoy": [
-     "카페마운틴",
-     "카페마당"
-    ]
-   },
-   {
-    "ko": "버질스퀘어 성수",
-    "gr": "버질스퀘어-성수-seoul-seongdong",
-    "sign": "버질스퀘어",
-    "addr": "서울 성동구 서울숲길 46-1",
-    "said": 2,
-    "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 37.5479,
-    "lng": 127.04257,
-    "decoy": [
-     "타코스퀘어",
-     "버터스토리"
-    ]
-   },
-   {
     "ko": "라에비뉴",
     "gr": "라에비뉴-seoul-seongdong",
     "sign": "라에비뉴",
     "addr": "서울 성동구 성수일로10길 33",
-    "said": 2,
+    "said": 3,
     "two": false,
     "floor": "",
     "known": true,
@@ -172,54 +140,69 @@
     ]
    },
    {
-    "ko": "카페비앤에스",
-    "gr": "카페비앤에스-seoul-seongdong",
-    "sign": "카페비앤에스",
-    "addr": "서울 성동구 상원길 19",
-    "said": 1,
+    "ko": "와이덴 성수",
+    "gr": "와이덴-성수-seoul-seongdong",
+    "sign": "와이덴",
+    "addr": "서울 성동구 성수일로12길 34",
+    "said": 3,
+    "two": true,
+    "floor": "",
+    "known": true,
+    "lat": 37.54755,
+    "lng": 127.05445,
+    "decoy": [
+     "와이제이",
+     "금이네"
+    ]
+   },
+   {
+    "ko": "브루잉 세레모니",
+    "gr": "브루잉-세레모니-seoul-seongdong",
+    "sign": "브루잉 세레모니",
+    "addr": "서울 성동구 연무장5가길 22-1",
+    "said": 2,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.54588,
-    "lng": 127.04877,
-    "new": true,
+    "lat": 37.54327,
+    "lng": 127.05514,
     "decoy": [
-     "카페비엔에스",
-     "카페올리비아"
+     "파티세리아모니",
+     "브루나루커피바"
     ]
    },
    {
-    "ko": "북극의열대어",
-    "gr": "북극의열대어-seoul-seongdong",
-    "sign": "북극의열대어",
-    "addr": "서울 성동구 광나루로4가길 12-7",
+    "ko": "기미사 성수",
+    "gr": "기미사-성수-seoul-seongdong",
+    "sign": "기미사",
+    "addr": "서울 성동구 성수이로26길 47",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.54513,
+    "lng": 127.06278,
+    "new": true,
+    "decoy": [
+     "구미호",
+     "기댈빙"
+    ]
+   },
+   {
+    "ko": "코코카이",
+    "gr": "코코카이-seoul-seongdong",
+    "sign": "코코카이",
+    "addr": "서울 성동구 연무장길 35",
     "said": 1,
     "two": false,
     "floor": "2",
     "known": true,
-    "lat": 37.54914,
-    "lng": 127.05436,
+    "lat": 37.54311,
+    "lng": 127.05348,
     "new": true,
     "decoy": [
-     "곱마니순대국",
-     "금호동순대국"
-    ]
-   },
-   {
-    "ko": "성수율 카페",
-    "gr": "성수율-카페-seoul-seongdong",
-    "sign": "성수율 카페",
-    "addr": "서울 성동구 성수이로16길 31",
-    "said": 1,
-    "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 37.5403,
-    "lng": 127.06005,
-    "new": true,
-    "decoy": [
-     "성수동카페베네",
-     "달콤한카페"
+     "코코호도",
+     "카이카츠"
     ]
    }
   ]
@@ -232,8 +215,8 @@
   "ko": "성수",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "성수 한식 맛집 추천해 줘",
   "places": [
    {
@@ -241,7 +224,7 @@
     "gr": "난포-seoul-seongdong",
     "sign": "난포",
     "addr": "서울 성동구 서울숲4길 18-8",
-    "said": 10,
+    "said": 14,
     "two": false,
     "floor": "B",
     "known": true,
@@ -257,7 +240,7 @@
     "gr": "할머니의-레시피-seoul-seongdong",
     "sign": "할머니의 레시피",
     "addr": "서울 성동구 서울숲2길 44-12",
-    "said": 8,
+    "said": 12,
     "two": true,
     "floor": "",
     "known": false,
@@ -273,8 +256,8 @@
     "gr": "금금-성수점-seoul-seongdong",
     "sign": "금금",
     "addr": "서울 성동구 성수이로12길 11",
-    "said": 7,
-    "two": true,
+    "said": 9,
+    "two": false,
     "floor": "",
     "known": true,
     "lat": 37.53983,
@@ -285,12 +268,28 @@
     ]
    },
    {
+    "ko": "고우성수",
+    "gr": "고우성수-seoul-seongdong",
+    "sign": "고우성수",
+    "addr": "서울 성동구 연무장길 9-1",
+    "said": 8,
+    "two": true,
+    "floor": "2",
+    "known": true,
+    "lat": 37.54393,
+    "lng": 127.05073,
+    "decoy": [
+     "우바성수",
+     "기린성수"
+    ]
+   },
+   {
     "ko": "능동미나리 성수점",
     "gr": "능동미나리-성수점-seoul-seongdong",
     "sign": "능동미나리",
     "addr": "서울 성동구 연무장길 42",
-    "said": 4,
-    "two": true,
+    "said": 7,
+    "two": false,
     "floor": "",
     "known": false,
     "lat": 37.54277,
@@ -305,8 +304,8 @@
     "gr": "소문난성수감자탕-seoul-seongdong",
     "sign": "소문난성수감자탕",
     "addr": "서울 성동구 연무장길 45",
-    "said": 4,
-    "two": false,
+    "said": 6,
+    "two": true,
     "floor": "",
     "known": true,
     "lat": 37.54287,
@@ -317,35 +316,35 @@
     ]
    },
    {
-    "ko": "선채 성수",
-    "gr": "선채-성수-seoul-seongdong",
-    "sign": "선채",
-    "addr": "서울 성동구 아차산로1길 11",
+    "ko": "최가네샤브버섯칼국수 성수직영점",
+    "gr": "최가네샤브버섯칼국수-성수직영점-seoul-seongdong",
+    "sign": "최가네샤브버섯칼국수",
+    "addr": "서울 성동구 서울숲6길 12",
     "said": 3,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.54909,
-    "lng": 127.04575,
+    "lat": 37.54756,
+    "lng": 127.04292,
     "decoy": [
-     "채움",
-     "가우"
+     "방가네족발국수",
+     "오가네숯불꼼장어"
     ]
    },
    {
-    "ko": "도가 성수본점",
-    "gr": "도가-성수본점-seoul-seongdong",
-    "sign": "도가",
-    "addr": "서울 성동구 상원1길 22",
+    "ko": "밀본",
+    "gr": "밀본-seoul-seongdong",
+    "sign": "밀본",
+    "addr": "서울 성동구 아차산로 67-16",
     "said": 3,
     "two": false,
     "floor": "",
-    "known": true,
-    "lat": 37.54571,
-    "lng": 127.04851,
+    "known": false,
+    "lat": 37.54646,
+    "lng": 127.05141,
     "decoy": [
-     "도돗",
-     "도렐"
+     "밀땅",
+     "밀향기"
     ]
    },
    {
@@ -353,7 +352,7 @@
     "gr": "풍조미역-성수본점-seoul-seongdong",
     "sign": "풍조미역",
     "addr": "서울 성동구 성수일로8길 60",
-    "said": 2,
+    "said": 3,
     "two": false,
     "floor": "",
     "known": true,
@@ -365,27 +364,11 @@
     ]
    },
    {
-    "ko": "무구옥 성수점",
-    "gr": "무구옥-성수점-seoul-seongdong",
-    "sign": "무구옥",
-    "addr": "서울 성동구 아차산로11길 11",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.54477,
-    "lng": 127.05934,
-    "decoy": [
-     "금돈옥",
-     "달구지"
-    ]
-   },
-   {
     "ko": "동구식당",
     "gr": "동구식당-seoul-seongdong",
     "sign": "동구식당",
     "addr": "서울 성동구 독서당로 274",
-    "said": 2,
+    "said": 3,
     "two": false,
     "floor": "",
     "known": true,
@@ -397,54 +380,37 @@
     ]
    },
    {
-    "ko": "우시야 성수점",
-    "gr": "우시야-성수점-seoul-seongdong",
-    "sign": "우시야",
-    "addr": "서울 성동구 뚝섬로9길 3",
-    "said": 1,
-    "two": true,
-    "floor": "",
-    "known": true,
-    "lat": 37.53859,
-    "lng": 127.05681,
-    "new": true,
-    "decoy": [
-     "우야꼬",
-     "뚝시돈"
-    ]
-   },
-   {
-    "ko": "대낚식당",
-    "gr": "대낚식당-seoul-seongdong",
-    "sign": "대낚식당",
-    "addr": "서울 성동구 성수이로7가길 15",
+    "ko": "실비옥",
+    "gr": "실비옥-seoul-seongdong",
+    "sign": "실비옥",
+    "addr": "서울 성동구 아차산로 126",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.54156,
-    "lng": 127.05518,
+    "lat": 37.5435,
+    "lng": 127.05806,
     "new": true,
     "decoy": [
-     "대광식당",
-     "대박식당"
+     "금돈옥",
+     "미미옥"
     ]
    },
    {
-    "ko": "한음 성수본점",
-    "gr": "한음-성수본점-seoul-seongdong",
-    "sign": "한음",
-    "addr": "서울 성동구 왕십리로10길 10",
+    "ko": "성수온실",
+    "gr": "성수온실-seoul-seongdong",
+    "sign": "성수온실",
+    "addr": "서울 성동구 왕십리로4길 26-14",
     "said": 1,
-    "two": true,
-    "floor": "",
+    "two": false,
+    "floor": "3",
     "known": true,
-    "lat": 37.54673,
-    "lng": 127.0456,
+    "lat": 37.54685,
+    "lng": 127.04686,
     "new": true,
     "decoy": [
-     "모음",
-     "올음"
+     "성수갈비",
+     "성수까망"
     ]
    }
   ]
@@ -457,32 +423,16 @@
   "ko": "종로",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "종로 카페 추천해 줘",
   "places": [
-   {
-    "ko": "청수당 베이커리",
-    "gr": "청수당-베이커리-seoul-jongno",
-    "sign": "청수당 베이커리",
-    "addr": "서울 종로구 돈화문로11나길 31-13",
-    "said": 6,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.57393,
-    "lng": 126.98966,
-    "decoy": [
-     "그래도베이커리",
-     "김용현베이커리"
-    ]
-   },
    {
     "ko": "온지심",
     "gr": "온지심-seoul-jongno",
     "sign": "온지심",
     "addr": "서울 종로구 돈화문로11다길 17",
-    "said": 5,
+    "said": 6,
     "two": false,
     "floor": "",
     "known": false,
@@ -494,51 +444,19 @@
     ]
    },
    {
-    "ko": "서울커피 익선",
-    "gr": "서울커피-익선-seoul-jongno",
-    "sign": "서울커피",
-    "addr": "서울 종로구 대학로5가길 5",
+    "ko": "청수당 베이커리",
+    "gr": "청수당-베이커리-seoul-jongno",
+    "sign": "청수당 베이커리",
+    "addr": "서울 종로구 돈화문로11나길 31-13",
     "said": 5,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 37.57858,
-    "lng": 127.00172,
+    "lat": 37.57393,
+    "lng": 126.98966,
     "decoy": [
-     "서촌커피",
-     "서화커피"
-    ]
-   },
-   {
-    "ko": "파이키",
-    "gr": "파이키-seoul-jongno",
-    "sign": "파이키",
-    "addr": "서울 종로구 서순라길 81",
-    "said": 5,
-    "two": true,
-    "floor": "",
-    "known": true,
-    "lat": 37.57385,
-    "lng": 126.99234,
-    "decoy": [
-     "다이브",
-     "다이스"
-    ]
-   },
-   {
-    "ko": "관훈 갤러리 카페",
-    "gr": "관훈-갤러리-카페-seoul-jongno",
-    "sign": "관훈 갤러리 카페",
-    "addr": "서울 종로구 인사동11길 5",
-    "said": 4,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.57392,
-    "lng": 126.98438,
-    "decoy": [
-     "일번지노래카페",
-     "서이갤러리"
+     "그래도베이커리",
+     "김용현베이커리"
     ]
    },
    {
@@ -574,6 +492,54 @@
     ]
    },
    {
+    "ko": "서울커피 익선",
+    "gr": "서울커피-익선-seoul-jongno",
+    "sign": "서울커피",
+    "addr": "서울 종로구 대학로5가길 5",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.57858,
+    "lng": 127.00172,
+    "decoy": [
+     "서촌커피",
+     "서화커피"
+    ]
+   },
+   {
+    "ko": "파이키",
+    "gr": "파이키-seoul-jongno",
+    "sign": "파이키",
+    "addr": "서울 종로구 서순라길 81",
+    "said": 4,
+    "two": true,
+    "floor": "",
+    "known": true,
+    "lat": 37.57385,
+    "lng": 126.99234,
+    "decoy": [
+     "다이브",
+     "다이스"
+    ]
+   },
+   {
+    "ko": "공공재 커피클럽",
+    "gr": "공공재-커피클럽-seoul-jongno",
+    "sign": "공공재 커피클럽",
+    "addr": "서울 종로구 윤보선길 35",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.57756,
+    "lng": 126.98366,
+    "decoy": [
+     "브루다커피종로",
+     "센트럴커피웍스"
+    ]
+   },
+   {
     "ko": "카페 수달",
     "gr": "카페-수달-seoul-jongno",
     "sign": "카페 수달",
@@ -590,19 +556,19 @@
     ]
    },
    {
-    "ko": "공공재 커피클럽",
-    "gr": "공공재-커피클럽-seoul-jongno",
-    "sign": "공공재 커피클럽",
-    "addr": "서울 종로구 윤보선길 35",
+    "ko": "카페 뷰",
+    "gr": "카페-뷰-seoul-jongno",
+    "sign": "카페 뷰",
+    "addr": "서울 종로구 서순라길 27-5",
     "said": 3,
     "two": false,
-    "floor": "",
+    "floor": "4",
     "known": true,
-    "lat": 37.57756,
-    "lng": 126.98366,
+    "lat": 37.57201,
+    "lng": 126.99343,
     "decoy": [
-     "브루다커피종로",
-     "센트럴커피웍스"
+     "카페감",
+     "카페단"
     ]
    },
    {
@@ -622,54 +588,54 @@
     ]
    },
    {
-    "ko": "트마리",
-    "gr": "트마리-seoul-jongno",
-    "sign": "트마리",
-    "addr": "서울 종로구 서순라길 107-1",
-    "said": 2,
-    "two": true,
-    "floor": "",
-    "known": false,
-    "lat": 37.57496,
-    "lng": 126.99158,
-    "new": true,
-    "decoy": [
-     "이마리",
-     "마가리"
-    ]
-   },
-   {
-    "ko": "얼스어스",
-    "gr": "얼스어스-seoul-jongno",
-    "sign": "얼스어스",
-    "addr": "서울 종로구 자하문로28가길 1",
+    "ko": "거처",
+    "gr": "거처-seoul-jongno",
+    "sign": "거처",
+    "addr": "서울 종로구 율곡로8길 63",
     "said": 1,
     "two": false,
     "floor": "",
-    "known": false,
-    "lat": 37.58534,
-    "lng": 126.97124,
+    "known": true,
+    "lat": 37.5745,
+    "lng": 126.9914,
     "new": true,
     "decoy": [
-     "더도어스",
-     "꾸스꾸스"
+     "거성",
+     "거구장"
     ]
    },
    {
-    "ko": "동백양과점 익선점",
-    "gr": "동백양과점-익선점-seoul-jongno",
-    "sign": "동백양과점",
-    "addr": "서울 종로구 수표로28길 17-24",
+    "ko": "한옥랑솜 익선동카페",
+    "gr": "한옥랑솜-익선동카페-seoul-jongno",
+    "sign": "한옥랑솜 익선동카페",
+    "addr": "서울 종로구 수표로28길 21-6",
     "said": 1,
     "two": false,
     "floor": "",
-    "known": false,
-    "lat": 37.5734,
-    "lng": 126.9896,
+    "known": true,
+    "lat": 37.5732,
+    "lng": 126.98983,
     "new": true,
     "decoy": [
-     "연희양과점",
-     "동북화과왕"
+     "몽블랑솜익선동카페",
+     "가배랑솜인사동카페"
+    ]
+   },
+   {
+    "ko": "카페 온화 익선점",
+    "gr": "카페-온화-익선점-seoul-jongno",
+    "sign": "카페 온화",
+    "addr": "서울 종로구 수표로28길 21-10",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.57329,
+    "lng": 126.98985,
+    "new": true,
+    "decoy": [
+     "카페온도",
+     "카페해화"
     ]
    }
   ]
@@ -682,10 +648,42 @@
   "ko": "종로",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "종로 한식 맛집 추천해 줘",
   "places": [
+   {
+    "ko": "솥내음 종로인사동점",
+    "gr": "솥내음-종로인사동점-seoul-jongno",
+    "sign": "솥내음",
+    "addr": "서울 종로구 인사동길 14",
+    "said": 7,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 37.57218,
+    "lng": 126.98695,
+    "decoy": [
+     "화월음",
+     "내커피"
+    ]
+   },
+   {
+    "ko": "익선애뜻",
+    "gr": "익선애뜻-seoul-jongno",
+    "sign": "익선애뜻",
+    "addr": "서울 종로구 돈화문로11다길 24",
+    "said": 7,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.57337,
+    "lng": 126.99059,
+    "decoy": [
+     "익선끝집",
+     "익선정육"
+    ]
+   },
    {
     "ko": "종로도담",
     "gr": "종로도담-seoul-jongno",
@@ -703,27 +701,11 @@
     ]
    },
    {
-    "ko": "익선애뜻",
-    "gr": "익선애뜻-seoul-jongno",
-    "sign": "익선애뜻",
-    "addr": "서울 종로구 돈화문로11다길 24",
-    "said": 6,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.57337,
-    "lng": 126.99059,
-    "decoy": [
-     "익선끝집",
-     "익선정육"
-    ]
-   },
-   {
     "ko": "이문설농탕",
     "gr": "이문설농탕-seoul-jongno",
     "sign": "이문설농탕",
     "addr": "서울 종로구 우정국로 38-13",
-    "said": 5,
+    "said": 6,
     "two": false,
     "floor": "",
     "known": true,
@@ -735,27 +717,11 @@
     ]
    },
    {
-    "ko": "솥내음 종로인사동점",
-    "gr": "솥내음-종로인사동점-seoul-jongno",
-    "sign": "솥내음",
-    "addr": "서울 종로구 인사동길 14",
-    "said": 4,
-    "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 37.57218,
-    "lng": 126.98695,
-    "decoy": [
-     "화월음",
-     "내커피"
-    ]
-   },
-   {
     "ko": "하얀고래 종각본점",
     "gr": "하얀고래-종각본점-seoul-jongno",
     "sign": "하얀고래 종각",
     "addr": "서울 종로구 종로 65",
-    "said": 4,
+    "said": 5,
     "two": false,
     "floor": "",
     "known": true,
@@ -771,7 +737,7 @@
     "gr": "시민식당-본점-seoul-jongno",
     "sign": "시민식당",
     "addr": "서울 종로구 돈화문로5길 30",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": false,
@@ -787,7 +753,7 @@
     "gr": "인사도담-seoul-jongno",
     "sign": "인사도담",
     "addr": "서울 종로구 인사동16길 5-1",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -796,6 +762,38 @@
     "decoy": [
      "도담도담",
      "북촌도담"
+    ]
+   },
+   {
+    "ko": "월하동",
+    "gr": "월하동-seoul-jongno",
+    "sign": "월하동",
+    "addr": "서울 종로구 인사동8길 16-1",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.57422,
+    "lng": 126.986,
+    "decoy": [
+     "연하동",
+     "나하무"
+    ]
+   },
+   {
+    "ko": "토속촌삼계탕",
+    "gr": "토속촌삼계탕-seoul-jongno",
+    "sign": "토속촌삼계탕",
+    "addr": "서울 종로구 자하문로5길 5",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.57761,
+    "lng": 126.97163,
+    "decoy": [
+     "포도원삼계탕",
+     "토속삼계탕"
     ]
    },
    {
@@ -815,86 +813,54 @@
     ]
    },
    {
-    "ko": "일품진진수라 광화문점",
-    "gr": "일품진진수라-광화문점-seoul-jongno",
-    "sign": "일품진진수라",
-    "addr": "서울 종로구 종로5길 7",
-    "said": 3,
+    "ko": "안국약방",
+    "gr": "안국약방-seoul-jongno",
+    "sign": "안국약방",
+    "addr": "서울 종로구 북촌로 4",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.57738,
+    "lng": 126.98613,
+    "new": true,
+    "decoy": [
+     "안국고다",
+     "국제다방"
+    ]
+   },
+   {
+    "ko": "우하나 종각역점",
+    "gr": "우하나-종각역점-seoul-jongno",
+    "sign": "우하나 종각역점",
+    "addr": "서울 종로구 종로 33",
+    "said": 1,
     "two": false,
     "floor": "2",
     "known": true,
-    "lat": 37.57062,
-    "lng": 126.98055,
+    "lat": 37.57096,
+    "lng": 126.98144,
+    "new": true,
     "decoy": [
-     "일산칼국수",
-     "일송칼국수"
+     "마리킹종각역점",
+     "버거리종각역점"
     ]
    },
    {
-    "ko": "은성한정식",
-    "gr": "은성한정식-seoul-jongno",
-    "sign": "은성한정식",
-    "addr": "서울 종로구 우정국로 45-23",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.573,
-    "lng": 126.98149,
-    "decoy": [
-     "대성한정식",
-     "목단한정식"
-    ]
-   },
-   {
-    "ko": "대성집",
-    "gr": "대성집-seoul-jongno",
-    "sign": "대성집",
-    "addr": "서울 종로구 사직로 5",
+    "ko": "영춘옥",
+    "gr": "영춘옥-seoul-jongno",
+    "sign": "영춘옥",
+    "addr": "서울 종로구 돈화문로5가길 13",
     "said": 1,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 37.57274,
-    "lng": 126.96093,
+    "lat": 37.57136,
+    "lng": 126.99153,
     "new": true,
     "decoy": [
-     "경성집",
-     "대련집"
-    ]
-   },
-   {
-    "ko": "사발",
-    "gr": "사발-seoul-jongno",
-    "sign": "사발",
-    "addr": "서울 종로구 사직로8길 34",
-    "said": 1,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.57327,
-    "lng": 126.97179,
-    "new": true,
-    "decoy": [
-     "곰발",
-     "사노"
-    ]
-   },
-   {
-    "ko": "하녹",
-    "gr": "하녹-seoul-jongno",
-    "sign": "하녹",
-    "addr": "서울 종로구 삼일대로32길 49-9",
-    "said": 1,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.57593,
-    "lng": 126.9896,
-    "new": true,
-    "decoy": [
-     "모녹",
-     "하눅"
+     "더한옥",
+     "든든옥"
     ]
    }
   ]
@@ -907,8 +873,8 @@
   "ko": "마포",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "마포 카페 추천해 줘",
   "places": [
    {
@@ -928,51 +894,35 @@
     ]
    },
    {
-    "ko": "공명 망원책빵",
-    "gr": "공명-망원책빵-seoul-mapo",
-    "sign": "공명 망원책빵",
-    "addr": "서울 마포구 월드컵로13길 22-3",
+    "ko": "탁트커피로스터스",
+    "gr": "탁트커피로스터스-seoul-mapo",
+    "sign": "탁트커피로스터스",
+    "addr": "서울 마포구 삼개로3길 9",
+    "said": 3,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 37.53875,
+    "lng": 126.94808,
+    "decoy": [
+     "밀로커피로스터스",
+     "이어커피로스터스"
+    ]
+   },
+   {
+    "ko": "앳더모먼트 연남",
+    "gr": "앳더모먼트-연남-seoul-mapo",
+    "sign": "앳더모먼트",
+    "addr": "서울 마포구 동교로38길 42-6",
     "said": 3,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.5557,
-    "lng": 126.90873,
+    "lat": 37.56105,
+    "lng": 126.92553,
     "decoy": [
-     "벌툰망원역점",
-     "공명서울작업실"
-    ]
-   },
-   {
-    "ko": "환대커피워크",
-    "gr": "환대커피워크-seoul-mapo",
-    "sign": "환대커피워크",
-    "addr": "서울 마포구 독막로34길 4-4",
-    "said": 3,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.54655,
-    "lng": 126.93995,
-    "decoy": [
-     "벌크커피신촌",
-     "슈퍼커피홍대"
-    ]
-   },
-   {
-    "ko": "커피 제이아이비",
-    "gr": "커피-제이아이비-seoul-mapo",
-    "sign": "커피 제이아이비",
-    "addr": "서울 마포구 큰우물로4길 5",
-    "said": 3,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.54172,
-    "lng": 126.94469,
-    "decoy": [
-     "바이바이베이비",
-     "커피디엔에이합정"
+     "디어모먼트",
+     "오프모먼트"
     ]
    },
    {
@@ -992,19 +942,35 @@
     ]
    },
    {
-    "ko": "탁트커피로스터스",
-    "gr": "탁트커피로스터스-seoul-mapo",
-    "sign": "탁트커피로스터스",
-    "addr": "서울 마포구 삼개로3길 9",
+    "ko": "문식빵",
+    "gr": "문식빵-seoul-mapo",
+    "sign": "문식빵",
+    "addr": "서울 마포구 동교로39길 4-8",
     "said": 2,
     "two": false,
-    "floor": "2",
+    "floor": "",
     "known": true,
-    "lat": 37.53875,
-    "lng": 126.94808,
+    "lat": 37.56252,
+    "lng": 126.9239,
     "decoy": [
-     "밀로커피로스터스",
-     "이어커피로스터스"
+     "단칸빵",
+     "맘식탁"
+    ]
+   },
+   {
+    "ko": "공명 망원책빵",
+    "gr": "공명-망원책빵-seoul-mapo",
+    "sign": "공명 망원책빵",
+    "addr": "서울 마포구 월드컵로13길 22-3",
+    "said": 2,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.5557,
+    "lng": 126.90873,
+    "decoy": [
+     "벌툰망원역점",
+     "공명서울작업실"
     ]
    },
    {
@@ -1024,19 +990,19 @@
     ]
    },
    {
-    "ko": "카페꼼마 합정점",
-    "gr": "카페꼼마-합정점-seoul-mapo",
-    "sign": "카페꼼마",
-    "addr": "서울 마포구 포은로 49",
+    "ko": "후엘고",
+    "gr": "후엘고-염리동-seoul-mapo",
+    "sign": "후엘고",
+    "addr": "서울 마포구 마포대로11길 118",
     "said": 2,
-    "two": true,
+    "two": false,
     "floor": "",
-    "known": false,
-    "lat": 37.55195,
-    "lng": 126.90676,
+    "known": true,
+    "lat": 37.54905,
+    "lng": 126.94789,
     "decoy": [
-     "카페마루",
-     "카페국빛"
+     "고망고",
+     "냉장고"
     ]
    },
    {
@@ -1056,70 +1022,70 @@
     ]
    },
    {
-    "ko": "뜨랑블랑",
-    "gr": "뜨랑블랑-seoul-mapo",
-    "sign": "뜨랑블랑",
-    "addr": "서울 마포구 마포대로4나길 42",
+    "ko": "환대커피워크",
+    "gr": "환대커피워크-seoul-mapo",
+    "sign": "환대커피워크",
+    "addr": "서울 마포구 독막로34길 4-4",
     "said": 2,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.53742,
-    "lng": 126.94527,
+    "lat": 37.54655,
+    "lng": 126.93995,
     "decoy": [
-     "너랑나랑",
-     "블랑루즈"
+     "벌크커피신촌",
+     "슈퍼커피홍대"
     ]
    },
    {
-    "ko": "차곡파티세리 연남점",
-    "gr": "차곡파티세리-연남점-seoul-mapo",
-    "sign": "차곡파티세리",
-    "addr": "서울 마포구 동교로 162",
+    "ko": "미니멀비",
+    "gr": "미니멀비-seoul-mapo",
+    "sign": "미니멀비",
+    "addr": "서울 마포구 토정로 49-20",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.55562,
-    "lng": 126.91993,
+    "lat": 37.54607,
+    "lng": 126.91657,
     "new": true,
     "decoy": [
-     "우노파티룸",
-     "졸리파이마켓"
+     "미니어스",
+     "고래갈비"
     ]
    },
    {
-    "ko": "도화아파트먼트 마포",
-    "gr": "도화아파트먼트-마포-seoul-mapo",
-    "sign": "도화아파트먼트",
-    "addr": "서울 마포구 도화2길 27",
-    "said": 1,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.53954,
-    "lng": 126.94949,
-    "new": true,
-    "decoy": [
-     "뉴욕아파트먼트",
-     "도화웰빙떡볶이"
-    ]
-   },
-   {
-    "ko": "문식빵",
-    "gr": "문식빵-seoul-mapo",
-    "sign": "문식빵",
-    "addr": "서울 마포구 동교로39길 4-8",
+    "ko": "산예",
+    "gr": "산예-seoul-mapo",
+    "sign": "산예",
+    "addr": "서울 마포구 동교로46길 28",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.56252,
-    "lng": 126.9239,
+    "lat": 37.56218,
+    "lng": 126.9262,
     "new": true,
     "decoy": [
-     "단칸빵",
-     "맘식탁"
+     "산볼",
+     "산장"
+    ]
+   },
+   {
+    "ko": "버블룸",
+    "gr": "버블룸-seoul-mapo",
+    "sign": "버블룸",
+    "addr": "서울 마포구 동교로 30",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.55217,
+    "lng": 126.90579,
+    "new": true,
+    "decoy": [
+     "겟블랙",
+     "더블유"
     ]
    }
   ]
@@ -1132,32 +1098,16 @@
   "ko": "마포",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "마포 한식 맛집 추천해 줘",
   "places": [
-   {
-    "ko": "조선초가한끼 마포점",
-    "gr": "조선초가한끼-마포점-seoul-mapo",
-    "sign": "조선초가한끼",
-    "addr": "서울 마포구 독막로 288",
-    "said": 5,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.54451,
-    "lng": 126.94511,
-    "decoy": [
-     "조선부뚜막",
-     "곽선생왕만두"
-    ]
-   },
    {
     "ko": "색동저고리",
     "gr": "색동저고리-마포점-seoul-mapo",
     "sign": "색동저고리",
     "addr": "서울 마포구 도화길 27",
-    "said": 4,
+    "said": 7,
     "two": false,
     "floor": "2",
     "known": true,
@@ -1169,11 +1119,43 @@
     ]
    },
    {
+    "ko": "조선초가한끼 마포점",
+    "gr": "조선초가한끼-마포점-seoul-mapo",
+    "sign": "조선초가한끼",
+    "addr": "서울 마포구 독막로 288",
+    "said": 6,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.54451,
+    "lng": 126.94511,
+    "decoy": [
+     "조선부뚜막",
+     "곽선생왕만두"
+    ]
+   },
+   {
+    "ko": "굴다리식당",
+    "gr": "굴다리식당-seoul-mapo",
+    "sign": "굴다리식당",
+    "addr": "서울 마포구 새창로 8-1",
+    "said": 5,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.54212,
+    "lng": 126.95081,
+    "decoy": [
+     "배부리식당",
+     "정다운식당"
+    ]
+   },
+   {
     "ko": "천지식당",
     "gr": "천지식당-seoul-mapo",
     "sign": "천지식당",
     "addr": "서울 마포구 마포대로4가길 54",
-    "said": 4,
+    "said": 5,
     "two": false,
     "floor": "",
     "known": true,
@@ -1189,7 +1171,7 @@
     "gr": "더기와-합정점-seoul-mapo",
     "sign": "더기와",
     "addr": "서울 마포구 독막로3길 25",
-    "said": 4,
+    "said": 5,
     "two": false,
     "floor": "2",
     "known": true,
@@ -1205,7 +1187,7 @@
     "gr": "안옥-seoul-mapo",
     "sign": "안옥",
     "addr": "서울 마포구 홍익로 13-4",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": false,
@@ -1217,27 +1199,11 @@
     ]
    },
    {
-    "ko": "일등식당",
-    "gr": "일등식당-seoul-mapo",
-    "sign": "일등식당",
-    "addr": "서울 마포구 방울내로 82",
-    "said": 3,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.56057,
-    "lng": 126.90435,
-    "decoy": [
-     "경양식당",
-     "경주식당"
-    ]
-   },
-   {
     "ko": "양산박",
     "gr": "양산박-seoul-mapo",
     "sign": "양산박",
     "addr": "서울 마포구 마포대로4길 37",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -1253,7 +1219,7 @@
     "gr": "송경솥밥-연남점-seoul-mapo",
     "sign": "송경솥밥",
     "addr": "서울 마포구 성미산로29길 20",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -1269,7 +1235,7 @@
     "gr": "두껍삼-마포직영점-seoul-mapo",
     "sign": "두껍삼",
     "addr": "서울 마포구 독막로 331",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -1281,70 +1247,70 @@
     ]
    },
    {
-    "ko": "황금콩밭",
-    "gr": "황금콩밭-seoul-mapo",
-    "sign": "황금콩밭",
-    "addr": "서울 마포구 마포대로16길 9",
+    "ko": "남도가는길 김형순",
+    "gr": "남도가는길-김형순-seoul-mapo",
+    "sign": "남도가는길 김형순",
+    "addr": "서울 마포구 백범로 18",
     "said": 3,
     "two": false,
     "floor": "",
-    "known": false,
-    "lat": 37.55097,
-    "lng": 126.95673,
+    "known": true,
+    "lat": 37.5532,
+    "lng": 126.9369,
     "decoy": [
-     "황금열차",
-     "황금룡"
+     "남도바지락국수",
+     "남도사계절맛집"
     ]
    },
    {
-    "ko": "오우 연남점",
-    "gr": "오우-연남점-seoul-mapo",
-    "sign": "오우",
-    "addr": "서울 마포구 월드컵북로6길 26",
-    "said": 2,
+    "ko": "이태원사랑채 합정점",
+    "gr": "이태원사랑채-합정점-seoul-mapo",
+    "sign": "이태원사랑채",
+    "addr": "서울 마포구 양화로6길 73",
+    "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.55828,
-    "lng": 126.92012,
+    "lat": 37.54862,
+    "lng": 126.91831,
     "new": true,
     "decoy": [
-     "나우",
-     "모우"
+     "얼음골사랑방",
+     "공원기사식당"
     ]
    },
    {
-    "ko": "옹시미",
-    "gr": "옹시미-seoul-mapo",
-    "sign": "옹시미",
-    "addr": "서울 마포구 월드컵북로4길 59",
+    "ko": "목포식당",
+    "gr": "목포식당-seoul-mapo",
+    "sign": "목포식당",
+    "addr": "서울 마포구 동교로12길 21",
     "said": 1,
     "two": false,
-    "floor": "B",
+    "floor": "",
     "known": true,
-    "lat": 37.55872,
-    "lng": 126.92211,
+    "lat": 37.55347,
+    "lng": 126.91268,
     "new": true,
     "decoy": [
-     "미시엔",
-     "깃시리"
+     "마포식당",
+     "삼포식당"
     ]
    },
    {
-    "ko": "하심정",
-    "gr": "하심정-seoul-mapo",
-    "sign": "하심정",
-    "addr": "서울 마포구 망원로10길 21",
+    "ko": "마음",
+    "gr": "마음-seoul-mapo",
+    "sign": "마음",
+    "addr": "서울 마포구 동교로51길 77-11",
     "said": 1,
     "two": false,
-    "floor": "2",
+    "floor": "",
     "known": true,
-    "lat": 37.55692,
-    "lng": 126.90746,
+    "lat": 37.56556,
+    "lng": 126.92267,
     "new": true,
     "decoy": [
-     "도하정",
-     "가온정"
+     "마몽",
+     "마실"
     ]
    }
   ]
@@ -1357,32 +1323,16 @@
   "ko": "용산",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "용산 카페 추천해 줘",
   "places": [
-   {
-    "ko": "도토리 용산점",
-    "gr": "도토리-용산점-seoul-yongsan",
-    "sign": "도토리",
-    "addr": "서울 용산구 한강대로52길 25-6",
-    "said": 13,
-    "two": true,
-    "floor": "",
-    "known": true,
-    "lat": 37.5319,
-    "lng": 126.9728,
-    "decoy": [
-     "키토리",
-     "미도리"
-    ]
-   },
    {
     "ko": "카페슈스 용산점",
     "gr": "카페슈스-용산점-seoul-yongsan",
     "sign": "카페슈스",
     "addr": "서울 용산구 한강대로7길 17-8",
-    "said": 10,
+    "said": 11,
     "two": false,
     "floor": "",
     "known": false,
@@ -1394,27 +1344,11 @@
     ]
    },
    {
-    "ko": "테디뵈르하우스",
-    "gr": "테디뵈르하우스-seoul-yongsan",
-    "sign": "테디뵈르하우스",
-    "addr": "서울 용산구 한강대로40가길 42",
-    "said": 8,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.5316,
-    "lng": 126.97253,
-    "decoy": [
-     "루마커피하우스",
-     "브라이튼하우스"
-    ]
-   },
-   {
     "ko": "올딧세",
     "gr": "올딧세-seoul-yongsan",
     "sign": "올딧세",
     "addr": "서울 용산구 한강대로21길 29-16",
-    "said": 6,
+    "said": 7,
     "two": false,
     "floor": "",
     "known": true,
@@ -1426,35 +1360,19 @@
     ]
    },
    {
-    "ko": "트래버틴 용산",
-    "gr": "트래버틴-용산-seoul-yongsan",
-    "sign": "트래버틴",
-    "addr": "서울 용산구 한강대로7길 18-7",
-    "said": 4,
-    "two": false,
+    "ko": "테디뵈르하우스",
+    "gr": "테디뵈르하우스-seoul-yongsan",
+    "sign": "테디뵈르하우스",
+    "addr": "서울 용산구 한강대로40가길 42",
+    "said": 7,
+    "two": true,
     "floor": "",
     "known": true,
-    "lat": 37.52488,
-    "lng": 126.96208,
+    "lat": 37.5316,
+    "lng": 126.97253,
     "decoy": [
-     "골드버그",
-     "나래분식"
-    ]
-   },
-   {
-    "ko": "콰이어트 스윙",
-    "gr": "콰이어트-스윙-seoul-yongsan",
-    "sign": "콰이어트 스윙",
-    "addr": "서울 용산구 한강대로7길 22-17",
-    "said": 4,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.52542,
-    "lng": 126.96217,
-    "decoy": [
-     "에이치에스비",
-     "화이트스피어"
+     "루마커피하우스",
+     "브라이튼하우스"
     ]
    },
    {
@@ -1506,6 +1424,38 @@
     ]
    },
    {
+    "ko": "트래버틴 용산",
+    "gr": "트래버틴-용산-seoul-yongsan",
+    "sign": "트래버틴",
+    "addr": "서울 용산구 한강대로7길 18-7",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.52488,
+    "lng": 126.96208,
+    "decoy": [
+     "골드버그",
+     "나래분식"
+    ]
+   },
+   {
+    "ko": "콰이어트 스윙",
+    "gr": "콰이어트-스윙-seoul-yongsan",
+    "sign": "콰이어트 스윙",
+    "addr": "서울 용산구 한강대로7길 22-17",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.52542,
+    "lng": 126.96217,
+    "decoy": [
+     "에이치에스비",
+     "화이트스피어"
+    ]
+   },
+   {
     "ko": "업스탠딩",
     "gr": "업스탠딩-seoul-yongsan",
     "sign": "업스탠딩",
@@ -1522,54 +1472,54 @@
     ]
    },
    {
-    "ko": "도화 아파트먼트 용산점",
-    "gr": "도화-아파트먼트-용산점-seoul-yongsan",
-    "sign": "도화 아파트먼트",
-    "addr": "서울 용산구 한강대로38가길 31",
-    "said": 1,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.53007,
-    "lng": 126.97115,
-    "new": true,
-    "decoy": [
-     "피치매니지먼트",
-     "쏠티캐빈화이트"
-    ]
-   },
-   {
-    "ko": "뮬리노 에스프레소바",
-    "gr": "뮬리노-에스프레소바-아이파크몰-seoul-yongsan",
-    "sign": "뮬리노 에스프레소바",
-    "addr": "서울 용산구 한강대로23길 55",
-    "said": 1,
-    "two": false,
-    "floor": "5",
-    "known": true,
-    "lat": 37.52977,
-    "lng": 126.96474,
-    "new": true,
-    "decoy": [
-     "머큐리에스프레소바",
-     "오우야에스프레소바"
-    ]
-   },
-   {
-    "ko": "쿼츠",
-    "gr": "쿼츠-신용산-seoul-yongsan",
-    "sign": "쿼츠",
-    "addr": "서울 용산구 새창로44길 11",
+    "ko": "히트커피로스터스 이태원",
+    "gr": "히트커피로스터스-이태원-seoul-yongsan",
+    "sign": "히트커피로스터스",
+    "addr": "서울 용산구 이태원로 182",
     "said": 1,
     "two": false,
     "floor": "2",
     "known": true,
-    "lat": 37.53386,
-    "lng": 126.96188,
+    "lat": 37.53437,
+    "lng": 126.9943,
     "new": true,
     "decoy": [
-     "벤츠",
-     "재츠"
+     "볼칸커피로스터스",
+     "콩밭커피로스터"
+    ]
+   },
+   {
+    "ko": "르페르서울",
+    "gr": "르페르서울-seoul-yongsan",
+    "sign": "르페르서울",
+    "addr": "서울 용산구 효창원로64길 10",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.54014,
+    "lng": 126.96241,
+    "new": true,
+    "decoy": [
+     "뽀르누서울",
+     "그래스서울"
+    ]
+   },
+   {
+    "ko": "모닝사이드카페",
+    "gr": "모닝사이드카페-seoul-yongsan",
+    "sign": "모닝사이드카페",
+    "addr": "서울 용산구 한강대로40길 39-11",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.53071,
+    "lng": 126.97185,
+    "new": true,
+    "decoy": [
+     "위드유용산카페",
+     "소하갤러리카페"
     ]
    }
   ]
@@ -1582,8 +1532,8 @@
   "ko": "용산",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "용산 한식 맛집 추천해 줘",
   "places": [
    {
@@ -1591,7 +1541,7 @@
     "gr": "모담-이태원점-seoul-yongsan",
     "sign": "모담",
     "addr": "서울 용산구 장문로 23",
-    "said": 9,
+    "said": 11,
     "two": false,
     "floor": "",
     "known": true,
@@ -1607,7 +1557,7 @@
     "gr": "주도락-신용산본점-seoul-yongsan",
     "sign": "주도락",
     "addr": "서울 용산구 한강대로46길 19",
-    "said": 7,
+    "said": 9,
     "two": false,
     "floor": "",
     "known": true,
@@ -1616,6 +1566,22 @@
     "decoy": [
      "식도락",
      "남도심"
+    ]
+   },
+   {
+    "ko": "선채 용산",
+    "gr": "선채-용산-seoul-yongsan",
+    "sign": "선채",
+    "addr": "서울 용산구 한강대로52길 29-10",
+    "said": 6,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.53162,
+    "lng": 126.97311,
+    "decoy": [
+     "더채반",
+     "선다래"
     ]
    },
    {
@@ -1635,91 +1601,11 @@
     ]
    },
    {
-    "ko": "선채 용산",
-    "gr": "선채-용산-seoul-yongsan",
-    "sign": "선채",
-    "addr": "서울 용산구 한강대로52길 29-10",
-    "said": 4,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.53162,
-    "lng": 126.97311,
-    "decoy": [
-     "더채반",
-     "선다래"
-    ]
-   },
-   {
-    "ko": "난포 한남",
-    "gr": "난포-한남-seoul-yongsan",
-    "sign": "난포",
-    "addr": "서울 용산구 이태원로49길 18",
-    "said": 4,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.53717,
-    "lng": 126.9995,
-    "decoy": [
-     "난초",
-     "캄포"
-    ]
-   },
-   {
-    "ko": "도야집",
-    "gr": "도야집-seoul-yongsan",
-    "sign": "도야집",
-    "addr": "서울 용산구 한강대로52길 27",
-    "said": 4,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.5318,
-    "lng": 126.97263,
-    "decoy": [
-     "도동집",
-     "남도집"
-    ]
-   },
-   {
-    "ko": "더함",
-    "gr": "더함-seoul-yongsan",
-    "sign": "더함",
-    "addr": "서울 용산구 청파로47길 52",
-    "said": 3,
-    "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 37.54497,
-    "lng": 126.96765,
-    "decoy": [
-     "더갓",
-     "더닝"
-    ]
-   },
-   {
-    "ko": "장지녕 간장게장",
-    "gr": "장지녕-간장게장-seoul-yongsan",
-    "sign": "장지녕 간장게장",
-    "addr": "서울 용산구 독서당로 46",
-    "said": 3,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.53235,
-    "lng": 127.00742,
-    "decoy": [
-     "행복은간장밥신",
-     "엔지니어링클럽"
-    ]
-   },
-   {
     "ko": "평양집",
     "gr": "평양집-seoul-yongsan",
     "sign": "평양집",
     "addr": "서울 용산구 한강대로 186",
-    "said": 3,
+    "said": 5,
     "two": false,
     "floor": "",
     "known": false,
@@ -1731,11 +1617,59 @@
     ]
    },
    {
+    "ko": "난포 한남",
+    "gr": "난포-한남-seoul-yongsan",
+    "sign": "난포",
+    "addr": "서울 용산구 이태원로49길 18",
+    "said": 5,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.53717,
+    "lng": 126.9995,
+    "decoy": [
+     "난초",
+     "캄포"
+    ]
+   },
+   {
+    "ko": "데이릿 용산점",
+    "gr": "데이릿-용산점-seoul-yongsan",
+    "sign": "데이릿",
+    "addr": "서울 용산구 한강대로44길 6",
+    "said": 4,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 37.53102,
+    "lng": 126.97026,
+    "decoy": [
+     "노이덴",
+     "놀이터"
+    ]
+   },
+   {
+    "ko": "장지녕 간장게장",
+    "gr": "장지녕-간장게장-seoul-yongsan",
+    "sign": "장지녕 간장게장",
+    "addr": "서울 용산구 독서당로 46",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.53235,
+    "lng": 127.00742,
+    "decoy": [
+     "행복은간장밥신",
+     "엔지니어링클럽"
+    ]
+   },
+   {
     "ko": "도온 숙대입구점",
     "gr": "도온-숙대입구점-seoul-yongsan",
     "sign": "도온 숙대입구점",
     "addr": "서울 용산구 두텁바위로 43",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -1747,54 +1681,70 @@
     ]
    },
    {
-    "ko": "풍성한 만나",
-    "gr": "풍성한-만나-seoul-yongsan",
-    "sign": "풍성한 만나",
-    "addr": "서울 용산구 한강대로52길 7-10",
-    "said": 1,
+    "ko": "금금 용산아이파크몰점",
+    "gr": "금금-용산아이파크몰점-seoul-yongsan",
+    "sign": "금금",
+    "addr": "서울 용산구 한강대로23길 55",
+    "said": 4,
     "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.53258,
-    "lng": 126.97209,
-    "new": true,
+    "floor": "7",
+    "known": true,
+    "lat": 37.52977,
+    "lng": 126.96474,
     "decoy": [
-     "한강손만두",
-     "남도한정식"
+     "금홍",
+     "금강산"
     ]
    },
    {
-    "ko": "성광식당",
-    "gr": "성광식당-seoul-yongsan",
-    "sign": "성광식당",
-    "addr": "서울 용산구 새창로 213-17",
+    "ko": "기마이",
+    "gr": "기마이-seoul-yongsan",
+    "sign": "기마이",
+    "addr": "서울 용산구 한강대로48길 17-3",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.53088,
-    "lng": 126.96789,
+    "lat": 37.53156,
+    "lng": 126.97155,
     "new": true,
     "decoy": [
-     "성원식당",
-     "영광식당"
+     "키마이",
+     "오마이갓"
     ]
    },
    {
-    "ko": "용산 고택",
-    "gr": "용산-고택-seoul-yongsan",
-    "sign": "용산 고택",
-    "addr": "서울 용산구 한강대로54길 27",
+    "ko": "오봉집 숙대입구점",
+    "gr": "오봉집-숙대입구점-seoul-yongsan",
+    "sign": "오봉집 숙대입구점",
+    "addr": "서울 용산구 한강대로 274",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.53257,
-    "lng": 126.97314,
+    "lat": 37.54277,
+    "lng": 126.97292,
     "new": true,
     "decoy": [
-     "용산막창",
-     "용산면가"
+     "뼈탄집숙대입구역점",
+     "빽다방숙대입구역점"
+    ]
+   },
+   {
+    "ko": "해방식당",
+    "gr": "해방식당-seoul-yongsan",
+    "sign": "해방식당",
+    "addr": "서울 용산구 신흥로22길 5",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.54567,
+    "lng": 126.98464,
+    "new": true,
+    "decoy": [
+     "강변식당",
+     "개미식당"
     ]
    }
   ]
@@ -1807,32 +1757,16 @@
   "ko": "을지로",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "을지로 카페 추천해 줘",
   "places": [
-   {
-    "ko": "적당",
-    "gr": "적당-seoul-jung",
-    "sign": "적당",
-    "addr": "서울 중구 을지로 29",
-    "said": 12,
-    "two": true,
-    "floor": "",
-    "known": true,
-    "lat": 37.56649,
-    "lng": 126.98102,
-    "decoy": [
-     "곱당",
-     "괸당"
-    ]
-   },
    {
     "ko": "콘티뉴이티 을지로",
     "gr": "콘티뉴이티-을지로-seoul-jung",
     "sign": "콘티뉴이티",
     "addr": "서울 중구 수표로 30",
-    "said": 8,
+    "said": 9,
     "two": false,
     "floor": "3",
     "known": true,
@@ -1844,11 +1778,27 @@
     ]
    },
    {
+    "ko": "적당",
+    "gr": "적당-seoul-jung",
+    "sign": "적당",
+    "addr": "서울 중구 을지로 29",
+    "said": 9,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.56649,
+    "lng": 126.98102,
+    "decoy": [
+     "곱당",
+     "괸당"
+    ]
+   },
+   {
     "ko": "공간갑",
     "gr": "공간갑-seoul-jung",
     "sign": "공간갑",
     "addr": "서울 중구 수표로 48-8",
-    "said": 6,
+    "said": 8,
     "two": false,
     "floor": "2",
     "known": true,
@@ -1860,11 +1810,43 @@
     ]
    },
    {
+    "ko": "호랑이",
+    "gr": "호랑이-seoul-jung",
+    "sign": "호랑이",
+    "addr": "서울 중구 을지로 157",
+    "said": 6,
+    "two": false,
+    "floor": "3",
+    "known": true,
+    "lat": 37.56752,
+    "lng": 126.99543,
+    "decoy": [
+     "호랑실비",
+     "꼼탱이"
+    ]
+   },
+   {
+    "ko": "피즈소셜클럽",
+    "gr": "피즈소셜클럽-seoul-jung",
+    "sign": "피즈소셜클럽",
+    "addr": "서울 중구 을지로35길 51-4",
+    "said": 5,
+    "two": false,
+    "floor": "4",
+    "known": true,
+    "lat": 37.56905,
+    "lng": 127.00132,
+    "decoy": [
+     "정동소셜클럽",
+     "우리커피클럽"
+    ]
+   },
+   {
     "ko": "을지다방",
     "gr": "을지다방-seoul-jung",
     "sign": "을지다방",
     "addr": "서울 중구 을지로 124-1",
-    "said": 6,
+    "said": 5,
     "two": false,
     "floor": "2",
     "known": true,
@@ -1873,22 +1855,6 @@
     "decoy": [
      "을지다락",
      "을지다이닝"
-    ]
-   },
-   {
-    "ko": "수잔나의앞치마",
-    "gr": "수잔나의앞치마-seoul-jung",
-    "sign": "수잔나의앞치마",
-    "addr": "서울 중구 퇴계로49길 24",
-    "said": 5,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.56332,
-    "lng": 126.99959,
-    "decoy": [
-     "다동골뱅이치킨",
-     "비에스제이치킨"
     ]
    },
    {
@@ -1924,43 +1890,11 @@
     ]
    },
    {
-    "ko": "호랑이",
-    "gr": "호랑이-seoul-jung",
-    "sign": "호랑이",
-    "addr": "서울 중구 을지로 157",
-    "said": 4,
-    "two": false,
-    "floor": "3",
-    "known": true,
-    "lat": 37.56752,
-    "lng": 126.99543,
-    "decoy": [
-     "호랑실비",
-     "꼼탱이"
-    ]
-   },
-   {
-    "ko": "피즈소셜클럽",
-    "gr": "피즈소셜클럽-seoul-jung",
-    "sign": "피즈소셜클럽",
-    "addr": "서울 중구 을지로35길 51-4",
-    "said": 3,
-    "two": false,
-    "floor": "4",
-    "known": true,
-    "lat": 37.56905,
-    "lng": 127.00132,
-    "decoy": [
-     "정동소셜클럽",
-     "우리커피클럽"
-    ]
-   },
-   {
     "ko": "필요의 방",
     "gr": "필요의-방-seoul-jung",
     "sign": "필요의 방",
     "addr": "서울 중구 을지로 192",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "3",
     "known": true,
@@ -1972,20 +1906,70 @@
     ]
    },
    {
-    "ko": "챔프커피",
-    "gr": "챔프커피-seoul-jung",
-    "sign": "챔프커피",
-    "addr": "서울 중구 을지로 157",
+    "ko": "수잔나의앞치마",
+    "gr": "수잔나의앞치마-seoul-jung",
+    "sign": "수잔나의앞치마",
+    "addr": "서울 중구 퇴계로49길 24",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.56332,
+    "lng": 126.99959,
+    "decoy": [
+     "다동골뱅이치킨",
+     "비에스제이치킨"
+    ]
+   },
+   {
+    "ko": "살롱컵오브티",
+    "gr": "살롱컵오브티-seoul-jung",
+    "sign": "살롱컵오브티",
+    "addr": "서울 중구 충무로 50-6",
     "said": 1,
     "two": false,
     "floor": "3",
     "known": true,
-    "lat": 37.56752,
-    "lng": 126.99543,
+    "lat": 37.56558,
+    "lng": 126.99316,
     "new": true,
     "decoy": [
-     "리프커피",
-     "먼프커피"
+     "살롱드뤄니",
+     "메종피오니에"
+    ]
+   },
+   {
+    "ko": "인현골방",
+    "gr": "인현골방-seoul-jung",
+    "sign": "인현골방",
+    "addr": "서울 중구 마른내로 60-1",
+    "said": 1,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 37.56417,
+    "lng": 126.99451,
+    "new": true,
+    "decoy": [
+     "약현떡방",
+     "영동골방"
+    ]
+   },
+   {
+    "ko": "어펜드커피로스터스",
+    "gr": "어펜드커피로스터스-seoul-jung",
+    "sign": "어펜드커피로스터스",
+    "addr": "서울 중구 명동3길 17",
+    "said": 1,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 37.56453,
+    "lng": 126.98342,
+    "new": true,
+    "decoy": [
+     "어페어커피장충점",
+     "파브스커피서소문점"
     ]
    }
   ]
@@ -1998,16 +1982,32 @@
   "ko": "을지로",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "을지로 한식 맛집 추천해 줘",
   "places": [
+   {
+    "ko": "부오상회 을지로점",
+    "gr": "부오상회-을지로점-seoul-jung",
+    "sign": "부오상회",
+    "addr": "서울 중구 수표로10길 5-5",
+    "said": 8,
+    "two": true,
+    "floor": "",
+    "known": true,
+    "lat": 37.56383,
+    "lng": 126.99059,
+    "decoy": [
+     "대구상회",
+     "동고상회"
+    ]
+   },
    {
     "ko": "우래옥",
     "gr": "우래옥-seoul-jung",
     "sign": "우래옥",
     "addr": "서울 중구 창경궁로 62-29",
-    "said": 6,
+    "said": 7,
     "two": false,
     "floor": "",
     "known": false,
@@ -2019,35 +2019,35 @@
     ]
    },
    {
-    "ko": "부오상회 을지로점",
-    "gr": "부오상회-을지로점-seoul-jung",
-    "sign": "부오상회",
-    "addr": "서울 중구 수표로10길 5-5",
-    "said": 5,
+    "ko": "한식왕비집 을지로점",
+    "gr": "한식왕비집-을지로점-seoul-jung",
+    "sign": "한식왕비집",
+    "addr": "서울 중구 명동7길 21",
+    "said": 7,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.56383,
-    "lng": 126.99059,
+    "lat": 37.56473,
+    "lng": 126.98386,
     "decoy": [
-     "대구상회",
-     "동고상회"
+     "명동왕비집",
+     "한성왕족발"
     ]
    },
    {
-    "ko": "을지로 전주옥",
-    "gr": "을지로-전주옥-seoul-jung",
-    "sign": "을지로 전주옥",
-    "addr": "서울 중구 을지로 101",
-    "said": 5,
-    "two": false,
+    "ko": "산수갑산",
+    "gr": "산수갑산-seoul-jung",
+    "sign": "산수갑산",
+    "addr": "서울 중구 을지로20길 24",
+    "said": 6,
+    "two": true,
     "floor": "",
-    "known": true,
-    "lat": 37.56644,
-    "lng": 126.98917,
+    "known": false,
+    "lat": 37.56541,
+    "lng": 126.99533,
     "decoy": [
-     "을지로맥주집",
-     "을지로골뱅이"
+     "삼수갑산엔",
+     "갑도물산"
     ]
    },
    {
@@ -2055,7 +2055,7 @@
     "gr": "도성-닭한마리-seoul-jung",
     "sign": "도성 닭한마리",
     "addr": "서울 중구 을지로43길 30",
-    "said": 4,
+    "said": 6,
     "two": false,
     "floor": "2",
     "known": true,
@@ -2064,6 +2064,70 @@
     "decoy": [
      "대성닭한마리",
      "남산닭한마리"
+    ]
+   },
+   {
+    "ko": "능동미나리 을지로점",
+    "gr": "능동미나리-을지로점-seoul-jung",
+    "sign": "능동미나리",
+    "addr": "서울 중구 을지로 120",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.56611,
+    "lng": 126.99122,
+    "decoy": [
+     "명동미성옥",
+     "청도미나리식당"
+    ]
+   },
+   {
+    "ko": "남도한식정든님",
+    "gr": "남도한식정든님-seoul-jung",
+    "sign": "남도한식정든님",
+    "addr": "서울 중구 세종대로14길 22-7",
+    "said": 4,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 37.56249,
+    "lng": 126.97799,
+    "decoy": [
+     "남도복국신당점",
+     "정동분식정동가"
+    ]
+   },
+   {
+    "ko": "동화고옥 을지로점",
+    "gr": "동화고옥-을지로점-seoul-jung",
+    "sign": "동화고옥",
+    "addr": "서울 중구 한강대로 416",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.55551,
+    "lng": 126.97376,
+    "decoy": [
+     "동화식당",
+     "동고상회"
+    ]
+   },
+   {
+    "ko": "동원집",
+    "gr": "동원집-seoul-jung",
+    "sign": "동원집",
+    "addr": "서울 중구 퇴계로27길 48",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.56334,
+    "lng": 126.99134,
+    "decoy": [
+     "대원집",
+     "동굴집"
     ]
    },
    {
@@ -2083,134 +2147,54 @@
     ]
    },
    {
-    "ko": "한식왕비집 을지로점",
-    "gr": "한식왕비집-을지로점-seoul-jung",
-    "sign": "한식왕비집",
-    "addr": "서울 중구 명동7길 21",
-    "said": 4,
+    "ko": "대성닭한마리",
+    "gr": "대성닭한마리-seoul-jung",
+    "sign": "대성닭한마리",
+    "addr": "서울 중구 퇴계로27길 50",
+    "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.56473,
-    "lng": 126.98386,
+    "lat": 37.56342,
+    "lng": 126.99136,
+    "new": true,
     "decoy": [
-     "명동왕비집",
-     "한성왕족발"
+     "대복닭한마리",
+     "도성닭한마리"
     ]
    },
    {
-    "ko": "능동미나리 을지로점",
-    "gr": "능동미나리-을지로점-seoul-jung",
-    "sign": "능동미나리",
-    "addr": "서울 중구 을지로 120",
-    "said": 3,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.56611,
-    "lng": 126.99122,
-    "decoy": [
-     "명동미성옥",
-     "청도미나리식당"
-    ]
-   },
-   {
-    "ko": "남도한식정든님",
-    "gr": "남도한식정든님-seoul-jung",
-    "sign": "남도한식정든님",
-    "addr": "서울 중구 세종대로14길 22-7",
-    "said": 3,
-    "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 37.56249,
-    "lng": 126.97799,
-    "decoy": [
-     "남도복국신당점",
-     "정동분식정동가"
-    ]
-   },
-   {
-    "ko": "평래옥",
-    "gr": "평래옥-seoul-jung",
-    "sign": "평래옥",
-    "addr": "서울 중구 마른내로 21-1",
-    "said": 3,
+    "ko": "진진만두 시청점",
+    "gr": "진진만두-시청점-seoul-jung",
+    "sign": "진진만두 시청점",
+    "addr": "서울 중구 을지로 6",
+    "said": 1,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 37.56491,
-    "lng": 126.99039,
-    "decoy": [
-     "우래옥",
-     "태평옥"
-    ]
-   },
-   {
-    "ko": "도야집 을지로점",
-    "gr": "도야집-을지로점-seoul-jung",
-    "sign": "도야집",
-    "addr": "서울 중구 수표로12길 31",
-    "said": 3,
-    "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 37.56406,
-    "lng": 126.99205,
-    "decoy": [
-     "진도집",
-     "가야성"
-    ]
-   },
-   {
-    "ko": "명동정",
-    "gr": "명동정-seoul-jung",
-    "sign": "명동정",
-    "addr": "서울 중구 삼일대로 299",
-    "said": 1,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.56156,
-    "lng": 126.98847,
+    "lat": 37.56538,
+    "lng": 126.97922,
     "new": true,
     "decoy": [
-     "명동옥",
-     "명동교자"
+     "마녀김밥시청점",
+     "우장간두타몰점"
     ]
    },
    {
-    "ko": "대한광",
-    "gr": "대한광-seoul-jung",
-    "sign": "대한광",
-    "addr": "서울 중구 을지로14길 28",
+    "ko": "전주집",
+    "gr": "전주집-seoul-jung",
+    "sign": "전주집",
+    "addr": "서울 중구 수표로 48-18",
     "said": 1,
-    "two": false,
+    "two": true,
     "floor": "",
-    "known": true,
-    "lat": 37.565,
-    "lng": 126.99209,
+    "known": false,
+    "lat": 37.56542,
+    "lng": 126.99067,
     "new": true,
     "decoy": [
-     "대한트럭",
-     "대상해"
-    ]
-   },
-   {
-    "ko": "충무로한양집",
-    "gr": "충무로한양집-seoul-jung",
-    "sign": "충무로한양집",
-    "addr": "서울 중구 퇴계로31길 14",
-    "said": 1,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.56181,
-    "lng": 126.99239,
-    "new": true,
-    "decoy": [
-     "충무로이층집",
-     "충무로구룡포"
+     "광주집",
+     "맥주집"
     ]
    }
   ]
@@ -2223,8 +2207,8 @@
   "ko": "강남",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "강남 카페 추천해 줘",
   "places": [
    {
@@ -2233,7 +2217,7 @@
     "sign": "셀렉티드닉스",
     "addr": "서울 강남구 테헤란로4길 37",
     "said": 14,
-    "two": false,
+    "two": true,
     "floor": "",
     "known": true,
     "lat": 37.49619,
@@ -2244,27 +2228,11 @@
     ]
    },
    {
-    "ko": "썸띵어바웃커피",
-    "gr": "썸띵어바웃커피-seoul-gangnam",
-    "sign": "썸띵어바웃커피",
-    "addr": "서울 강남구 강남대로102길 30",
-    "said": 12,
-    "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 37.50283,
-    "lng": 127.02781,
-    "decoy": [
-     "원모어미닛커피",
-     "드럭스토어커피"
-    ]
-   },
-   {
     "ko": "퍼스트커피랩",
     "gr": "퍼스트커피랩-seoul-gangnam",
     "sign": "퍼스트커피랩",
     "addr": "서울 강남구 봉은사로6길 39",
-    "said": 10,
+    "said": 9,
     "two": false,
     "floor": "",
     "known": true,
@@ -2276,12 +2244,28 @@
     ]
    },
    {
+    "ko": "썸띵어바웃커피",
+    "gr": "썸띵어바웃커피-seoul-gangnam",
+    "sign": "썸띵어바웃커피",
+    "addr": "서울 강남구 강남대로102길 30",
+    "said": 9,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 37.50283,
+    "lng": 127.02781,
+    "decoy": [
+     "원모어미닛커피",
+     "드럭스토어커피"
+    ]
+   },
+   {
     "ko": "베이커스트 브라운",
     "gr": "베이커스트-브라운-seoul-gangnam",
     "sign": "베이커스트 브라운",
     "addr": "서울 강남구 강남대로102길 21",
-    "said": 7,
-    "two": false,
+    "said": 8,
+    "two": true,
     "floor": "",
     "known": false,
     "lat": 37.5025,
@@ -2297,7 +2281,7 @@
     "sign": "알베르",
     "addr": "서울 강남구 강남대로102길 34",
     "said": 7,
-    "two": false,
+    "two": true,
     "floor": "",
     "known": false,
     "lat": 37.50305,
@@ -2328,8 +2312,8 @@
     "gr": "소나-seoul-gangnam",
     "sign": "소나",
     "addr": "서울 강남구 강남대로162길 40",
-    "said": 3,
-    "two": false,
+    "said": 4,
+    "two": true,
     "floor": "",
     "known": false,
     "lat": 37.5207,
@@ -2344,7 +2328,7 @@
     "gr": "프라텔리-seoul-gangnam",
     "sign": "프라텔리",
     "addr": "서울 강남구 봉은사로4길 31",
-    "said": 3,
+    "said": 2,
     "two": false,
     "floor": "",
     "known": true,
@@ -2356,69 +2340,86 @@
     ]
    },
    {
-    "ko": "사운즈커피 프리미어 강남",
-    "gr": "사운즈커피-프리미어-강남-seoul-gangnam",
-    "sign": "사운즈커피 프리미어",
-    "addr": "서울 강남구 강남대로 358",
-    "said": 3,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.49506,
-    "lng": 127.0298,
-    "decoy": [
-     "컴포즈커피강남을지",
-     "컴포즈커피개포동점"
-    ]
-   },
-   {
-    "ko": "빠니드 엠 무니",
-    "gr": "빠니드-엠-무니-seoul-gangnam",
-    "sign": "빠니드 엠 무니",
-    "addr": "서울 강남구 압구정로56길 16",
-    "said": 3,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.5268,
-    "lng": 127.03972,
-    "decoy": [
-     "빠우스타필드",
-     "굿푸드앤카페"
-    ]
-   },
-   {
     "ko": "라브리크 서울",
     "gr": "라브리크-서울-seoul-gangnam",
     "sign": "라브리크",
     "addr": "서울 강남구 봉은사로18길 66",
-    "said": 1,
+    "said": 2,
     "two": false,
     "floor": "2",
     "known": true,
     "lat": 37.50241,
     "lng": 127.02793,
-    "new": true,
     "decoy": [
      "파브리끄",
      "램브라튼"
     ]
    },
    {
-    "ko": "노크 커피바 선릉",
-    "gr": "노크-커피바-선릉-seoul-gangnam",
-    "sign": "노크 커피바 선릉",
-    "addr": "서울 강남구 역삼로67길 15",
+    "ko": "소과당 강남본점",
+    "gr": "소과당-강남본점-seoul-gangnam",
+    "sign": "소과당",
+    "addr": "서울 강남구 강남대로96길 12",
+    "said": 2,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 37.49973,
+    "lng": 127.02807,
+    "decoy": [
+     "구구당",
+     "국미당"
+    ]
+   },
+   {
+    "ko": "센티넬",
+    "gr": "센티넬-seoul-gangnam",
+    "sign": "센티넬",
+    "addr": "서울 강남구 압구정로10길 30-5",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.50236,
-    "lng": 127.0528,
+    "lat": 37.52183,
+    "lng": 127.02163,
     "new": true,
     "decoy": [
-     "인크커피스타필드",
-     "다운타우너선릉"
+     "센티맷",
+     "래티브"
+    ]
+   },
+   {
+    "ko": "스탠다드브레드",
+    "gr": "스탠다드브레드-seoul-gangnam",
+    "sign": "스탠다드브레드",
+    "addr": "서울 강남구 도산대로53길 13",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.52405,
+    "lng": 127.03827,
+    "new": true,
+    "decoy": [
+     "스탠다드시스템",
+     "스탠다드메이커스"
+    ]
+   },
+   {
+    "ko": "마르케",
+    "gr": "마르케-seoul-gangnam",
+    "sign": "마르케",
+    "addr": "서울 강남구 강남대로124길 5",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.50888,
+    "lng": 127.02313,
+    "new": true,
+    "decoy": [
+     "마르르",
+     "마케집"
     ]
    }
   ]
@@ -2431,8 +2432,8 @@
   "ko": "강남",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "강남 한식 맛집 추천해 줘",
   "places": [
    {
@@ -2440,7 +2441,7 @@
     "gr": "무월식탁-강남점-seoul-gangnam",
     "sign": "무월식탁",
     "addr": "서울 강남구 강남대로102길 23",
-    "said": 5,
+    "said": 7,
     "two": true,
     "floor": "",
     "known": false,
@@ -2456,7 +2457,7 @@
     "gr": "봉우리-역삼본점-seoul-gangnam",
     "sign": "봉우리",
     "addr": "서울 강남구 논현로94길 25-3",
-    "said": 3,
+    "said": 4,
     "two": true,
     "floor": "",
     "known": false,
@@ -2472,7 +2473,7 @@
     "gr": "농민백암순대-강남직영점-seoul-gangnam",
     "sign": "농민백암순대",
     "addr": "서울 강남구 역삼로3길 20-4",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -2488,7 +2489,7 @@
     "gr": "해담채-강남점-seoul-gangnam",
     "sign": "해담채",
     "addr": "서울 강남구 논현로85길 70",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -2497,6 +2498,86 @@
     "decoy": [
      "해담스시",
      "해담일식"
+    ]
+   },
+   {
+    "ko": "주도락 강남점",
+    "gr": "주도락-강남점-seoul-gangnam",
+    "sign": "주도락",
+    "addr": "서울 강남구 강남대로96길 18",
+    "said": 3,
+    "two": true,
+    "floor": "",
+    "known": true,
+    "lat": 37.49987,
+    "lng": 127.02846,
+    "decoy": [
+     "맛도락",
+     "쌈도락"
+    ]
+   },
+   {
+    "ko": "나주본가왕갈비탕 강남본점",
+    "gr": "나주본가왕갈비탕-강남본점-seoul-gangnam",
+    "sign": "나주본가왕갈비탕",
+    "addr": "서울 강남구 역삼로1길 19",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.49449,
+    "lng": 127.03015,
+    "decoy": [
+     "나주본가설렁탕",
+     "나더감자탕감자탕"
+    ]
+   },
+   {
+    "ko": "할머니의 부뚜막 강남역점",
+    "gr": "할머니의-부뚜막-강남역점-seoul-gangnam",
+    "sign": "할머니의 부뚜막",
+    "addr": "서울 강남구 삼성로95길 24",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.50769,
+    "lng": 127.05373,
+    "decoy": [
+     "할머니순두부",
+     "할머니분식"
+    ]
+   },
+   {
+    "ko": "온심옥 역삼본점",
+    "gr": "온심옥-역삼본점-seoul-gangnam",
+    "sign": "온심옥",
+    "addr": "서울 강남구 테헤란로25길 31",
+    "said": 2,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.50259,
+    "lng": 127.03497,
+    "decoy": [
+     "감미옥",
+     "개화옥"
+    ]
+   },
+   {
+    "ko": "다온정",
+    "gr": "다온정-seoul-gangnam",
+    "sign": "다온정",
+    "addr": "서울 강남구 봉은사로63길 7",
+    "said": 2,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.51193,
+    "lng": 127.04696,
+    "decoy": [
+     "다온반상",
+     "다온식당"
     ]
    },
    {
@@ -2516,135 +2597,37 @@
     ]
    },
    {
-    "ko": "주도락 강남점",
-    "gr": "주도락-강남점-seoul-gangnam",
-    "sign": "주도락",
-    "addr": "서울 강남구 강남대로96길 18",
-    "said": 2,
-    "two": true,
-    "floor": "",
+    "ko": "밍글스",
+    "gr": "밍글스-seoul-gangnam",
+    "sign": "밍글스",
+    "addr": "서울 강남구 도산대로67길 19",
+    "said": 1,
+    "two": false,
+    "floor": "2",
     "known": true,
-    "lat": 37.49987,
-    "lng": 127.02846,
+    "lat": 37.52537,
+    "lng": 127.04417,
     "new": true,
     "decoy": [
-     "맛도락",
-     "쌈도락"
+     "고마스",
+     "나이스"
     ]
    },
    {
-    "ko": "나주본가왕갈비탕 강남본점",
-    "gr": "나주본가왕갈비탕-강남본점-seoul-gangnam",
-    "sign": "나주본가왕갈비탕",
-    "addr": "서울 강남구 역삼로1길 19",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.49449,
-    "lng": 127.03015,
-    "decoy": [
-     "나주본가설렁탕",
-     "나더감자탕감자탕"
-    ]
-   },
-   {
-    "ko": "할머니의 부뚜막 강남역점",
-    "gr": "할머니의-부뚜막-강남역점-seoul-gangnam",
-    "sign": "할머니의 부뚜막",
-    "addr": "서울 강남구 삼성로95길 24",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.50769,
-    "lng": 127.05373,
-    "decoy": [
-     "할머니순두부",
-     "할머니분식"
-    ]
-   },
-   {
-    "ko": "정희 강남역점",
-    "gr": "정희-강남역점-seoul-gangnam",
-    "sign": "정희",
-    "addr": "서울 강남구 강남대로102길 15",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.5022,
-    "lng": 127.02698,
-    "decoy": [
-     "복희",
-     "정돈"
-    ]
-   },
-   {
-    "ko": "뱃고동",
-    "gr": "뱃고동-seoul-gangnam",
-    "sign": "뱃고동",
-    "addr": "서울 강남구 언주로172길 54",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.52684,
-    "lng": 127.03803,
-    "decoy": [
-     "고고니",
-     "고고램"
-    ]
-   },
-   {
-    "ko": "무안회관 청담점",
-    "gr": "무안회관-청담점-seoul-gangnam",
-    "sign": "무안회관",
-    "addr": "서울 강남구 선릉로 748",
+    "ko": "영동장어",
+    "gr": "영동장어-seoul-gangnam",
+    "sign": "영동장어",
+    "addr": "서울 강남구 언주로148길 8",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.52184,
-    "lng": 127.04136,
+    "lat": 37.52031,
+    "lng": 127.03534,
     "new": true,
     "decoy": [
-     "가족회관",
-     "동남회관"
-    ]
-   },
-   {
-    "ko": "청목",
-    "gr": "청목-seoul-gangnam",
-    "sign": "청목",
-    "addr": "서울 강남구 테헤란로 124",
-    "said": 1,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.49879,
-    "lng": 127.0317,
-    "new": true,
-    "decoy": [
-     "골목",
-     "길목"
-    ]
-   },
-   {
-    "ko": "대진도원참치 강남역점",
-    "gr": "대진도원참치-강남역점-seoul-gangnam",
-    "sign": "대진도원참치",
-    "addr": "서울 강남구 테헤란로 113",
-    "said": 1,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.49898,
-    "lng": 127.02954,
-    "new": true,
-    "decoy": [
-     "누리초밥참치",
-     "교촌치킨대치"
+     "강남장어",
+     "논현장어"
     ]
    }
   ]
@@ -2657,8 +2640,8 @@
   "ko": "신촌",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "신촌 카페 추천해 줘",
   "places": [
    {
@@ -2666,7 +2649,7 @@
     "gr": "클로리스-신촌본점-seoul-seodaemun",
     "sign": "클로리스",
     "addr": "서울 서대문구 연세로4길 38",
-    "said": 10,
+    "said": 9,
     "two": true,
     "floor": "",
     "known": false,
@@ -2682,8 +2665,8 @@
     "gr": "포티드-seoul-seodaemun",
     "sign": "포티드",
     "addr": "서울 서대문구 명물길 36-3",
-    "said": 8,
-    "two": true,
+    "said": 6,
+    "two": false,
     "floor": "",
     "known": true,
     "lat": 37.55826,
@@ -2694,43 +2677,11 @@
     ]
    },
    {
-    "ko": "트리클",
-    "gr": "트리클-신촌-seoul-seodaemun",
-    "sign": "트리클",
-    "addr": "서울 서대문구 연세로 3-3",
-    "said": 7,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.55589,
-    "lng": 126.9366,
-    "decoy": [
-     "몰리스",
-     "몰리아"
-    ]
-   },
-   {
-    "ko": "구수서울",
-    "gr": "구수서울-seoul-seodaemun",
-    "sign": "구수서울",
-    "addr": "서울 서대문구 신촌로 141",
-    "said": 4,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.55686,
-    "lng": 126.94157,
-    "decoy": [
-     "구쁜소리",
-     "구어줄게"
-    ]
-   },
-   {
     "ko": "독수리다방",
     "gr": "독수리다방-seoul-seodaemun",
     "sign": "독수리다방",
     "addr": "서울 서대문구 연세로 36",
-    "said": 4,
+    "said": 5,
     "two": false,
     "floor": "8",
     "known": true,
@@ -2739,6 +2690,22 @@
     "decoy": [
      "독수리상회",
      "리정원다옴"
+    ]
+   },
+   {
+    "ko": "트리클",
+    "gr": "트리클-신촌-seoul-seodaemun",
+    "sign": "트리클",
+    "addr": "서울 서대문구 연세로 3-3",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.55589,
+    "lng": 126.9366,
+    "decoy": [
+     "몰리스",
+     "몰리아"
     ]
    },
    {
@@ -2758,11 +2725,75 @@
     ]
    },
    {
+    "ko": "구수서울",
+    "gr": "구수서울-seoul-seodaemun",
+    "sign": "구수서울",
+    "addr": "서울 서대문구 신촌로 141",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.55686,
+    "lng": 126.94157,
+    "decoy": [
+     "구쁜소리",
+     "구어줄게"
+    ]
+   },
+   {
+    "ko": "미네르바",
+    "gr": "미네르바-seoul-seodaemun",
+    "sign": "미네르바",
+    "addr": "서울 서대문구 명물길 18",
+    "said": 2,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.55769,
+    "lng": 126.93784,
+    "decoy": [
+     "동네한바퀴",
+     "굽네치킨"
+    ]
+   },
+   {
+    "ko": "식물가 테라스",
+    "gr": "식물가-테라스-seoul-seodaemun",
+    "sign": "식물가 테라스",
+    "addr": "서울 서대문구 명물길 36-6",
+    "said": 2,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.55808,
+    "lng": 126.93866,
+    "decoy": [
+     "배스킨라빈스",
+     "베스킨라빈스"
+    ]
+   },
+   {
+    "ko": "스타벅스 현대신촌점",
+    "gr": "스타벅스-현대신촌점-seoul-seodaemun",
+    "sign": "스타벅스",
+    "addr": "서울 서대문구 신촌로 83",
+    "said": 2,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.55608,
+    "lng": 126.93584,
+    "decoy": [
+     "스페이스",
+     "부타스시"
+    ]
+   },
+   {
     "ko": "블랙번즈",
     "gr": "블랙번즈-seoul-seodaemun",
     "sign": "블랙번즈",
     "addr": "서울 서대문구 연세로7안길 42",
-    "said": 3,
+    "said": 2,
     "two": false,
     "floor": "2",
     "known": true,
@@ -2774,85 +2805,37 @@
     ]
    },
    {
-    "ko": "와플잇업",
-    "gr": "와플잇업-seoul-seodaemun",
-    "sign": "와플잇업",
-    "addr": "서울 서대문구 이화여대3길 42-19",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.55824,
-    "lng": 126.94334,
-    "decoy": [
-     "라플로르",
-     "밀플랜비"
-    ]
-   },
-   {
-    "ko": "호밀밭",
-    "gr": "호밀밭-seoul-seodaemun",
-    "sign": "호밀밭",
-    "addr": "서울 서대문구 신촌역로 43",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.55895,
-    "lng": 126.94064,
-    "decoy": [
-     "버밀당",
-     "호남집"
-    ]
-   },
-   {
-    "ko": "포엠",
-    "gr": "포엠-seoul-seodaemun",
-    "sign": "포엠",
-    "addr": "서울 서대문구 연세로 25",
-    "said": 2,
+    "ko": "투썸플레이스 신촌연세로점",
+    "gr": "투썸플레이스-신촌연세로점-seoul-seodaemun",
+    "sign": "투썸플레이스",
+    "addr": "서울 서대문구 연세로 28",
+    "said": 1,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 37.5579,
-    "lng": 126.93669,
-    "decoy": [
-     "포미",
-     "포실"
-    ]
-   },
-   {
-    "ko": "라플로레종",
-    "gr": "라플로레종-seoul-seodaemun",
-    "sign": "라플로레종",
-    "addr": "서울 서대문구 연세로12길 37-3",
-    "said": 1,
-    "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 37.55924,
-    "lng": 126.93895,
+    "lat": 37.55809,
+    "lng": 126.93712,
     "new": true,
     "decoy": [
-     "라플로르",
-     "더플레이트"
+     "시트플레이스",
+     "카페플레이스"
     ]
    },
    {
-    "ko": "식물가 테라스",
-    "gr": "식물가-테라스-seoul-seodaemun",
-    "sign": "식물가 테라스",
-    "addr": "서울 서대문구 명물길 36-6",
+    "ko": "커피빈 신촌점",
+    "gr": "커피빈-신촌점-seoul-seodaemun",
+    "sign": "커피빈",
+    "addr": "서울 서대문구 연세로 8-1",
     "said": 1,
     "two": false,
     "floor": "",
-    "known": true,
-    "lat": 37.55808,
-    "lng": 126.93866,
+    "known": false,
+    "lat": 37.55634,
+    "lng": 126.9373,
     "new": true,
     "decoy": [
-     "배스킨라빈스",
-     "베스킨라빈스"
+     "커피랩",
+     "커피팝"
     ]
    }
   ]
@@ -2865,8 +2848,8 @@
   "ko": "신촌",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "신촌 한식 맛집 추천해 줘",
   "places": [
    {
@@ -2874,7 +2857,7 @@
     "gr": "담산-신촌본점-seoul-seodaemun",
     "sign": "담산",
     "addr": "서울 서대문구 연세로5다길 5",
-    "said": 11,
+    "said": 12,
     "two": false,
     "floor": "",
     "known": true,
@@ -2890,7 +2873,7 @@
     "gr": "평안도식당-신촌점-seoul-seodaemun",
     "sign": "평안도식당",
     "addr": "서울 서대문구 연세로4길 12",
-    "said": 6,
+    "said": 8,
     "two": false,
     "floor": "",
     "known": true,
@@ -2906,7 +2889,7 @@
     "gr": "신촌수제비-seoul-seodaemun",
     "sign": "신촌수제비",
     "addr": "서울 서대문구 신촌로 87-8",
-    "said": 6,
+    "said": 7,
     "two": false,
     "floor": "",
     "known": true,
@@ -2922,8 +2905,8 @@
     "gr": "주막보리밥-seoul-seodaemun",
     "sign": "주막보리밥",
     "addr": "서울 서대문구 신촌로 17",
-    "said": 4,
-    "two": true,
+    "said": 6,
+    "two": false,
     "floor": "",
     "known": true,
     "lat": 37.55821,
@@ -2938,7 +2921,7 @@
     "gr": "나주어반-seoul-seodaemun",
     "sign": "나주어반",
     "addr": "서울 서대문구 연세로2마길 29",
-    "said": 4,
+    "said": 5,
     "two": false,
     "floor": "",
     "known": true,
@@ -2950,27 +2933,11 @@
     ]
    },
    {
-    "ko": "맨도롱 식당",
-    "gr": "맨도롱-식당-seoul-seodaemun",
-    "sign": "맨도롱 식당",
-    "addr": "서울 서대문구 연세로5가길 8-3",
-    "said": 3,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.55747,
-    "lng": 126.93615,
-    "decoy": [
-     "식도락식당",
-     "평안도식당"
-    ]
-   },
-   {
     "ko": "이로운 밥상",
     "gr": "이로운-밥상-seoul-seodaemun",
     "sign": "이로운 밥상",
     "addr": "서울 서대문구 연대동문길 27-6",
-    "said": 2,
+    "said": 4,
     "two": false,
     "floor": "2",
     "known": true,
@@ -2986,7 +2953,7 @@
     "gr": "소신이쏘-seoul-seodaemun",
     "sign": "소신이쏘",
     "addr": "서울 서대문구 연세로5가길 19",
-    "said": 2,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -2998,11 +2965,27 @@
     ]
    },
    {
+    "ko": "맨도롱 식당",
+    "gr": "맨도롱-식당-seoul-seodaemun",
+    "sign": "맨도롱 식당",
+    "addr": "서울 서대문구 연세로5가길 8-3",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.55747,
+    "lng": 126.93615,
+    "decoy": [
+     "식도락식당",
+     "평안도식당"
+    ]
+   },
+   {
     "ko": "한림돈가",
     "gr": "한림돈가-본점-seoul-seodaemun",
     "sign": "한림돈가",
     "addr": "서울 서대문구 연세로7안길 16-4",
-    "said": 2,
+    "said": 3,
     "two": false,
     "floor": "",
     "known": true,
@@ -3018,7 +3001,7 @@
     "gr": "연희보리밥-seoul-seodaemun",
     "sign": "연희보리밥",
     "addr": "서울 서대문구 연희맛로 33",
-    "said": 2,
+    "said": 3,
     "two": false,
     "floor": "",
     "known": true,
@@ -3030,54 +3013,37 @@
     ]
    },
    {
-    "ko": "담솥 신촌점",
-    "gr": "담솥-신촌점-seoul-seodaemun",
-    "sign": "담솥",
-    "addr": "서울 서대문구 연세로4길 1",
+    "ko": "어구생",
+    "gr": "어구생-seoul-seodaemun",
+    "sign": "어구생",
+    "addr": "서울 서대문구 연희로 188-1",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.55707,
-    "lng": 126.93714,
+    "lat": 37.57389,
+    "lng": 126.93585,
     "new": true,
     "decoy": [
-     "담음",
-     "한솥"
+     "구구족",
+     "누구나"
     ]
    },
    {
-    "ko": "도토리칼국수",
-    "gr": "도토리칼국수-seoul-seodaemun",
-    "sign": "도토리칼국수",
-    "addr": "서울 서대문구 명물길 27-19",
+    "ko": "고미정 연희본점",
+    "gr": "고미정-연희본점-seoul-seodaemun",
+    "sign": "고미정",
+    "addr": "서울 서대문구 연희로26길 28",
     "said": 1,
     "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.55877,
-    "lng": 126.93818,
-    "new": true,
-    "decoy": [
-     "도깨비칼국수",
-     "맛있는칼국수"
-    ]
-   },
-   {
-    "ko": "밥은 먹었어",
-    "gr": "밥은-먹었어-seoul-seodaemun",
-    "sign": "밥은 먹었어",
-    "addr": "서울 서대문구 성산로22길 10",
-    "said": 1,
-    "two": false,
-    "floor": "",
+    "floor": "2",
     "known": true,
-    "lat": 37.56025,
-    "lng": 126.93357,
+    "lat": 37.5727,
+    "lng": 126.93704,
     "new": true,
     "decoy": [
-     "감자와비어",
-     "김은수참치"
+     "고기랑",
+     "고냉지"
     ]
    }
   ]
@@ -3090,33 +3056,17 @@
   "ko": "송파",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "송파 카페 추천해 줘",
   "places": [
-   {
-    "ko": "웰하우스",
-    "gr": "웰하우스-seoul-songpa",
-    "sign": "웰하우스",
-    "addr": "서울 송파구 오금로16길 10",
-    "said": 7,
-    "two": true,
-    "floor": "2",
-    "known": true,
-    "lat": 37.51081,
-    "lng": 127.10874,
-    "decoy": [
-     "맛하우스",
-     "풀하우스"
-    ]
-   },
    {
     "ko": "오린지",
     "gr": "오린지-seoul-songpa",
     "sign": "오린지",
     "addr": "서울 송파구 백제고분로41길 10",
-    "said": 5,
-    "two": true,
+    "said": 6,
+    "two": false,
     "floor": "5",
     "known": true,
     "lat": 37.50714,
@@ -3127,12 +3077,44 @@
     ]
    },
    {
+    "ko": "웰하우스",
+    "gr": "웰하우스-seoul-songpa",
+    "sign": "웰하우스",
+    "addr": "서울 송파구 오금로16길 10",
+    "said": 6,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 37.51081,
+    "lng": 127.10874,
+    "decoy": [
+     "맛하우스",
+     "풀하우스"
+    ]
+   },
+   {
+    "ko": "로피",
+    "gr": "로피-seoul-songpa",
+    "sign": "로피",
+    "addr": "서울 송파구 백제고분로45길 3",
+    "said": 4,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 37.50905,
+    "lng": 127.11065,
+    "decoy": [
+     "로칼",
+     "더피어"
+    ]
+   },
+   {
     "ko": "올드몬트베이글 송파점",
     "gr": "올드몬트베이글-송파점-seoul-songpa",
     "sign": "올드몬트베이글",
     "addr": "서울 송파구 송파대로37길 60",
     "said": 4,
-    "two": true,
+    "two": false,
     "floor": "",
     "known": true,
     "lat": 37.49996,
@@ -3159,51 +3141,35 @@
     ]
    },
    {
-    "ko": "브루브루",
-    "gr": "브루브루-seoul-songpa",
-    "sign": "브루브루",
-    "addr": "서울 송파구 오금로 174",
-    "said": 4,
+    "ko": "오쿠쿠베이커리 잠실본점",
+    "gr": "오쿠쿠베이커리-잠실본점-seoul-songpa",
+    "sign": "오쿠쿠베이커리",
+    "addr": "서울 송파구 백제고분로 459",
+    "said": 3,
     "two": false,
     "floor": "2",
     "known": true,
-    "lat": 37.50916,
-    "lng": 127.11366,
+    "lat": 37.5117,
+    "lng": 127.11271,
     "decoy": [
-     "브루비노",
-     "두루두루"
+     "오금동베이커리",
+     "오브진베이커리"
     ]
    },
    {
-    "ko": "로피",
-    "gr": "로피-seoul-songpa",
-    "sign": "로피",
-    "addr": "서울 송파구 백제고분로45길 3",
+    "ko": "프랭크커핀바 잠실점",
+    "gr": "프랭크커핀바-잠실점-seoul-songpa",
+    "sign": "프랭크커핀바",
+    "addr": "서울 송파구 백제고분로45길 6",
     "said": 3,
-    "two": true,
+    "two": false,
     "floor": "2",
     "known": true,
-    "lat": 37.50905,
-    "lng": 127.11065,
+    "lat": 37.50927,
+    "lng": 127.11084,
     "decoy": [
-     "로칼",
-     "더피어"
-    ]
-   },
-   {
-    "ko": "비터솔트",
-    "gr": "비터솔트-seoul-songpa",
-    "sign": "비터솔트",
-    "addr": "서울 송파구 백제고분로45길 5",
-    "said": 3,
-    "two": true,
-    "floor": "2",
-    "known": true,
-    "lat": 37.50915,
-    "lng": 127.11054,
-    "decoy": [
-     "피터패트",
-     "비비트리"
+     "프랭크버거",
+     "프랭크버거풍납"
     ]
    },
    {
@@ -3223,86 +3189,86 @@
     ]
    },
    {
-    "ko": "리프커피바",
-    "gr": "리프커피바-seoul-songpa",
-    "sign": "리프커피바",
-    "addr": "서울 송파구 백제고분로43길 24",
-    "said": 3,
-    "two": false,
+    "ko": "가배유정",
+    "gr": "가배유정-송파-seoul-songpa",
+    "sign": "가배유정",
+    "addr": "서울 송파구 오금로18길 8",
+    "said": 2,
+    "two": true,
     "floor": "",
     "known": true,
-    "lat": 37.50925,
-    "lng": 127.10827,
+    "lat": 37.5101,
+    "lng": 127.11047,
     "decoy": [
-     "리프커피가락",
-     "분더커피바"
+     "가배살롱",
+     "가배장이"
     ]
    },
    {
-    "ko": "오쿠쿠베이커리 잠실본점",
-    "gr": "오쿠쿠베이커리-잠실본점-seoul-songpa",
-    "sign": "오쿠쿠베이커리",
-    "addr": "서울 송파구 백제고분로 459",
-    "said": 3,
+    "ko": "진저베어",
+    "gr": "진저베어-ginger-bear-seoul-songpa",
+    "sign": "진저베어",
+    "addr": "서울 송파구 백제고분로41길 43-7",
+    "said": 2,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.5091,
+    "lng": 127.1054,
+    "decoy": [
+     "오비베어",
+     "조각베어"
+    ]
+   },
+   {
+    "ko": "화르르",
+    "gr": "화르르-seoul-songpa",
+    "sign": "화르르",
+    "addr": "서울 송파구 백제고분로32길 20",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.50076,
+    "lng": 127.09483,
+    "new": true,
+    "decoy": [
+     "마르르",
+     "르꼬르"
+    ]
+   },
+   {
+    "ko": "크럼버스",
+    "gr": "크럼버스-seoul-songpa",
+    "sign": "크럼버스",
+    "addr": "서울 송파구 중대로 318",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.50853,
+    "lng": 127.1339,
+    "new": true,
+    "decoy": [
+     "쥬크박스",
+     "노블레스"
+    ]
+   },
+   {
+    "ko": "레브두",
+    "gr": "레브두-rêve-doux-seoul-songpa",
+    "sign": "레브두",
+    "addr": "서울 송파구 백제고분로45길 19",
+    "said": 1,
     "two": false,
     "floor": "2",
     "known": true,
-    "lat": 37.5117,
-    "lng": 127.11271,
-    "decoy": [
-     "오금동베이커리",
-     "오브진베이커리"
-    ]
-   },
-   {
-    "ko": "단도",
-    "gr": "단도-seoul-songpa",
-    "sign": "단도",
-    "addr": "서울 송파구 송파대로49길 47",
-    "said": 1,
-    "two": true,
-    "floor": "3",
-    "known": true,
-    "lat": 37.50593,
-    "lng": 127.09948,
+    "lat": 37.50977,
+    "lng": 127.10933,
     "new": true,
     "decoy": [
-     "남도",
-     "단막"
-    ]
-   },
-   {
-    "ko": "하우스",
-    "gr": "하우스-seoul-songpa",
-    "sign": "하우스",
-    "addr": "서울 송파구 백제고분로9길 5",
-    "said": 1,
-    "two": true,
-    "floor": "",
-    "known": true,
-    "lat": 37.50939,
-    "lng": 127.07966,
-    "new": true,
-    "decoy": [
-     "하우피",
-     "지우스시"
-    ]
-   },
-   {
-    "ko": "브라운칩",
-    "gr": "브라운칩-seoul-songpa",
-    "sign": "브라운칩",
-    "addr": "서울 송파구 새말로 108",
-    "said": 1,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.48252,
-    "lng": 127.12612,
-    "new": true,
-    "decoy": [
-     "별라이브",
-     "붐라이브"
+     "레브어",
+     "데브짱"
     ]
    }
   ]
@@ -3315,32 +3281,16 @@
   "ko": "송파",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "송파 한식 맛집 추천해 줘",
   "places": [
-   {
-    "ko": "툇마루밥상",
-    "gr": "툇마루밥상-seoul-songpa",
-    "sign": "툇마루밥상",
-    "addr": "서울 송파구 송파대로 111",
-    "said": 11,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.4816,
-    "lng": 127.12267,
-    "decoy": [
-     "건이네밥상",
-     "따뜻한밥상"
-    ]
-   },
    {
     "ko": "산들해 송파점",
     "gr": "산들해-송파점-seoul-songpa",
     "sign": "산들해",
     "addr": "서울 송파구 위례성대로 6",
-    "said": 10,
+    "said": 14,
     "two": false,
     "floor": "2",
     "known": true,
@@ -3352,11 +3302,43 @@
     ]
    },
    {
+    "ko": "툇마루밥상",
+    "gr": "툇마루밥상-seoul-songpa",
+    "sign": "툇마루밥상",
+    "addr": "서울 송파구 송파대로 111",
+    "said": 13,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.4816,
+    "lng": 127.12267,
+    "decoy": [
+     "건이네밥상",
+     "따뜻한밥상"
+    ]
+   },
+   {
+    "ko": "시래마루",
+    "gr": "시래마루-seoul-songpa",
+    "sign": "시래마루",
+    "addr": "서울 송파구 송파대로49길 64",
+    "said": 6,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.506,
+    "lng": 127.09791,
+    "decoy": [
+     "장지마루",
+     "피자마루"
+    ]
+   },
+   {
     "ko": "한비",
     "gr": "한비-seoul-songpa",
     "sign": "한비",
     "addr": "서울 송파구 송파대로47길 1",
-    "said": 4,
+    "said": 6,
     "two": false,
     "floor": "",
     "known": true,
@@ -3372,7 +3354,7 @@
     "gr": "청와옥-본점-seoul-songpa",
     "sign": "청와옥",
     "addr": "서울 송파구 위례성대로 48",
-    "said": 4,
+    "said": 5,
     "two": false,
     "floor": "",
     "known": true,
@@ -3384,19 +3366,19 @@
     ]
    },
    {
-    "ko": "시래마루",
-    "gr": "시래마루-seoul-songpa",
-    "sign": "시래마루",
-    "addr": "서울 송파구 송파대로49길 64",
-    "said": 3,
+    "ko": "안재식당",
+    "gr": "안재식당-잠실-seoul-songpa",
+    "sign": "안재식당",
+    "addr": "서울 송파구 백제고분로21길 38",
+    "said": 5,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.506,
-    "lng": 127.09791,
+    "lat": 37.50679,
+    "lng": 127.09177,
     "decoy": [
-     "장지마루",
-     "피자마루"
+     "연안식당",
+     "감미식당"
     ]
    },
    {
@@ -3404,7 +3386,7 @@
     "gr": "나복집-seoul-songpa",
     "sign": "나복집",
     "addr": "서울 송파구 백제고분로42길 6-24",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -3420,7 +3402,7 @@
     "gr": "메밀집-seoul-songpa",
     "sign": "메밀집",
     "addr": "서울 송파구 백제고분로45길 25",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -3432,102 +3414,86 @@
     ]
    },
    {
-    "ko": "그곁",
-    "gr": "그곁-seoul-songpa",
-    "sign": "그곁",
-    "addr": "서울 송파구 오금로18길 14",
+    "ko": "프라자손칼국수",
+    "gr": "프라자손칼국수-seoul-songpa",
+    "sign": "프라자손칼국수",
+    "addr": "서울 송파구 문정로 125",
     "said": 3,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.50977,
-    "lng": 127.11025,
-    "decoy": [
-     "그늘",
-     "그린"
-    ]
-   },
-   {
-    "ko": "안재식당",
-    "gr": "안재식당-잠실-seoul-songpa",
-    "sign": "안재식당",
-    "addr": "서울 송파구 백제고분로21길 38",
-    "said": 3,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.50679,
-    "lng": 127.09177,
-    "decoy": [
-     "연안식당",
-     "감미식당"
-    ]
-   },
-   {
-    "ko": "보길",
-    "gr": "보길-seoul-songpa",
-    "sign": "보길",
-    "addr": "서울 송파구 오금로16길 10-8",
-    "said": 2,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 37.51099,
-    "lng": 127.10842,
+    "lat": 37.49235,
+    "lng": 127.13395,
     "decoy": [
-     "보스",
-     "길목"
+     "수네미네칼국수",
+     "신천샤브칼국수"
     ]
    },
    {
-    "ko": "차가네",
-    "gr": "차가네-seoul-songpa",
-    "sign": "차가네",
-    "addr": "서울 송파구 올림픽로 119",
+    "ko": "주은감자탕",
+    "gr": "주은감자탕-seoul-songpa",
+    "sign": "주은감자탕",
+    "addr": "서울 송파구 삼학사로 71",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.50368,
+    "lng": 127.0968,
+    "decoy": [
+     "도야감자탕",
+     "무진감자탕"
+    ]
+   },
+   {
+    "ko": "평양만두한상",
+    "gr": "평양만두한상-seoul-songpa",
+    "sign": "평양만두한상",
+    "addr": "서울 송파구 양재대로71길 28-22",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.51209,
-    "lng": 127.08419,
+    "lat": 37.51202,
+    "lng": 127.12453,
     "new": true,
     "decoy": [
-     "김가네",
-     "류가네"
+     "소림만두냉면",
+     "아담만두송파"
     ]
    },
    {
-    "ko": "비채나",
-    "gr": "비채나-seoul-songpa",
-    "sign": "비채나",
-    "addr": "서울 송파구 올림픽로 300",
-    "said": 1,
-    "two": false,
-    "floor": "81",
-    "known": true,
-    "lat": 37.51375,
-    "lng": 127.10445,
-    "new": true,
-    "decoy": [
-     "또만나",
-     "바나나"
-    ]
-   },
-   {
-    "ko": "논두렁 우렁쌈밥 본점",
-    "gr": "논두렁-우렁쌈밥-본점-seoul-songpa",
-    "sign": "논두렁 우렁쌈밥",
-    "addr": "서울 송파구 삼전로 79",
+    "ko": "푼주",
+    "gr": "푼주-poonjoo-seoul-songpa",
+    "sign": "푼주",
+    "addr": "서울 송파구 새말로 114",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.50579,
-    "lng": 127.08888,
+    "lat": 37.48263,
+    "lng": 127.12663,
     "new": true,
     "decoy": [
-     "하늘빛우렁쌈밥",
-     "묵골무공해쌈밥"
+     "구주",
+     "만주"
+    ]
+   },
+   {
+    "ko": "미사랑",
+    "gr": "미사랑-seoul-songpa",
+    "sign": "미사랑",
+    "addr": "서울 송파구 올림픽로 88",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.51145,
+    "lng": 127.08049,
+    "new": true,
+    "decoy": [
+     "맛사랑",
+     "회사랑"
     ]
    }
   ]
@@ -3540,8 +3506,8 @@
   "ko": "건대",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "건대 카페 추천해 줘",
   "places": [
    {
@@ -3549,7 +3515,7 @@
     "gr": "도우터-건대점-seoul-gwangjin",
     "sign": "도우터",
     "addr": "서울 광진구 아차산로31길 40",
-    "said": 16,
+    "said": 14,
     "two": true,
     "floor": "2",
     "known": true,
@@ -3561,28 +3527,12 @@
     ]
    },
    {
-    "ko": "오캄",
-    "gr": "오캄-seoul-gwangjin",
-    "sign": "오캄",
-    "addr": "서울 광진구 동일로22길 117-23",
-    "said": 9,
-    "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 37.54161,
-    "lng": 127.07084,
-    "decoy": [
-     "오고",
-     "오끼"
-    ]
-   },
-   {
     "ko": "카페 라이츠",
     "gr": "카페-라이츠-seoul-gwangjin",
     "sign": "카페 라이츠",
     "addr": "서울 광진구 동일로20길 114",
     "said": 8,
-    "two": false,
+    "two": true,
     "floor": "3",
     "known": true,
     "lat": 37.53952,
@@ -3597,7 +3547,7 @@
     "gr": "최가커피-seoul-gwangjin",
     "sign": "최가커피",
     "addr": "서울 광진구 자양로13가길 18",
-    "said": 5,
+    "said": 6,
     "two": false,
     "floor": "",
     "known": false,
@@ -3606,6 +3556,38 @@
     "decoy": [
      "국민커피",
      "굿띵커피"
+    ]
+   },
+   {
+    "ko": "오캄",
+    "gr": "오캄-seoul-gwangjin",
+    "sign": "오캄",
+    "addr": "서울 광진구 동일로22길 117-23",
+    "said": 6,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 37.54161,
+    "lng": 127.07084,
+    "decoy": [
+     "오고",
+     "오끼"
+    ]
+   },
+   {
+    "ko": "카페 드라이",
+    "gr": "카페-드라이-seoul-gwangjin",
+    "sign": "카페 드라이",
+    "addr": "서울 광진구 아차산로 216-12",
+    "said": 5,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.54071,
+    "lng": 127.0671,
+    "decoy": [
+     "카페드니스",
+     "카페드리아"
     ]
    },
    {
@@ -3641,19 +3623,35 @@
     ]
    },
    {
-    "ko": "카페 드라이",
-    "gr": "카페-드라이-seoul-gwangjin",
-    "sign": "카페 드라이",
-    "addr": "서울 광진구 아차산로 216-12",
+    "ko": "커피마켓",
+    "gr": "커피마켓-seoul-gwangjin",
+    "sign": "커피마켓",
+    "addr": "서울 광진구 아차산로33길 60",
     "said": 3,
     "two": false,
     "floor": "",
-    "known": true,
-    "lat": 37.54071,
-    "lng": 127.0671,
+    "known": false,
+    "lat": 37.54287,
+    "lng": 127.07114,
     "decoy": [
-     "카페드니스",
-     "카페드리아"
+     "커피마마",
+     "커피마이클"
+    ]
+   },
+   {
+    "ko": "벨렘351 건대점",
+    "gr": "벨렘351-건대점-seoul-gwangjin",
+    "sign": "벨렘351",
+    "addr": "서울 광진구 능동로 119",
+    "said": 3,
+    "two": true,
+    "floor": "",
+    "known": true,
+    "lat": 37.54176,
+    "lng": 127.07122,
+    "decoy": [
+     "벨쥬르네",
+     "가로수유통"
     ]
    },
    {
@@ -3661,7 +3659,7 @@
     "gr": "꼬메노-seoul-gwangjin",
     "sign": "꼬메노",
     "addr": "서울 광진구 군자로7길 29",
-    "said": 3,
+    "said": 2,
     "two": false,
     "floor": "",
     "known": true,
@@ -3673,52 +3671,20 @@
     ]
    },
    {
-    "ko": "그라츠커피랩 건대점",
-    "gr": "그라츠커피랩-건대점-seoul-gwangjin",
-    "sign": "그라츠커피랩",
-    "addr": "서울 광진구 능동로 129-1",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.54259,
-    "lng": 127.07159,
-    "decoy": [
-     "그리드커피",
-     "트라이브커피"
-    ]
-   },
-   {
-    "ko": "벨렘351 건대점",
-    "gr": "벨렘351-건대점-seoul-gwangjin",
-    "sign": "벨렘351",
-    "addr": "서울 광진구 능동로 119",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.54176,
-    "lng": 127.07122,
-    "decoy": [
-     "벨쥬르네",
-     "가로수유통"
-    ]
-   },
-   {
-    "ko": "비애드",
-    "gr": "비애드-seoul-gwangjin",
-    "sign": "비애드",
-    "addr": "서울 광진구 동일로22길 117-15",
+    "ko": "냥토피아 건대",
+    "gr": "냥토피아-건대-seoul-gwangjin",
+    "sign": "냥토피아",
+    "addr": "서울 광진구 능동로 147-1",
     "said": 1,
     "two": false,
-    "floor": "2",
+    "floor": "3",
     "known": true,
-    "lat": 37.54135,
-    "lng": 127.07072,
+    "lat": 37.54404,
+    "lng": 127.07222,
     "new": true,
     "decoy": [
-     "노티드",
-     "더푸드"
+     "유커피아",
+     "폰토커피"
     ]
    }
   ]
@@ -3731,32 +3697,16 @@
   "ko": "건대",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "건대 한식 맛집 추천해 줘",
   "places": [
    {
-    "ko": "송림식당",
-    "gr": "송림식당-seoul-gwangjin",
-    "sign": "송림식당",
-    "addr": "서울 광진구 자양번영로 79",
-    "said": 8,
-    "two": true,
-    "floor": "",
-    "known": false,
-    "lat": 37.53679,
-    "lng": 127.07652,
-    "decoy": [
-     "소림식당",
-     "수림식당"
-    ]
-   },
-   {
-    "ko": "유월의 보리 건대본점",
-    "gr": "유월의-보리-건대본점-seoul-gwangjin",
+    "ko": "유월의 보리",
+    "gr": "유월의-보리-seoul-gwangjin",
     "sign": "유월의 보리",
     "addr": "서울 광진구 능동로 68",
-    "said": 7,
+    "said": 10,
     "two": false,
     "floor": "",
     "known": false,
@@ -3772,7 +3722,7 @@
     "gr": "재희네-식당-seoul-gwangjin",
     "sign": "재희네 식당",
     "addr": "서울 광진구 군자로 21",
-    "said": 4,
+    "said": 5,
     "two": false,
     "floor": "",
     "known": true,
@@ -3788,7 +3738,7 @@
     "gr": "성수완당-본점-seoul-gwangjin",
     "sign": "성수완당",
     "addr": "서울 광진구 동일로20길 32",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -3797,6 +3747,38 @@
     "decoy": [
      "만수식당",
      "성동식당"
+    ]
+   },
+   {
+    "ko": "한가람",
+    "gr": "한가람-건대스타시티-seoul-gwangjin",
+    "sign": "한가람",
+    "addr": "서울 광진구 능동로 92",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.539,
+    "lng": 127.07122,
+    "decoy": [
+     "한가터",
+     "김가네"
+    ]
+   },
+   {
+    "ko": "예담밥상",
+    "gr": "예담밥상-seoul-gwangjin",
+    "sign": "예담밥상",
+    "addr": "서울 광진구 동일로22길 13",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.54252,
+    "lng": 127.06522,
+    "decoy": [
+     "예향밥상",
+     "강남밥상"
     ]
    },
    {
@@ -3816,6 +3798,38 @@
     ]
    },
    {
+    "ko": "미스터순두부보쌈",
+    "gr": "미스터순두부보쌈-seoul-gwangjin",
+    "sign": "미스터순두부보쌈",
+    "addr": "서울 광진구 아차산로 262",
+    "said": 2,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.53701,
+    "lng": 127.07296,
+    "decoy": [
+     "서소문순두부보쌈",
+     "미스터용차이나버거"
+    ]
+   },
+   {
+    "ko": "개화정",
+    "gr": "개화정-seoul-gwangjin",
+    "sign": "개화정",
+    "addr": "서울 광진구 동일로22길 48",
+    "said": 2,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.54175,
+    "lng": 127.06687,
+    "decoy": [
+     "옥화정",
+     "화양정"
+    ]
+   },
+   {
     "ko": "건대 장터국밥",
     "gr": "건대-장터국밥-seoul-gwangjin",
     "sign": "건대 장터국밥",
@@ -3832,44 +3846,12 @@
     ]
    },
    {
-    "ko": "예담밥상",
-    "gr": "예담밥상-seoul-gwangjin",
-    "sign": "예담밥상",
-    "addr": "서울 광진구 동일로22길 13",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.54252,
-    "lng": 127.06522,
-    "decoy": [
-     "예향밥상",
-     "강남밥상"
-    ]
-   },
-   {
-    "ko": "한가람",
-    "gr": "한가람-건대스타시티-seoul-gwangjin",
-    "sign": "한가람",
-    "addr": "서울 광진구 능동로 92",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.539,
-    "lng": 127.07122,
-    "decoy": [
-     "한가터",
-     "김가네"
-    ]
-   },
-   {
     "ko": "민정식당",
     "gr": "민정식당-seoul-gwangjin",
     "sign": "민정식당",
     "addr": "서울 광진구 아차산로42길 41-4",
     "said": 2,
-    "two": true,
+    "two": false,
     "floor": "",
     "known": true,
     "lat": 37.53557,
@@ -3880,54 +3862,54 @@
     ]
    },
    {
-    "ko": "서소문순두부보쌈",
-    "gr": "서소문순두부보쌈-seoul-gwangjin",
-    "sign": "서소문순두부보쌈",
-    "addr": "서울 광진구 동일로 128",
+    "ko": "이든한끼 건대",
+    "gr": "이든한끼-건대-seoul-gwangjin",
+    "sign": "이든한끼",
+    "addr": "서울 광진구 동일로30길 26",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.54369,
-    "lng": 127.06514,
+    "lat": 37.54752,
+    "lng": 127.06861,
     "new": true,
     "decoy": [
-     "미스터순두부보쌈",
-     "큰소문난순대국"
+     "꾸이한끼",
+     "미예한식"
     ]
    },
    {
-    "ko": "맏뜻",
-    "gr": "맏뜻-seoul-gwangjin",
-    "sign": "맏뜻",
-    "addr": "서울 광진구 아차산로 387-5",
+    "ko": "재희네식당 건대",
+    "gr": "재희네식당-건대-seoul-gwangjin",
+    "sign": "재희네식당",
+    "addr": "서울 광진구 군자로 21",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.53734,
-    "lng": 127.08555,
+    "lat": 37.54514,
+    "lng": 127.07093,
     "new": true,
     "decoy": [
-     "가온",
-     "각각"
+     "아낙네식당",
+     "연이네식당"
     ]
    },
    {
-    "ko": "정면",
-    "gr": "정면-seoul-gwangjin",
-    "sign": "정면",
-    "addr": "서울 광진구 능동로13길 88",
+    "ko": "정성서울국수집",
+    "gr": "정성서울국수집-seoul-gwangjin",
+    "sign": "정성서울국수집",
+    "addr": "서울 광진구 능동로 151",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.54551,
-    "lng": 127.06862,
+    "lat": 37.54433,
+    "lng": 127.07241,
     "new": true,
     "decoy": [
-     "정원",
-     "미정"
+     "망향비빔국수광",
+     "옛맛서울불고기"
     ]
    }
   ]
@@ -3940,8 +3922,8 @@
   "ko": "영등포",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "영등포 카페 추천해 줘",
   "places": [
    {
@@ -3949,7 +3931,7 @@
     "gr": "맨홀커피-seoul-yeongdeungpo",
     "sign": "맨홀커피",
     "addr": "서울 영등포구 영신로 247",
-    "said": 9,
+    "said": 10,
     "two": false,
     "floor": "",
     "known": true,
@@ -3961,11 +3943,27 @@
     ]
    },
    {
+    "ko": "더스크블루",
+    "gr": "더스크블루-seoul-yeongdeungpo",
+    "sign": "더스크블루",
+    "addr": "서울 영등포구 당산로38길 10",
+    "said": 7,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 37.52877,
+    "lng": 126.89914,
+    "decoy": [
+     "더스윗데이즈",
+     "더차이니스"
+    ]
+   },
+   {
     "ko": "카페 버킷리스트",
     "gr": "카페-버킷리스트-seoul-yeongdeungpo",
     "sign": "카페 버킷리스트",
     "addr": "서울 영등포구 당산로 109-2",
-    "said": 7,
+    "said": 6,
     "two": false,
     "floor": "",
     "known": false,
@@ -3977,44 +3975,12 @@
     ]
    },
    {
-    "ko": "커피 리브레 타임스퀘어점",
-    "gr": "커피-리브레-타임스퀘어점-seoul-yeongdeungpo",
-    "sign": "커피 리브레",
-    "addr": "서울 영등포구 영중로 15",
-    "said": 6,
-    "two": true,
-    "floor": "",
-    "known": true,
-    "lat": 37.51723,
-    "lng": 126.90372,
-    "decoy": [
-     "커피마리오",
-     "커피베리티"
-    ]
-   },
-   {
-    "ko": "더스크블루",
-    "gr": "더스크블루-seoul-yeongdeungpo",
-    "sign": "더스크블루",
-    "addr": "서울 영등포구 당산로38길 10",
-    "said": 6,
-    "two": true,
-    "floor": "2",
-    "known": true,
-    "lat": 37.52877,
-    "lng": 126.89914,
-    "decoy": [
-     "더스윗데이즈",
-     "더차이니스"
-    ]
-   },
-   {
     "ko": "바이웨이 베이커스 영등포점",
     "gr": "바이웨이-베이커스-영등포점-seoul-yeongdeungpo",
     "sign": "바이웨이 베이커스",
     "addr": "서울 영등포구 당산로27길 16",
     "said": 5,
-    "two": true,
+    "two": false,
     "floor": "",
     "known": false,
     "lat": 37.52527,
@@ -4025,35 +3991,51 @@
     ]
    },
    {
-    "ko": "카페드람브르 영등포점",
-    "gr": "카페드람브르-영등포점-seoul-yeongdeungpo",
-    "sign": "카페드람브르",
-    "addr": "서울 영등포구 경인로 867",
-    "said": 4,
+    "ko": "모리",
+    "gr": "모리-seoul-yeongdeungpo",
+    "sign": "모리",
+    "addr": "서울 영등포구 당산로 8-3",
+    "said": 5,
     "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 37.5175,
-    "lng": 126.90902,
+    "floor": "",
+    "known": false,
+    "lat": 37.51536,
+    "lng": 126.89444,
     "decoy": [
-     "카페드리브",
-     "카페드롭탑서"
+     "모건",
+     "모닝"
     ]
    },
    {
-    "ko": "노버든",
-    "gr": "노버든-seoul-yeongdeungpo",
-    "sign": "노버든",
-    "addr": "서울 영등포구 당산로31길 25",
-    "said": 4,
+    "ko": "마이스페이스",
+    "gr": "마이스페이스-seoul-yeongdeungpo",
+    "sign": "마이스페이스",
+    "addr": "서울 영등포구 도림로141길 15",
+    "said": 5,
     "two": false,
-    "floor": "2",
+    "floor": "",
     "known": true,
-    "lat": 37.52685,
-    "lng": 126.8938,
+    "lat": 37.5139,
+    "lng": 126.89226,
     "decoy": [
-     "넘버원",
-     "노가리"
+     "로프스페이스",
+     "테이스티박스"
+    ]
+   },
+   {
+    "ko": "커피 리브레 타임스퀘어점",
+    "gr": "커피-리브레-타임스퀘어점-seoul-yeongdeungpo",
+    "sign": "커피 리브레",
+    "addr": "서울 영등포구 영중로 15",
+    "said": 4,
+    "two": true,
+    "floor": "",
+    "known": true,
+    "lat": 37.51723,
+    "lng": 126.90372,
+    "decoy": [
+     "커피마리오",
+     "커피베리티"
     ]
    },
    {
@@ -4073,86 +4055,86 @@
     ]
    },
    {
-    "ko": "마이스페이스",
-    "gr": "마이스페이스-seoul-yeongdeungpo",
-    "sign": "마이스페이스",
-    "addr": "서울 영등포구 도림로141길 15",
+    "ko": "평화",
+    "gr": "평화-seoul-yeongdeungpo",
+    "sign": "평화",
+    "addr": "서울 영등포구 도림로131길 13",
     "said": 4,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.5139,
-    "lng": 126.89226,
+    "lat": 37.51374,
+    "lng": 126.89432,
     "decoy": [
-     "로프스페이스",
-     "테이스티박스"
+     "가화",
+     "동화"
     ]
    },
    {
-    "ko": "콜렉티보 타임스퀘어점",
-    "gr": "콜렉티보-타임스퀘어점-seoul-yeongdeungpo",
-    "sign": "콜렉티보",
-    "addr": "서울 영등포구 영중로 15",
-    "said": 4,
+    "ko": "카페드람브르 영등포점",
+    "gr": "카페드람브르-영등포점-seoul-yeongdeungpo",
+    "sign": "카페드람브르",
+    "addr": "서울 영등포구 경인로 867",
+    "said": 3,
+    "two": true,
+    "floor": "2",
+    "known": true,
+    "lat": 37.5175,
+    "lng": 126.90902,
+    "decoy": [
+     "카페드리브",
+     "카페드롭탑서"
+    ]
+   },
+   {
+    "ko": "세인트러스트",
+    "gr": "세인트러스트-seoul-yeongdeungpo",
+    "sign": "세인트러스트",
+    "addr": "서울 영등포구 경인로 739",
+    "said": 1,
     "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.51722,
-    "lng": 126.90393,
+    "floor": "2",
+    "known": true,
+    "lat": 37.51306,
+    "lng": 126.89552,
+    "new": true,
     "decoy": [
-     "더뭉티기",
-     "라누오보"
+     "노트앤레스트",
+     "아이더베스트"
     ]
    },
    {
-    "ko": "마리니에르",
-    "gr": "마리니에르-seoul-yeongdeungpo",
-    "sign": "마리니에르",
-    "addr": "서울 영등포구 도림로141가길 8-3",
+    "ko": "이지브루잉커피",
+    "gr": "이지브루잉커피-seoul-yeongdeungpo",
+    "sign": "이지브루잉커피",
+    "addr": "서울 영등포구 당산로31길 16-1",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.51514,
-    "lng": 126.89212,
+    "lat": 37.52691,
+    "lng": 126.89492,
     "new": true,
     "decoy": [
-     "마리짱국회의",
-     "오마니국수"
+     "이십사케이커피",
+     "메가엠지씨커피"
     ]
    },
    {
-    "ko": "모리",
-    "gr": "모리-morii-seoul-yeongdeungpo",
-    "sign": "모리",
-    "addr": "서울 영등포구 당산로 8-3",
-    "said": 1,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.51536,
-    "lng": 126.89444,
-    "new": true,
-    "decoy": [
-     "모건",
-     "모닝"
-    ]
-   },
-   {
-    "ko": "로우더 문래",
-    "gr": "로우더-문래-seoul-yeongdeungpo",
-    "sign": "로우더",
-    "addr": "서울 영등포구 도림로 423",
+    "ko": "단온재",
+    "gr": "단온재-seoul-yeongdeungpo",
+    "sign": "단온재",
+    "addr": "서울 영등포구 경인로77길 14",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.51365,
-    "lng": 126.89571,
+    "lat": 37.51301,
+    "lng": 126.89291,
     "new": true,
     "decoy": [
-     "라벤더",
-     "로뎅바"
+     "단비떡",
+     "단수이"
     ]
    }
   ]
@@ -4165,8 +4147,8 @@
   "ko": "영등포",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "영등포 한식 맛집 추천해 줘",
   "places": [
    {
@@ -4174,7 +4156,7 @@
     "gr": "예가원-seoul-yeongdeungpo",
     "sign": "예가원",
     "addr": "서울 영등포구 영신로32길 32",
-    "said": 7,
+    "said": 11,
     "two": true,
     "floor": "",
     "known": true,
@@ -4190,7 +4172,7 @@
     "gr": "부여집-seoul-yeongdeungpo",
     "sign": "부여집",
     "addr": "서울 영등포구 선유동1로 24",
-    "said": 6,
+    "said": 7,
     "two": false,
     "floor": "",
     "known": true,
@@ -4206,8 +4188,8 @@
     "gr": "호박집-seoul-yeongdeungpo",
     "sign": "호박집",
     "addr": "서울 영등포구 영등포로 237-1",
-    "said": 4,
-    "two": true,
+    "said": 5,
+    "two": false,
     "floor": "",
     "known": false,
     "lat": 37.51962,
@@ -4218,27 +4200,11 @@
     ]
    },
    {
-    "ko": "3일한우국밥",
-    "gr": "3일한우국밥-seoul-yeongdeungpo",
-    "sign": "3일한우국밥",
-    "addr": "서울 영등포구 영등포로 204",
-    "said": 3,
-    "two": true,
-    "floor": "",
-    "known": true,
-    "lat": 37.51994,
-    "lng": 126.90407,
-    "decoy": [
-     "소한마리국밥",
-     "가마솥오국밥"
-    ]
-   },
-   {
     "ko": "이도 여의도",
     "gr": "이도-여의도-seoul-yeongdeungpo",
     "sign": "이도",
     "addr": "서울 영등포구 국제금융로8길 2",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -4247,6 +4213,54 @@
     "decoy": [
      "남도",
      "도도"
+    ]
+   },
+   {
+    "ko": "일심해장국",
+    "gr": "일심해장국-seoul-yeongdeungpo",
+    "sign": "일심해장국",
+    "addr": "서울 영등포구 도신로 55",
+    "said": 4,
+    "two": true,
+    "floor": "",
+    "known": true,
+    "lat": 37.50581,
+    "lng": 126.89865,
+    "decoy": [
+     "일등해장국",
+     "대신해장국"
+    ]
+   },
+   {
+    "ko": "무안회관 여의도점",
+    "gr": "무안회관-여의도점-seoul-yeongdeungpo",
+    "sign": "무안회관",
+    "addr": "서울 영등포구 여의대로 70",
+    "said": 3,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 37.52484,
+    "lng": 126.92418,
+    "decoy": [
+     "가족회관",
+     "당산회관"
+    ]
+   },
+   {
+    "ko": "영일분식",
+    "gr": "영일분식-seoul-yeongdeungpo",
+    "sign": "영일분식",
+    "addr": "서울 영등포구 도림로141가길 34-1",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.51632,
+    "lng": 126.88968,
+    "decoy": [
+     "영일식당",
+     "가야분식"
     ]
    },
    {
@@ -4266,118 +4280,86 @@
     ]
    },
    {
-    "ko": "일심해장국",
-    "gr": "일심해장국-seoul-yeongdeungpo",
-    "sign": "일심해장국",
-    "addr": "서울 영등포구 도신로 55",
-    "said": 3,
-    "two": true,
-    "floor": "",
-    "known": true,
-    "lat": 37.50581,
-    "lng": 126.89865,
-    "decoy": [
-     "일등해장국",
-     "대신해장국"
-    ]
-   },
-   {
-    "ko": "무안회관 여의도점",
-    "gr": "무안회관-여의도점-seoul-yeongdeungpo",
-    "sign": "무안회관",
-    "addr": "서울 영등포구 여의대로 70",
-    "said": 2,
-    "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 37.52484,
-    "lng": 126.92418,
-    "decoy": [
-     "가족회관",
-     "당산회관"
-    ]
-   },
-   {
-    "ko": "콩두50",
-    "gr": "콩두50-seoul-yeongdeungpo",
-    "sign": "콩두50",
-    "addr": "서울 영등포구 여의대로 24",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.52218,
-    "lng": 126.91991,
-    "decoy": [
-     "만두친구",
-     "청두훠궈"
-    ]
-   },
-   {
-    "ko": "영일분식",
-    "gr": "영일분식-seoul-yeongdeungpo",
-    "sign": "영일분식",
-    "addr": "서울 영등포구 도림로141가길 34-1",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.51632,
-    "lng": 126.88968,
-    "decoy": [
-     "영일식당",
-     "가야분식"
-    ]
-   },
-   {
-    "ko": "성문식당",
-    "gr": "성문식당-seoul-yeongdeungpo",
-    "sign": "성문식당",
-    "addr": "서울 영등포구 도영로 45",
-    "said": 1,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.5099,
-    "lng": 126.89772,
-    "new": true,
-    "decoy": [
-     "성심식당",
-     "성하식당"
-    ]
-   },
-   {
     "ko": "목포식당",
     "gr": "목포식당-seoul-yeongdeungpo",
     "sign": "목포식당",
     "addr": "서울 영등포구 영중로 65-4",
-    "said": 1,
+    "said": 2,
     "two": false,
     "floor": "",
     "known": true,
     "lat": 37.52235,
     "lng": 126.90456,
-    "new": true,
     "decoy": [
      "구포식당",
      "화포식당"
     ]
    },
    {
-    "ko": "철산장",
-    "gr": "철산장-seoul-yeongdeungpo",
-    "sign": "철산장",
-    "addr": "서울 영등포구 경인로77가길 12",
+    "ko": "월화갈비 문래본점",
+    "gr": "월화갈비-문래본점-seoul-yeongdeungpo",
+    "sign": "월화갈비",
+    "addr": "서울 영등포구 경인로79길 17",
+    "said": 2,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.51331,
+    "lng": 126.89353,
+    "decoy": [
+     "고창갈비",
+     "고향갈비"
+    ]
+   },
+   {
+    "ko": "영등포아바이순대",
+    "gr": "영등포아바이순대-seoul-yeongdeungpo",
+    "sign": "영등포아바이순대",
+    "addr": "서울 영등포구 영중로14길 22",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.51191,
-    "lng": 126.89207,
+    "lat": 37.51987,
+    "lng": 126.90758,
     "new": true,
     "decoy": [
-     "골프장",
-     "군산집"
+     "영등포녹두빈대떡",
+     "영등포무야칼국수"
+    ]
+   },
+   {
+    "ko": "일출옥",
+    "gr": "일출옥-seoul-yeongdeungpo",
+    "sign": "일출옥",
+    "addr": "서울 영등포구 국회대로50길 20",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.52383,
+    "lng": 126.90566,
+    "new": true,
+    "decoy": [
+     "대한옥",
+     "동춘옥"
+    ]
+   },
+   {
+    "ko": "홍이식당",
+    "gr": "홍이식당-seoul-yeongdeungpo",
+    "sign": "홍이식당",
+    "addr": "서울 영등포구 영등포로27길 27",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.52342,
+    "lng": 126.89941,
+    "new": true,
+    "decoy": [
+     "한이식당",
+     "이도식당"
     ]
    }
   ]
@@ -4390,33 +4372,17 @@
   "ko": "해운대",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "해운대 카페 추천해 줘",
   "places": [
-   {
-    "ko": "워킹홀리데이 해운대",
-    "gr": "워킹홀리데이-해운대-busan-haeundae",
-    "sign": "워킹홀리데이",
-    "addr": "부산 해운대구 해운대해변로 277",
-    "said": 11,
-    "two": true,
-    "floor": "5",
-    "known": true,
-    "lat": 35.15989,
-    "lng": 129.16156,
-    "decoy": [
-     "노레이니데이",
-     "거대숯불구이"
-    ]
-   },
    {
     "ko": "비비비당",
     "gr": "비비비당-busan-haeundae",
     "sign": "비비비당",
     "addr": "부산 해운대구 달맞이길 239-16",
     "said": 10,
-    "two": true,
+    "two": false,
     "floor": "5",
     "known": true,
     "lat": 35.16248,
@@ -4427,11 +4393,91 @@
     ]
    },
    {
+    "ko": "워킹홀리데이 해운대",
+    "gr": "워킹홀리데이-해운대-busan-haeundae",
+    "sign": "워킹홀리데이",
+    "addr": "부산 해운대구 해운대해변로 277",
+    "said": 9,
+    "two": false,
+    "floor": "5",
+    "known": true,
+    "lat": 35.15989,
+    "lng": 129.16156,
+    "decoy": [
+     "노레이니데이",
+     "거대숯불구이"
+    ]
+   },
+   {
+    "ko": "프루터리 포레스트",
+    "gr": "프루터리-포레스트-busan-haeundae",
+    "sign": "프루터리 포레스트",
+    "addr": "부산 해운대구 달맞이길 491",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 35.17959,
+    "lng": 129.19282,
+    "decoy": [
+     "더리터센텀재반점",
+     "맘스터치벡스코점"
+    ]
+   },
+   {
+    "ko": "리러브",
+    "gr": "리러브-busan-haeundae",
+    "sign": "리러브",
+    "addr": "부산 해운대구 달맞이길117번라길 100",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 35.16226,
+    "lng": 129.18269,
+    "decoy": [
+     "리멤버",
+     "카이브"
+    ]
+   },
+   {
+    "ko": "행커",
+    "gr": "행커-busan-haeundae",
+    "sign": "행커",
+    "addr": "부산 해운대구 달맞이길117번나길 65",
+    "said": 2,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 35.16001,
+    "lng": 129.18196,
+    "decoy": [
+     "요커",
+     "더커피"
+    ]
+   },
+   {
+    "ko": "메리윤",
+    "gr": "메리윤-busan-haeundae",
+    "sign": "메리윤",
+    "addr": "부산 해운대구 양운로 55",
+    "said": 2,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 35.16817,
+    "lng": 129.17623,
+    "decoy": [
+     "메리트",
+     "그리너"
+    ]
+   },
+   {
     "ko": "오프온",
     "gr": "오프온-busan-haeundae",
     "sign": "오프온",
     "addr": "부산 해운대구 우동1로38번길 12",
-    "said": 3,
+    "said": 2,
     "two": false,
     "floor": "",
     "known": true,
@@ -4443,51 +4489,35 @@
     ]
    },
    {
-    "ko": "프루터리 포레스트",
-    "gr": "프루터리-포레스트-busan-haeundae",
-    "sign": "프루터리 포레스트",
-    "addr": "부산 해운대구 달맞이길 491",
-    "said": 3,
-    "two": true,
-    "floor": "",
-    "known": false,
-    "lat": 35.17959,
-    "lng": 129.19282,
-    "decoy": [
-     "더리터센텀재반점",
-     "맘스터치벡스코점"
-    ]
-   },
-   {
-    "ko": "듀플릿",
-    "gr": "듀플릿-busan-haeundae",
-    "sign": "듀플릿",
-    "addr": "부산 해운대구 우동1로20번길 27-13",
-    "said": 3,
+    "ko": "브랜드하이커피",
+    "gr": "브랜드하이커피-busan-haeundae",
+    "sign": "브랜드하이커피",
+    "addr": "부산 해운대구 재반로27번길 36-15",
+    "said": 2,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 35.1643,
-    "lng": 129.15762,
+    "lat": 35.18263,
+    "lng": 129.1259,
     "decoy": [
-     "더그릿",
-     "시크릿"
+     "드비앙베이커리",
+     "글로리베이커리"
     ]
    },
    {
-    "ko": "온더힐",
-    "gr": "온더힐-on-the-hill-busan-haeundae",
-    "sign": "온더힐",
-    "addr": "부산 해운대구 달맞이길117번길 11",
-    "said": 3,
+    "ko": "블랙업커피 해운대",
+    "gr": "블랙업커피-해운대-busan-haeundae",
+    "sign": "블랙업커피",
+    "addr": "부산 해운대구 중동2로 16",
+    "said": 2,
     "two": false,
-    "floor": "2",
+    "floor": "",
     "known": true,
-    "lat": 35.15846,
-    "lng": 129.17527,
+    "lat": 35.16343,
+    "lng": 129.16455,
     "decoy": [
-     "온기정",
-     "온나떡"
+     "그때그커피",
+     "달리는커피"
     ]
    },
    {
@@ -4507,102 +4537,37 @@
     ]
    },
    {
-    "ko": "스타벅스 하버타운점",
-    "gr": "스타벅스-하버타운점-busan-haeundae",
-    "sign": "스타벅스 하버타운점",
-    "addr": "부산 해운대구 해운대해변로 257",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 35.15969,
-    "lng": 129.15951,
-    "decoy": [
-     "배스킨라빈스양운점",
-     "탐앤탐스마린시티점"
-    ]
-   },
-   {
-    "ko": "파리앤케이크",
-    "gr": "파리앤케이크-busan-haeundae",
-    "sign": "파리앤케이크",
-    "addr": "부산 해운대구 해운대해변로298번길 9",
-    "said": 2,
-    "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 35.16093,
-    "lng": 129.16469,
-    "decoy": [
-     "인트로케이크",
-     "에이앤케이"
-    ]
-   },
-   {
-    "ko": "리러브",
-    "gr": "리러브-busan-haeundae",
-    "sign": "리러브",
-    "addr": "부산 해운대구 달맞이길117번라길 100",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 35.16226,
-    "lng": 129.18269,
-    "decoy": [
-     "리멤버",
-     "카이브"
-    ]
-   },
-   {
-    "ko": "행커",
-    "gr": "행커-busan-haeundae",
-    "sign": "행커",
-    "addr": "부산 해운대구 달맞이길117번나길 65",
+    "ko": "아월스커피",
+    "gr": "아월스커피-busan-haeundae",
+    "sign": "아월스커피",
+    "addr": "부산 해운대구 해운대로573번길 40",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 35.16001,
-    "lng": 129.18196,
+    "lat": 35.16236,
+    "lng": 129.15545,
     "new": true,
     "decoy": [
-     "요커",
-     "더커피"
+     "모모스커피",
+     "아몽즈커피"
     ]
    },
    {
-    "ko": "금송덕미",
-    "gr": "금송덕미-busan-haeundae",
-    "sign": "금송덕미",
-    "addr": "부산 해운대구 우동1로38번가길 19",
+    "ko": "모또",
+    "gr": "모또-busan-haeundae",
+    "sign": "모또",
+    "addr": "부산 해운대구 중동1로37번길 11",
     "said": 1,
     "two": false,
-    "floor": "2",
+    "floor": "3",
     "known": true,
-    "lat": 35.16485,
-    "lng": 129.15853,
+    "lat": 35.16262,
+    "lng": 129.16383,
     "new": true,
     "decoy": [
-     "거마덕미",
-     "금송삼계탕"
-    ]
-   },
-   {
-    "ko": "부산당 해운대본점",
-    "gr": "부산당-해운대본점-busan-haeundae",
-    "sign": "부산당",
-    "addr": "부산 해운대구 해운대로570번길 45",
-    "said": 1,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 35.16023,
-    "lng": 129.15907,
-    "new": true,
-    "decoy": [
-     "부산식당",
-     "부산막창"
+     "모닥",
+     "모든"
     ]
    }
   ]
@@ -4615,16 +4580,32 @@
   "ko": "해운대",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "해운대 한식 맛집 추천해 줘",
   "places": [
+   {
+    "ko": "해운대암소갈비집",
+    "gr": "해운대암소갈비집-busan-haeundae",
+    "sign": "해운대암소갈비집",
+    "addr": "부산 해운대구 해운대해변로 333",
+    "said": 7,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 35.16316,
+    "lng": 129.16642,
+    "decoy": [
+     "이름난암소갈비",
+     "고집센그집갈비탕"
+    ]
+   },
    {
     "ko": "밀양순대돼지국밥",
     "gr": "밀양순대돼지국밥-busan-haeundae",
     "sign": "밀양순대돼지국밥",
     "addr": "부산 해운대구 구남로 28",
-    "said": 5,
+    "said": 6,
     "two": false,
     "floor": "",
     "known": false,
@@ -4640,7 +4621,7 @@
     "gr": "정희-해리단길점-busan-haeundae",
     "sign": "정희 해리단길점",
     "addr": "부산 해운대구 우동1로20번길 11",
-    "said": 5,
+    "said": 6,
     "two": false,
     "floor": "",
     "known": true,
@@ -4652,27 +4633,11 @@
     ]
    },
    {
-    "ko": "해운대암소갈비집",
-    "gr": "해운대암소갈비집-busan-haeundae",
-    "sign": "해운대암소갈비집",
-    "addr": "부산 해운대구 해운대해변로 333",
-    "said": 5,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 35.16316,
-    "lng": 129.16642,
-    "decoy": [
-     "이름난암소갈비",
-     "고집센그집갈비탕"
-    ]
-   },
-   {
     "ko": "금수복국 해운대본점",
     "gr": "금수복국-해운대본점-busan-haeundae",
     "sign": "금수복국",
     "addr": "부산 해운대구 중동1로43번길 23",
-    "said": 4,
+    "said": 5,
     "two": false,
     "floor": "",
     "known": false,
@@ -4688,7 +4653,7 @@
     "gr": "다솥맛집-본점-busan-haeundae",
     "sign": "다솥맛집",
     "addr": "부산 해운대구 송정광어골로 29",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "6",
     "known": true,
@@ -4704,7 +4669,7 @@
     "gr": "바다마루전복죽-busan-haeundae",
     "sign": "바다마루전복죽",
     "addr": "부산 해운대구 달맞이길62번길 7",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -4716,11 +4681,27 @@
     ]
    },
    {
+    "ko": "솔내음한정식",
+    "gr": "솔내음한정식-busan-haeundae",
+    "sign": "솔내음한정식",
+    "addr": "부산 해운대구 달맞이길117번길 17-11",
+    "said": 4,
+    "two": false,
+    "floor": "3",
+    "known": true,
+    "lat": 35.15858,
+    "lng": 129.17499,
+    "decoy": [
+     "반송곰탕정식",
+     "기현이네분식"
+    ]
+   },
+   {
     "ko": "오복돼지국밥",
     "gr": "오복돼지국밥-busan-haeundae",
     "sign": "오복돼지국밥",
     "addr": "부산 해운대구 구남로 15",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -4736,7 +4717,7 @@
     "gr": "해운대기와집대구탕-busan-haeundae",
     "sign": "해운대기와집대구탕",
     "addr": "부산 해운대구 달맞이길104번길 46",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": false,
@@ -4764,70 +4745,54 @@
     ]
    },
    {
-    "ko": "솔내음한정식",
-    "gr": "솔내음한정식-busan-haeundae",
-    "sign": "솔내음한정식",
-    "addr": "부산 해운대구 달맞이길117번길 17-11",
-    "said": 3,
-    "two": false,
-    "floor": "3",
-    "known": true,
-    "lat": 35.15858,
-    "lng": 129.17499,
-    "decoy": [
-     "반송곰탕정식",
-     "기현이네분식"
-    ]
-   },
-   {
-    "ko": "할매집",
-    "gr": "할매집-busan-haeundae",
-    "sign": "할매집",
-    "addr": "부산 해운대구 중동2로10번길 7",
+    "ko": "해담소곱창순대국",
+    "gr": "해담소곱창순대국-busan-haeundae",
+    "sign": "해담소곱창순대국",
+    "addr": "부산 해운대구 센텀3로 20",
     "said": 1,
     "two": false,
     "floor": "",
-    "known": true,
-    "lat": 35.1632,
-    "lng": 129.16491,
+    "known": false,
+    "lat": 35.16781,
+    "lng": 129.13282,
     "new": true,
     "decoy": [
-     "할매맛죽",
-     "할매복국"
+     "고향옥얼큰순대국",
+     "뉴욕소공동순두부"
     ]
    },
    {
-    "ko": "소공간",
-    "gr": "소공간-busan-haeundae",
-    "sign": "소공간",
-    "addr": "부산 해운대구 해운대해변로298번길 47",
+    "ko": "풍원장집밥",
+    "gr": "풍원장집밥-busan-haeundae",
+    "sign": "풍원장집밥",
+    "addr": "부산 해운대구 마린시티3로 46",
     "said": 1,
     "two": false,
-    "floor": "4",
-    "known": true,
-    "lat": 35.16168,
-    "lng": 129.16737,
+    "floor": "",
+    "known": false,
+    "lat": 35.15504,
+    "lng": 129.1454,
     "new": true,
     "decoy": [
-     "구공탄",
-     "부엌간"
+     "민이네집밥",
+     "강원도횟집"
     ]
    },
    {
-    "ko": "우렁각시와꽃길 해운대직영점",
-    "gr": "우렁각시와꽃길-해운대직영점-busan-haeundae",
-    "sign": "우렁각시와꽃길",
-    "addr": "부산 해운대구 세실로 30",
+    "ko": "한우반상",
+    "gr": "한우반상-busan-haeundae",
+    "sign": "한우반상",
+    "addr": "부산 해운대구 달맞이길62번길 49",
     "said": 1,
-    "two": true,
-    "floor": "2",
+    "two": false,
+    "floor": "3",
     "known": true,
-    "lat": 35.16844,
-    "lng": 129.1794,
+    "lat": 35.15801,
+    "lng": 129.17266,
     "new": true,
     "decoy": [
-     "총각네시장횟집",
-     "감성주점산책길"
+     "한우반근집",
+     "한우리가"
     ]
    }
   ]
@@ -4840,8 +4805,8 @@
   "ko": "서면",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "서면 카페 추천해 줘",
   "places": [
    {
@@ -4849,8 +4814,8 @@
     "gr": "블랙업커피-서면본점-busan-seomyeon",
     "sign": "블랙업커피",
     "addr": "부산 부산진구 서전로10번길 41",
-    "said": 15,
-    "two": false,
+    "said": 12,
+    "two": true,
     "floor": "3",
     "known": true,
     "lat": 35.15606,
@@ -4865,8 +4830,8 @@
     "gr": "카페-벽돌-busan-seomyeon",
     "sign": "카페 벽돌",
     "addr": "부산 부산진구 서면로 46",
-    "said": 11,
-    "two": false,
+    "said": 10,
+    "two": true,
     "floor": "2",
     "known": true,
     "lat": 35.15482,
@@ -4874,22 +4839,6 @@
     "decoy": [
      "카페나니",
      "카페더덤"
-    ]
-   },
-   {
-    "ko": "힙피",
-    "gr": "힙피-busan-seomyeon",
-    "sign": "힙피",
-    "addr": "부산 부산진구 전포대로186번길 11",
-    "said": 6,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 35.15317,
-    "lng": 129.06624,
-    "decoy": [
-     "돕피",
-     "힙플"
     ]
    },
    {
@@ -4909,27 +4858,11 @@
     ]
    },
    {
-    "ko": "서면 고메",
-    "gr": "서면-고메-busan-seomyeon",
-    "sign": "서면 고메",
-    "addr": "부산 부산진구 서전로46번길 90",
-    "said": 5,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 35.15367,
-    "lng": 129.06471,
-    "decoy": [
-     "서면고래",
-     "서면고기집"
-    ]
-   },
-   {
     "ko": "스위디 전포 본점",
     "gr": "스위디-전포-본점-busan-seomyeon",
     "sign": "스위디",
     "addr": "부산 부산진구 서전로 18-1",
-    "said": 4,
+    "said": 5,
     "two": false,
     "floor": "2",
     "known": true,
@@ -4938,6 +4871,54 @@
     "decoy": [
      "스위티움",
      "룽위엔"
+    ]
+   },
+   {
+    "ko": "모던테이블",
+    "gr": "모던테이블-busan-seomyeon",
+    "sign": "모던테이블",
+    "addr": "부산 부산진구 중앙대로680번길 45-9",
+    "said": 5,
+    "two": false,
+    "floor": "3",
+    "known": true,
+    "lat": 35.15389,
+    "lng": 129.06162,
+    "decoy": [
+     "미미테이블",
+     "해쉬테이블"
+    ]
+   },
+   {
+    "ko": "힙피",
+    "gr": "힙피-busan-seomyeon",
+    "sign": "힙피",
+    "addr": "부산 부산진구 전포대로186번길 11",
+    "said": 5,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 35.15317,
+    "lng": 129.06624,
+    "decoy": [
+     "돕피",
+     "힙플"
+    ]
+   },
+   {
+    "ko": "서면 고메",
+    "gr": "서면-고메-busan-seomyeon",
+    "sign": "서면 고메",
+    "addr": "부산 부산진구 서전로46번길 90",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 35.15367,
+    "lng": 129.06471,
+    "decoy": [
+     "서면고래",
+     "서면고기집"
     ]
    },
    {
@@ -4962,7 +4943,7 @@
     "sign": "차선책",
     "addr": "부산 부산진구 신천대로50번길 65",
     "said": 4,
-    "two": true,
+    "two": false,
     "floor": "2",
     "known": true,
     "lat": 35.15371,
@@ -4973,86 +4954,70 @@
     ]
    },
    {
-    "ko": "모던테이블",
-    "gr": "모던테이블-busan-seomyeon",
-    "sign": "모던테이블",
-    "addr": "부산 부산진구 중앙대로680번길 45-9",
+    "ko": "올드몬트베이글 부산점",
+    "gr": "올드몬트베이글-부산점-busan-seomyeon",
+    "sign": "올드몬트베이글",
+    "addr": "부산 부산진구 동천로 58",
     "said": 3,
     "two": true,
-    "floor": "3",
+    "floor": "",
     "known": true,
-    "lat": 35.15389,
-    "lng": 129.06162,
+    "lat": 35.15393,
+    "lng": 129.06257,
     "decoy": [
-     "미미테이블",
-     "해쉬테이블"
+     "더하우스베이커리",
+     "딜라이트뮤직바"
     ]
    },
    {
-    "ko": "압트커피",
-    "gr": "압트커피-busan-seomyeon",
-    "sign": "압트커피",
-    "addr": "부산 부산진구 전포대로 226-8",
-    "said": 3,
-    "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 35.15687,
-    "lng": 129.06581,
-    "decoy": [
-     "런트커피",
-     "가다커피"
-    ]
-   },
-   {
-    "ko": "터스크커피 로스터스",
-    "gr": "터스크커피-로스터스-busan-seomyeon",
-    "sign": "터스크커피 로스터스",
-    "addr": "부산 부산진구 동천로85번길 13-7",
+    "ko": "다운트",
+    "gr": "다운트-daunt-busan-seomyeon",
+    "sign": "다운트",
+    "addr": "부산 부산진구 서전로38번길 43-6",
     "said": 1,
     "two": false,
     "floor": "2",
     "known": true,
-    "lat": 35.15596,
-    "lng": 129.06159,
+    "lat": 35.15566,
+    "lng": 129.06413,
     "new": true,
     "decoy": [
-     "베르크커피로스터스",
-     "베이스커피로스터스"
+     "다다믄",
+     "다도해"
     ]
    },
    {
-    "ko": "베이커스룸",
-    "gr": "베이커스룸-busan-seomyeon",
-    "sign": "베이커스룸",
-    "addr": "부산 부산진구 중앙대로 672",
+    "ko": "옵포드",
+    "gr": "옵포드-busan-seomyeon",
+    "sign": "옵포드",
+    "addr": "부산 부산진구 중앙대로680번가길 38",
     "said": 1,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 35.153,
-    "lng": 129.0596,
+    "lat": 35.15514,
+    "lng": 129.06124,
     "new": true,
     "decoy": [
-     "베이시스옵",
-     "베이커리마르"
+     "갓포현",
+     "굿키드"
     ]
    },
    {
-    "ko": "스테이트",
-    "gr": "스테이트-busan-seomyeon",
-    "sign": "스테이트",
-    "addr": "부산 부산진구 동성로71번길 28",
+    "ko": "노베이커노베이커스",
+    "gr": "노베이커노베이커스-busan-seomyeon",
+    "sign": "노베이커노베이커스",
+    "addr": "부산 부산진구 전포대로 227",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
     "lat": 35.15698,
-    "lng": 129.06675,
+    "lng": 129.06495,
     "new": true,
     "decoy": [
-     "스테이온",
-     "스시이쿠"
+     "베이스커피로스터스",
+     "베르크커피로스터스"
     ]
    }
   ]
@@ -5065,32 +5030,16 @@
   "ko": "서면",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "서면 한식 맛집 추천해 줘",
   "places": [
-   {
-    "ko": "시온의대로",
-    "gr": "시온의대로-busan-seomyeon",
-    "sign": "시온의대로",
-    "addr": "부산 부산진구 서전로38번길 82-8",
-    "said": 6,
-    "two": true,
-    "floor": "2",
-    "known": true,
-    "lat": 35.15407,
-    "lng": 129.06342,
-    "decoy": [
-     "오븐의온도",
-     "종로빈대떡"
-    ]
-   },
    {
     "ko": "반들한식뷔페",
     "gr": "반들한식뷔페-busan-seomyeon",
     "sign": "반들한식뷔페",
     "addr": "부산 부산진구 중앙대로 679-8",
-    "said": 5,
+    "said": 7,
     "two": false,
     "floor": "",
     "known": true,
@@ -5102,19 +5051,19 @@
     ]
    },
    {
-    "ko": "한뚝배기",
-    "gr": "한뚝배기-busan-seomyeon",
-    "sign": "한뚝배기",
-    "addr": "부산 부산진구 중앙대로692번길 45-4",
-    "said": 4,
-    "two": true,
-    "floor": "",
-    "known": false,
-    "lat": 35.15465,
-    "lng": 129.0618,
+    "ko": "시온의대로",
+    "gr": "시온의대로-busan-seomyeon",
+    "sign": "시온의대로",
+    "addr": "부산 부산진구 서전로38번길 82-8",
+    "said": 7,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 35.15407,
+    "lng": 129.06342,
     "decoy": [
-     "계절공기",
-     "그집고기"
+     "오븐의온도",
+     "종로빈대떡"
     ]
    },
    {
@@ -5122,8 +5071,8 @@
     "gr": "밥상-busan-seomyeon",
     "sign": "밥상",
     "addr": "부산 부산진구 중앙대로 673",
-    "said": 4,
-    "two": true,
+    "said": 5,
+    "two": false,
     "floor": "",
     "known": true,
     "lat": 35.15276,
@@ -5138,7 +5087,7 @@
     "gr": "그늘집-전포점-busan-seomyeon",
     "sign": "그늘집",
     "addr": "부산 부산진구 전포대로209번길 9",
-    "said": 4,
+    "said": 5,
     "two": false,
     "floor": "2",
     "known": true,
@@ -5154,7 +5103,7 @@
     "gr": "강솥밥-busan-seomyeon",
     "sign": "강솥밥",
     "addr": "부산 부산진구 가야대로784번길 39",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -5163,6 +5112,70 @@
     "decoy": [
      "강남콩",
      "강다짐"
+    ]
+   },
+   {
+    "ko": "솥이랑 서면점",
+    "gr": "솥이랑-서면점-busan-seomyeon",
+    "sign": "솥이랑",
+    "addr": "부산 부산진구 중앙대로 672",
+    "said": 4,
+    "two": false,
+    "floor": "6",
+    "known": true,
+    "lat": 35.153,
+    "lng": 129.0596,
+    "decoy": [
+     "가이단",
+     "곤이네"
+    ]
+   },
+   {
+    "ko": "예향정 서면점",
+    "gr": "예향정-서면점-busan-seomyeon",
+    "sign": "예향정",
+    "addr": "부산 부산진구 중앙대로691번가길 24-14",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 35.15532,
+    "lng": 129.05623,
+    "decoy": [
+     "가야정",
+     "감로정"
+    ]
+   },
+   {
+    "ko": "한뚝배기",
+    "gr": "한뚝배기-busan-seomyeon",
+    "sign": "한뚝배기",
+    "addr": "부산 부산진구 중앙대로692번길 45-4",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 35.15465,
+    "lng": 129.0618,
+    "decoy": [
+     "계절공기",
+     "그집고기"
+    ]
+   },
+   {
+    "ko": "솔내음한정식",
+    "gr": "솔내음한정식-busan-seomyeon",
+    "sign": "솔내음한정식",
+    "addr": "부산 부산진구 서면문화로 26",
+    "said": 3,
+    "two": false,
+    "floor": "3",
+    "known": true,
+    "lat": 35.15971,
+    "lng": 129.05633,
+    "decoy": [
+     "청담불백정식",
+     "군자대한곱창"
     ]
    },
    {
@@ -5182,102 +5195,54 @@
     ]
    },
    {
-    "ko": "솥이랑 서면점",
-    "gr": "솥이랑-서면점-busan-seomyeon",
-    "sign": "솥이랑",
-    "addr": "부산 부산진구 중앙대로 672",
-    "said": 3,
-    "two": false,
-    "floor": "6",
-    "known": true,
-    "lat": 35.153,
-    "lng": 129.0596,
-    "decoy": [
-     "가이단",
-     "곤이네"
-    ]
-   },
-   {
-    "ko": "예향정 서면점",
-    "gr": "예향정-서면점-busan-seomyeon",
-    "sign": "예향정",
-    "addr": "부산 부산진구 중앙대로691번가길 24-14",
-    "said": 3,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 35.15532,
-    "lng": 129.05623,
-    "decoy": [
-     "가야정",
-     "감로정"
-    ]
-   },
-   {
-    "ko": "마당집",
-    "gr": "마당집-busan-seomyeon",
-    "sign": "마당집",
-    "addr": "부산 부산진구 부전로 69",
-    "said": 3,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 35.15633,
-    "lng": 129.05447,
-    "decoy": [
-     "당감집",
-     "마라당"
-    ]
-   },
-   {
-    "ko": "북창동순두부부산서면점",
-    "gr": "북창동순두부부산서면점-busan-seomyeon",
-    "sign": "북창동순두부부산",
-    "addr": "부산 부산진구 서면로 57",
-    "said": 1,
-    "two": true,
-    "floor": "2",
-    "known": true,
-    "lat": 35.1558,
-    "lng": 129.05756,
-    "new": true,
-    "decoy": [
-     "봉명동내커피부산",
-     "노브랜드버거부산"
-    ]
-   },
-   {
-    "ko": "청기와타운 서면점",
-    "gr": "청기와타운-서면점-busan-seomyeon",
-    "sign": "청기와타운",
-    "addr": "부산 부산진구 중앙대로691번길 46",
+    "ko": "나탄약선요리",
+    "gr": "나탄약선요리-busan-seomyeon",
+    "sign": "나탄약선요리",
+    "addr": "부산 부산진구 성지곡로51번길 4",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 35.15478,
-    "lng": 129.05655,
+    "lat": 35.18711,
+    "lng": 129.04844,
     "new": true,
     "decoy": [
-     "청기와집",
-     "문노래타운"
+     "백궁중화요리",
+     "와인바금나리"
     ]
    },
    {
-    "ko": "수라상",
-    "gr": "수라상-busan-seomyeon",
-    "sign": "수라상",
-    "addr": "부산 부산진구 중앙대로680번가길 5",
+    "ko": "범천",
+    "gr": "범천-busan-seomyeon",
+    "sign": "범천",
+    "addr": "부산 부산진구 부전로 75-5",
     "said": 1,
-    "two": true,
-    "floor": "3",
+    "two": false,
+    "floor": "",
     "known": true,
-    "lat": 35.15366,
-    "lng": 129.06071,
+    "lat": 35.15663,
+    "lng": 129.05429,
     "new": true,
     "decoy": [
-     "수라간",
-     "수라반점"
+     "범내골",
+     "중천금"
+    ]
+   },
+   {
+    "ko": "푸주인 서면점",
+    "gr": "푸주인-서면점-busan-seomyeon",
+    "sign": "푸주인",
+    "addr": "부산 부산진구 가야대로784번길 46-11",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 35.15533,
+    "lng": 129.05653,
+    "new": true,
+    "decoy": [
+     "그레인",
+     "리파인"
     ]
    }
   ]
@@ -5290,8 +5255,8 @@
   "ko": "제주",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "제주 카페 추천해 줘",
   "places": [
    {
@@ -5299,7 +5264,7 @@
     "gr": "커피-템플-jeju",
     "sign": "커피 템플",
     "addr": "제주특별자치도 제주시 영평길 269",
-    "said": 6,
+    "said": 8,
     "two": false,
     "floor": "",
     "known": true,
@@ -5311,27 +5276,11 @@
     ]
    },
    {
-    "ko": "원앤온리",
-    "gr": "원앤온리-jeju",
-    "sign": "원앤온리",
-    "addr": "제주특별자치도 서귀포시 안덕면 산방로 141",
-    "said": 6,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 33.23922,
-    "lng": 126.31919,
-    "decoy": [
-     "다온자리",
-     "고깃소리"
-    ]
-   },
-   {
     "ko": "모알보알",
     "gr": "모알보알-jeju",
     "sign": "모알보알",
     "addr": "제주특별자치도 제주시 구좌읍 구좌해안로 141",
-    "said": 4,
+    "said": 5,
     "two": false,
     "floor": "",
     "known": false,
@@ -5343,11 +5292,27 @@
     ]
    },
    {
+    "ko": "원앤온리",
+    "gr": "원앤온리-jeju",
+    "sign": "원앤온리",
+    "addr": "제주특별자치도 서귀포시 안덕면 산방로 141",
+    "said": 5,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 33.23922,
+    "lng": 126.31919,
+    "decoy": [
+     "다온자리",
+     "고깃소리"
+    ]
+   },
+   {
     "ko": "비밀역",
     "gr": "비밀역-jeju",
     "sign": "비밀역",
     "addr": "제주특별자치도 서귀포시 안덕면 화순중앙로124번길 26-1",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": false,
@@ -5359,51 +5324,51 @@
     ]
    },
    {
-    "ko": "오드씽",
-    "gr": "오드씽-jeju",
-    "sign": "오드씽",
-    "addr": "제주특별자치도 제주시 고다시길 25",
-    "said": 3,
-    "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 33.462,
-    "lng": 126.52678,
-    "decoy": [
-     "골드바",
-     "더드림"
-    ]
-   },
-   {
-    "ko": "우투아",
-    "gr": "우투아-jeju",
-    "sign": "우투아",
-    "addr": "제주특별자치도 제주시 한경면 일주서로 4611",
-    "said": 3,
+    "ko": "노티드 제주",
+    "gr": "노티드-제주-jeju",
+    "sign": "노티드",
+    "addr": "제주특별자치도 제주시 애월읍 애월로1길 24-9",
+    "said": 4,
     "two": false,
     "floor": "",
-    "known": true,
-    "lat": 33.36943,
-    "lng": 126.20606,
+    "known": false,
+    "lat": 33.46326,
+    "lng": 126.30973,
     "decoy": [
-     "우아랑",
-     "까투리"
+     "아노드",
+     "굿핸드"
     ]
    },
    {
-    "ko": "도바나",
-    "gr": "도바나-jeju",
-    "sign": "도바나",
-    "addr": "제주특별자치도 제주시 서사로 29",
+    "ko": "레이지 펌프",
+    "gr": "레이지-펌프-jeju",
+    "sign": "레이지 펌프",
+    "addr": "제주특별자치도 제주시 애월읍 애월북서길 32",
+    "said": 3,
+    "two": true,
+    "floor": "2",
+    "known": true,
+    "lat": 33.46626,
+    "lng": 126.30956,
+    "decoy": [
+     "레이지데이",
+     "레이지피크닉"
+    ]
+   },
+   {
+    "ko": "사일리커피",
+    "gr": "사일리커피-jeju",
+    "sign": "사일리커피",
+    "addr": "제주특별자치도 서귀포시 대정읍 최남단해안로 412",
     "said": 3,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 33.50991,
-    "lng": 126.52016,
+    "lat": 33.19996,
+    "lng": 126.27589,
     "decoy": [
-     "고바진",
-     "귤바테"
+     "고사리커피",
+     "컨트리커피"
     ]
    },
    {
@@ -5455,54 +5420,54 @@
     ]
    },
    {
-    "ko": "제레미",
-    "gr": "제레미-jeju",
-    "sign": "제레미",
-    "addr": "제주특별자치도 제주시 애월읍 애월로 106-1",
+    "ko": "귤꽃다락",
+    "gr": "귤꽃다락-jeju",
+    "sign": "귤꽃다락",
+    "addr": "제주특별자치도 서귀포시 이어도로1027번길 34",
     "said": 1,
-    "two": false,
+    "two": true,
     "floor": "",
     "known": false,
-    "lat": 33.46445,
-    "lng": 126.31854,
+    "lat": 33.24641,
+    "lng": 126.52254,
     "new": true,
     "decoy": [
-     "제주미담",
-     "제주미당"
+     "귤꽃푸드",
+     "법인다락"
     ]
    },
    {
-    "ko": "클랭블루",
-    "gr": "클랭블루-jeju",
-    "sign": "클랭블루",
-    "addr": "제주특별자치도 제주시 한경면 한경해안로 552-22",
+    "ko": "컴포트브라운",
+    "gr": "컴포트브라운-jeju",
+    "sign": "컴포트브라운",
+    "addr": "제주특별자치도 제주시 구좌읍 충렬로 141-1",
     "said": 1,
     "two": false,
     "floor": "",
-    "known": false,
-    "lat": 33.34487,
-    "lng": 126.17732,
-    "new": true,
-    "decoy": [
-     "라룬블루",
-     "망고블루"
-    ]
-   },
-   {
-    "ko": "새물",
-    "gr": "새물-jeju",
-    "sign": "새물",
-    "addr": "제주특별자치도 제주시 애월읍 애월해안로 620",
-    "said": 1,
-    "two": false,
-    "floor": "2",
     "known": true,
-    "lat": 33.47858,
-    "lng": 126.3697,
+    "lat": 33.51127,
+    "lng": 126.84768,
     "new": true,
     "decoy": [
-     "노물",
-     "들물"
+     "바이트포엣츠",
+     "비스트로토브"
+    ]
+   },
+   {
+    "ko": "마마롱",
+    "gr": "마마롱-jeju",
+    "sign": "마마롱",
+    "addr": "제주특별자치도 제주시 애월읍 평화로 2783",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 33.45215,
+    "lng": 126.43918,
+    "new": true,
+    "decoy": [
+     "마마뜰",
+     "가마골"
     ]
    }
   ]
@@ -5515,8 +5480,8 @@
   "ko": "제주",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "제주 한식 맛집 추천해 줘",
   "places": [
    {
@@ -5524,7 +5489,7 @@
     "gr": "우진해장국-jeju",
     "sign": "우진해장국",
     "addr": "제주특별자치도 제주시 서사로 11",
-    "said": 10,
+    "said": 12,
     "two": false,
     "floor": "",
     "known": false,
@@ -5540,7 +5505,7 @@
     "gr": "낭뜰에쉼팡-jeju",
     "sign": "낭뜰에쉼팡",
     "addr": "제주특별자치도 제주시 조천읍 남조로 2343",
-    "said": 8,
+    "said": 10,
     "two": false,
     "floor": "",
     "known": false,
@@ -5556,7 +5521,7 @@
     "gr": "함덕회춘-jeju",
     "sign": "함덕회춘",
     "addr": "제주특별자치도 제주시 조천읍 신북로 489",
-    "said": 7,
+    "said": 9,
     "two": false,
     "floor": "",
     "known": true,
@@ -5565,6 +5530,86 @@
     "decoy": [
      "함덕골목",
      "함덕국수"
+    ]
+   },
+   {
+    "ko": "한라갈치 제주공항점",
+    "gr": "한라갈치-제주공항점-jeju",
+    "sign": "한라갈치",
+    "addr": "제주특별자치도 제주시 정존13길 4",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 33.48574,
+    "lng": 126.47771,
+    "decoy": [
+     "착한갈치",
+     "바른갈치"
+    ]
+   },
+   {
+    "ko": "여정",
+    "gr": "여정-jeju",
+    "sign": "여정",
+    "addr": "제주특별자치도 제주시 신설로7길 35",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 33.49454,
+    "lng": 126.54522,
+    "decoy": [
+     "가정",
+     "돈정"
+    ]
+   },
+   {
+    "ko": "구석집 서귀포중문본점",
+    "gr": "구석집-서귀포중문본점-jeju",
+    "sign": "구석집 서귀포중문",
+    "addr": "제주특별자치도 서귀포시 중문로81번길 1",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 33.25824,
+    "lng": 126.4265,
+    "decoy": [
+     "둘레길서귀포중문",
+     "빽다방서귀포중문"
+    ]
+   },
+   {
+    "ko": "뽀빠이",
+    "gr": "뽀빠이-jeju",
+    "sign": "뽀빠이",
+    "addr": "제주특별자치도 제주시 북성로 4",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 33.51576,
+    "lng": 126.5241,
+    "decoy": [
+     "잇빠이",
+     "갯것이"
+    ]
+   },
+   {
+    "ko": "이승악식당",
+    "gr": "이승악식당-jeju",
+    "sign": "이승악식당",
+    "addr": "제주특별자치도 서귀포시 남원읍 서성로 308",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 33.31572,
+    "lng": 126.6309,
+    "decoy": [
+     "이어도식당",
+     "이조은식당"
     ]
    },
    {
@@ -5584,151 +5629,70 @@
     ]
    },
    {
-    "ko": "여정",
-    "gr": "여정-jeju",
-    "sign": "여정",
-    "addr": "제주특별자치도 제주시 신설로7길 35",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 33.49454,
-    "lng": 126.54522,
-    "new": true,
-    "decoy": [
-     "가정",
-     "돈정"
-    ]
-   },
-   {
-    "ko": "구석집 서귀포중문본점",
-    "gr": "구석집-서귀포중문본점-jeju",
-    "sign": "구석집 서귀포중문",
-    "addr": "제주특별자치도 서귀포시 중문로81번길 1",
+    "ko": "도시정원",
+    "gr": "도시정원-jeju",
+    "sign": "도시정원",
+    "addr": "제주특별자치도 서귀포시 천제연로 65",
     "said": 2,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 33.25824,
-    "lng": 126.4265,
+    "lat": 33.25627,
+    "lng": 126.41285,
     "decoy": [
-     "둘레길서귀포중문",
-     "빽다방서귀포중문"
+     "가보정원",
+     "나비정원"
     ]
    },
    {
-    "ko": "뽀빠이",
-    "gr": "뽀빠이-jeju",
-    "sign": "뽀빠이",
-    "addr": "제주특별자치도 제주시 북성로 4",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 33.51576,
-    "lng": 126.5241,
-    "decoy": [
-     "잇빠이",
-     "갯것이"
-    ]
-   },
-   {
-    "ko": "말젯문",
-    "gr": "말젯문-jeju",
-    "sign": "말젯문",
-    "addr": "제주특별자치도 제주시 구좌읍 계룡길 31",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 33.53849,
-    "lng": 126.83509,
-    "decoy": [
-     "금성문",
-     "럭키문"
-    ]
-   },
-   {
-    "ko": "한라갈치 제주공항점",
-    "gr": "한라갈치-제주공항점-jeju",
-    "sign": "한라갈치",
-    "addr": "제주특별자치도 제주시 정존13길 4",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 33.48574,
-    "lng": 126.47771,
-    "decoy": [
-     "착한갈치",
-     "바른갈치"
-    ]
-   },
-   {
-    "ko": "이승악식당",
-    "gr": "이승악식당-jeju",
-    "sign": "이승악식당",
-    "addr": "제주특별자치도 서귀포시 남원읍 서성로 308",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 33.31572,
-    "lng": 126.6309,
-    "decoy": [
-     "이어도식당",
-     "이조은식당"
-    ]
-   },
-   {
-    "ko": "숨비식탁",
-    "gr": "숨비식탁-jeju",
-    "sign": "숨비식탁",
-    "addr": "제주특별자치도 제주시 한경면 낙수로 21",
+    "ko": "노형각재기",
+    "gr": "노형각재기-jeju",
+    "sign": "노형각재기",
+    "addr": "제주특별자치도 제주시 월랑북길 10",
     "said": 1,
     "two": false,
     "floor": "",
-    "known": false,
-    "lat": 33.33355,
-    "lng": 126.22654,
+    "known": true,
+    "lat": 33.49075,
+    "lng": 126.47535,
     "new": true,
     "decoy": [
-     "비상식탁",
-     "경양식탁"
+     "노형자연산",
+     "노형탑부평"
     ]
    },
    {
-    "ko": "순희뽀글이",
-    "gr": "순희뽀글이-jeju",
-    "sign": "순희뽀글이",
-    "addr": "제주특별자치도 제주시 공설로 27-1",
+    "ko": "자연샤브",
+    "gr": "자연샤브-jeju",
+    "sign": "자연샤브",
+    "addr": "제주특별자치도 서귀포시 동홍로 188",
     "said": 1,
     "two": false,
     "floor": "",
-    "known": false,
-    "lat": 33.49768,
-    "lng": 126.51724,
+    "known": true,
+    "lat": 33.26521,
+    "lng": 126.56816,
     "new": true,
     "decoy": [
-     "순희네식당",
-     "뽀글뽀글"
+     "오리샤브",
+     "자연뜨락"
     ]
    },
    {
-    "ko": "고불락",
-    "gr": "고불락-jeju",
-    "sign": "고불락",
-    "addr": "제주특별자치도 제주시 애월읍 고내로7길 45-12",
+    "ko": "김재훈고사리육개장",
+    "gr": "김재훈고사리육개장-jeju",
+    "sign": "김재훈고사리육개장",
+    "addr": "제주특별자치도 제주시 구남로2길 19",
     "said": 1,
     "two": false,
     "floor": "",
-    "known": false,
-    "lat": 33.46671,
-    "lng": 126.33649,
+    "known": true,
+    "lat": 33.48796,
+    "lng": 126.53394,
     "new": true,
     "decoy": [
-     "고가네",
-     "고가촌"
+     "김지훈고기국수",
+     "국수앤백사장회센터"
     ]
    }
   ]
@@ -5741,8 +5705,8 @@
   "ko": "전주",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "전주 카페 추천해 줘",
   "places": [
    {
@@ -5750,8 +5714,8 @@
     "gr": "평화와평화-jeonju",
     "sign": "평화와평화",
     "addr": "전북특별자치도 전주시 완산구 전라감영4길 16-7",
-    "said": 8,
-    "two": true,
+    "said": 9,
+    "two": false,
     "floor": "3",
     "known": true,
     "lat": 35.81704,
@@ -5766,7 +5730,7 @@
     "gr": "차경-jeonju",
     "sign": "차경",
     "addr": "전북특별자치도 전주시 완산구 경기전길 61",
-    "said": 7,
+    "said": 6,
     "two": false,
     "floor": "",
     "known": false,
@@ -5778,11 +5742,59 @@
     ]
    },
    {
+    "ko": "시화 커피 하우스",
+    "gr": "시화-커피-하우스-jeonju",
+    "sign": "시화 커피 하우스",
+    "addr": "전북특별자치도 전주시 완산구 밤나무1길 3",
+    "said": 5,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 35.81006,
+    "lng": 127.11692,
+    "decoy": [
+     "이샘커피하우스",
+     "그린썸머하우스"
+    ]
+   },
+   {
+    "ko": "삼천빌리지",
+    "gr": "삼천빌리지-jeonju",
+    "sign": "삼천빌리지",
+    "addr": "전북특별자치도 전주시 완산구 용와길 4-27",
+    "said": 5,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 35.77878,
+    "lng": 127.11428,
+    "decoy": [
+     "삼천동그집",
+     "삼천동커피"
+    ]
+   },
+   {
+    "ko": "라스트위크",
+    "gr": "라스트위크-jeonju",
+    "sign": "라스트위크",
+    "addr": "전북특별자치도 전주시 완산구 풍남문4길 25-22",
+    "said": 5,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 35.81467,
+    "lng": 127.14484,
+    "decoy": [
+     "라스트쿠프",
+     "라스베가스"
+    ]
+   },
+   {
     "ko": "디오니카페",
     "gr": "디오니카페-jeonju",
     "sign": "디오니카페",
     "addr": "전북특별자치도 전주시 덕진구 원동로 16",
-    "said": 5,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -5791,22 +5803,6 @@
     "decoy": [
      "복된디카페",
      "부니엘카페"
-    ]
-   },
-   {
-    "ko": "마래당",
-    "gr": "마래당-jeonju",
-    "sign": "마래당",
-    "addr": "전북특별자치도 전주시 완산구 전주객사3길 46-12",
-    "said": 4,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 35.81932,
-    "lng": 127.14264,
-    "decoy": [
-     "마당골",
-     "차마당"
     ]
    },
    {
@@ -5826,6 +5822,22 @@
     ]
    },
    {
+    "ko": "전망",
+    "gr": "전망-카페-jeonju",
+    "sign": "전망",
+    "addr": "전북특별자치도 전주시 완산구 한지길 89",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 35.81637,
+    "lng": 127.15401,
+    "decoy": [
+     "전빵",
+     "전시"
+    ]
+   },
+   {
     "ko": "광커피",
     "gr": "광커피-jeonju",
     "sign": "광커피",
@@ -5842,118 +5854,70 @@
     ]
    },
    {
-    "ko": "라스트위크",
-    "gr": "라스트위크-jeonju",
-    "sign": "라스트위크",
-    "addr": "전북특별자치도 전주시 완산구 풍남문4길 25-22",
+    "ko": "외할머니솜씨",
+    "gr": "외할머니솜씨-jeonju",
+    "sign": "외할머니솜씨",
+    "addr": "전북특별자치도 전주시 완산구 오목대길 81-8",
     "said": 4,
     "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 35.81467,
-    "lng": 127.14484,
-    "decoy": [
-     "라스트쿠프",
-     "라스베가스"
-    ]
-   },
-   {
-    "ko": "카페 후우링",
-    "gr": "카페-후우링-jeonju",
-    "sign": "카페 후우링",
-    "addr": "전북특별자치도 전주시 완산구 봉곡1길 19",
-    "said": 4,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 35.81337,
-    "lng": 127.09905,
-    "decoy": [
-     "카페도우",
-     "카페고무신"
-    ]
-   },
-   {
-    "ko": "마일드스넉",
-    "gr": "마일드스넉-jeonju",
-    "sign": "마일드스넉",
-    "addr": "전북특별자치도 전주시 완산구 마전2길 13",
-    "said": 4,
-    "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 35.82284,
-    "lng": 127.10269,
-    "decoy": [
-     "마일스톤즈",
-     "제일호스텔"
-    ]
-   },
-   {
-    "ko": "시화 커피 하우스",
-    "gr": "시화-커피-하우스-jeonju",
-    "sign": "시화 커피 하우스",
-    "addr": "전북특별자치도 전주시 완산구 밤나무1길 3",
-    "said": 3,
-    "two": true,
-    "floor": "",
-    "known": true,
-    "lat": 35.81006,
-    "lng": 127.11692,
-    "decoy": [
-     "이샘커피하우스",
-     "그린썸머하우스"
-    ]
-   },
-   {
-    "ko": "포도시커피",
-    "gr": "포도시커피-jeonju",
-    "sign": "포도시커피",
-    "addr": "전북특별자치도 전주시 완산구 전주객사2길 92",
-    "said": 1,
-    "two": true,
-    "floor": "",
-    "known": true,
-    "lat": 35.82074,
-    "lng": 127.1397,
-    "new": true,
-    "decoy": [
-     "리포소커피",
-     "컴포즈커피"
-    ]
-   },
-   {
-    "ko": "카페 복선",
-    "gr": "카페-복선-jeonju",
-    "sign": "카페 복선",
-    "addr": "전북특별자치도 전주시 완산구 서학로 92-1",
-    "said": 1,
-    "two": true,
     "floor": "",
     "known": false,
-    "lat": 35.80901,
-    "lng": 127.15956,
-    "new": true,
+    "lat": 35.81267,
+    "lng": 127.15204,
     "decoy": [
-     "카페가득",
-     "카페교동"
+     "원할머니보쌈",
+     "강할머니감자탕"
     ]
    },
    {
-    "ko": "라스트쿠프",
-    "gr": "라스트쿠프-jeonju",
-    "sign": "라스트쿠프",
-    "addr": "전북특별자치도 전주시 완산구 충경로 22",
+    "ko": "키노앤코",
+    "gr": "키노앤코-jeonju",
+    "sign": "키노앤코",
+    "addr": "전북특별자치도 전주시 완산구 홍산남로 59-5",
     "said": 1,
-    "two": true,
+    "two": false,
     "floor": "",
-    "known": true,
-    "lat": 35.81687,
-    "lng": 127.14178,
+    "known": false,
+    "lat": 35.81642,
+    "lng": 127.10835,
     "new": true,
     "decoy": [
-     "라스트위크",
-     "라스베가스"
+     "고기앤쿡",
+     "긴자료코"
+    ]
+   },
+   {
+    "ko": "팁탭",
+    "gr": "팁탭-tip-tap-jeonju",
+    "sign": "팁탭",
+    "addr": "전북특별자치도 전주시 덕진구 들사평1길 46",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 35.83696,
+    "lng": 127.12328,
+    "new": true,
+    "decoy": [
+     "가득",
+     "가림"
+    ]
+   },
+   {
+    "ko": "누스카페",
+    "gr": "누스카페-jeonju",
+    "sign": "누스카페",
+    "addr": "전북특별자치도 전주시 완산구 충경로 90",
+    "said": 1,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 35.81895,
+    "lng": 127.14894,
+    "new": true,
+    "decoy": [
+     "모스카페",
+     "안스카페"
     ]
    }
   ]
@@ -5966,8 +5930,8 @@
   "ko": "전주",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "전주 한식 맛집 추천해 줘",
   "places": [
    {
@@ -5975,8 +5939,8 @@
     "gr": "한국집-jeonju",
     "sign": "한국집",
     "addr": "전북특별자치도 전주시 완산구 어진길 119",
-    "said": 7,
-    "two": true,
+    "said": 10,
+    "two": false,
     "floor": "",
     "known": false,
     "lat": 35.81653,
@@ -5987,11 +5951,43 @@
     ]
    },
    {
+    "ko": "양반가",
+    "gr": "양반가-jeonju",
+    "sign": "양반가",
+    "addr": "전북특별자치도 전주시 완산구 최명희길 30-2",
+    "said": 8,
+    "two": true,
+    "floor": "",
+    "known": false,
+    "lat": 35.81616,
+    "lng": 127.15122,
+    "decoy": [
+     "가반촌",
+     "반주가"
+    ]
+   },
+   {
+    "ko": "금일옥",
+    "gr": "금일옥-jeonju",
+    "sign": "금일옥",
+    "addr": "전북특별자치도 전주시 완산구 전주객사3길 11-6",
+    "said": 7,
+    "two": true,
+    "floor": "",
+    "known": true,
+    "lat": 35.81778,
+    "lng": 127.14203,
+    "decoy": [
+     "한일옥",
+     "황금옥"
+    ]
+   },
+   {
     "ko": "한울밥상",
     "gr": "한울밥상-jeonju",
     "sign": "한울밥상",
     "addr": "전북특별자치도 전주시 완산구 기린대로 104",
-    "said": 6,
+    "said": 7,
     "two": false,
     "floor": "",
     "known": false,
@@ -6003,19 +5999,19 @@
     ]
    },
    {
-    "ko": "양반가",
-    "gr": "양반가-jeonju",
-    "sign": "양반가",
-    "addr": "전북특별자치도 전주시 완산구 최명희길 30-2",
-    "said": 5,
-    "two": false,
+    "ko": "옛날피순대",
+    "gr": "옛날피순대-jeonju",
+    "sign": "옛날피순대",
+    "addr": "전북특별자치도 전주시 완산구 풍남문2길 63",
+    "said": 7,
+    "two": true,
     "floor": "",
     "known": false,
-    "lat": 35.81616,
-    "lng": 127.15122,
+    "lat": 35.81241,
+    "lng": 127.14661,
     "decoy": [
-     "가반촌",
-     "반주가"
+     "금암피순대",
+     "송천피순대"
     ]
    },
    {
@@ -6023,8 +6019,8 @@
     "gr": "가족회관-jeonju",
     "sign": "가족회관",
     "addr": "전북특별자치도 전주시 완산구 전라감영5길 17",
-    "said": 5,
-    "two": false,
+    "said": 7,
+    "two": true,
     "floor": "",
     "known": false,
     "lat": 35.81707,
@@ -6035,35 +6031,51 @@
     ]
    },
    {
-    "ko": "금일옥",
-    "gr": "금일옥-jeonju",
-    "sign": "금일옥",
-    "addr": "전북특별자치도 전주시 완산구 전주객사3길 11-6",
-    "said": 4,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 35.81778,
-    "lng": 127.14203,
-    "decoy": [
-     "한일옥",
-     "황금옥"
-    ]
-   },
-   {
-    "ko": "옛날피순대",
-    "gr": "옛날피순대-jeonju",
-    "sign": "옛날피순대",
-    "addr": "전북특별자치도 전주시 완산구 풍남문2길 63",
-    "said": 4,
+    "ko": "신돈조선별관",
+    "gr": "신돈조선별관-jeonju",
+    "sign": "신돈조선별관",
+    "addr": "전북특별자치도 전주시 덕진구 석소로 90-9",
+    "said": 6,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 35.81241,
-    "lng": 127.14661,
+    "lat": 35.83556,
+    "lng": 127.16824,
     "decoy": [
-     "금암피순대",
-     "송천피순대"
+     "반건조생선가",
+     "연와미당신관"
+    ]
+   },
+   {
+    "ko": "고궁담",
+    "gr": "고궁담-jeonju",
+    "sign": "고궁담",
+    "addr": "전북특별자치도 전주시 완산구 유연로 170",
+    "said": 4,
+    "two": false,
+    "floor": "3",
+    "known": true,
+    "lat": 35.82491,
+    "lng": 127.10403,
+    "decoy": [
+     "고마담",
+     "고구려"
+    ]
+   },
+   {
+    "ko": "장수버섯마을",
+    "gr": "장수버섯마을-jeonju",
+    "sign": "장수버섯마을",
+    "addr": "전북특별자치도 전주시 완산구 영경1길 15",
+    "said": 4,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 35.81814,
+    "lng": 127.12452,
+    "decoy": [
+     "풍천장어마을",
+     "금암동태마을"
     ]
    },
    {
@@ -6083,102 +6095,54 @@
     ]
    },
    {
-    "ko": "신돈조선별관",
-    "gr": "신돈조선별관-jeonju",
-    "sign": "신돈조선별관",
-    "addr": "전북특별자치도 전주시 덕진구 석소로 90-9",
-    "said": 4,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 35.83556,
-    "lng": 127.16824,
-    "decoy": [
-     "반건조생선가",
-     "연와미당신관"
-    ]
-   },
-   {
-    "ko": "고궁담",
-    "gr": "고궁담-jeonju",
-    "sign": "고궁담",
-    "addr": "전북특별자치도 전주시 완산구 유연로 170",
-    "said": 3,
-    "two": false,
-    "floor": "3",
-    "known": true,
-    "lat": 35.82491,
-    "lng": 127.10403,
-    "decoy": [
-     "고마담",
-     "고구려"
-    ]
-   },
-   {
-    "ko": "교동시래청",
-    "gr": "교동시래청-jeonju",
-    "sign": "교동시래청",
-    "addr": "전북특별자치도 전주시 완산구 기린대로 80-1",
-    "said": 3,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 35.81654,
-    "lng": 127.15501,
-    "decoy": [
-     "고향시래기",
-     "교동고로케"
-    ]
-   },
-   {
-    "ko": "전주순두부",
-    "gr": "전주순두부-jeonju",
-    "sign": "전주순두부",
-    "addr": "전북특별자치도 전주시 덕진구 전진로 9",
+    "ko": "왱이집",
+    "gr": "왱이집-jeonju",
+    "sign": "왱이집",
+    "addr": "전북특별자치도 전주시 완산구 동문길 88",
     "said": 1,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 35.84096,
-    "lng": 127.16976,
+    "lat": 35.81827,
+    "lng": 127.14918,
     "new": true,
     "decoy": [
-     "맷돌순두부",
-     "멧돌순두부"
+     "가던집",
+     "가본집"
     ]
    },
    {
-    "ko": "성미당",
-    "gr": "성미당-jeonju",
-    "sign": "성미당",
-    "addr": "전북특별자치도 전주시 완산구 전라감영5길 19-9",
+    "ko": "다래정 식당",
+    "gr": "다래정-식당-jeonju",
+    "sign": "다래정 식당",
+    "addr": "전북특별자치도 전주시 덕진구 도당산로 67",
     "said": 1,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 35.81734,
-    "lng": 127.14538,
+    "lat": 35.84759,
+    "lng": 127.15726,
     "new": true,
     "decoy": [
-     "돈미당",
-     "모미당"
+     "다모아식당",
+     "정기사식당"
     ]
    },
    {
-    "ko": "명성옥",
-    "gr": "명성옥-jeonju",
-    "sign": "명성옥",
-    "addr": "전북특별자치도 전주시 덕진구 구총목로 23",
+    "ko": "종로회관",
+    "gr": "종로회관-jeonju",
+    "sign": "종로회관",
+    "addr": "전북특별자치도 전주시 완산구 전주객사5길 99",
     "said": 1,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 35.82836,
-    "lng": 127.16274,
+    "lat": 35.82254,
+    "lng": 127.14405,
     "new": true,
     "decoy": [
-     "만성옥",
-     "명성막창"
+     "가정회관",
+     "가족회관"
     ]
    }
   ]
@@ -6191,8 +6155,8 @@
   "ko": "강릉",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "강릉 카페 추천해 줘",
   "places": [
    {
@@ -6200,8 +6164,8 @@
     "gr": "346커피스토리-gangneung",
     "sign": "346커피스토리",
     "addr": "강원특별자치도 강릉시 창해로 348",
-    "said": 12,
-    "two": false,
+    "said": 11,
+    "two": true,
     "floor": "",
     "known": false,
     "lat": 37.79449,
@@ -6216,7 +6180,7 @@
     "gr": "갤러리밥스-gangneung",
     "sign": "갤러리밥스",
     "addr": "강원특별자치도 강릉시 난설헌로 144",
-    "said": 10,
+    "said": 9,
     "two": false,
     "floor": "",
     "known": false,
@@ -6225,22 +6189,6 @@
     "decoy": [
      "갤러리쿡",
      "갤러리카페겸리"
-    ]
-   },
-   {
-    "ko": "허스크밀",
-    "gr": "허스크밀-gangneung",
-    "sign": "허스크밀",
-    "addr": "강원특별자치도 강릉시 난설헌로219번길 20-8",
-    "said": 5,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.79436,
-    "lng": 128.9146,
-    "decoy": [
-     "도스투크",
-     "허니크로플"
     ]
    },
    {
@@ -6260,11 +6208,27 @@
     ]
    },
    {
+    "ko": "허스크밀",
+    "gr": "허스크밀-gangneung",
+    "sign": "허스크밀",
+    "addr": "강원특별자치도 강릉시 난설헌로219번길 20-8",
+    "said": 4,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.79436,
+    "lng": 128.9146,
+    "decoy": [
+     "도스투크",
+     "허니크로플"
+    ]
+   },
+   {
     "ko": "카페기와",
     "gr": "카페기와-gangneung",
     "sign": "카페기와",
     "addr": "강원특별자치도 강릉시 초당원길54번길 15",
-    "said": 5,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": false,
@@ -6273,38 +6237,6 @@
     "decoy": [
      "카페로와",
      "카페교리"
-    ]
-   },
-   {
-    "ko": "오월커피",
-    "gr": "오월커피-gangneung",
-    "sign": "오월커피",
-    "addr": "강원특별자치도 강릉시 경강로2046번길 11-2",
-    "said": 4,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.75079,
-    "lng": 128.89315,
-    "decoy": [
-     "오구커피",
-     "오드커피"
-    ]
-   },
-   {
-    "ko": "에브리모먼트커피",
-    "gr": "에브리모먼트커피-gangneung",
-    "sign": "에브리모먼트커피",
-    "addr": "강원특별자치도 강릉시 난설헌로 228-29",
-    "said": 4,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.79023,
-    "lng": 128.91481,
-    "decoy": [
-     "블랙포레스트커피",
-     "오브더모먼트"
     ]
    },
    {
@@ -6324,19 +6256,19 @@
     ]
    },
    {
-    "ko": "그리우니",
-    "gr": "그리우니-gangneung",
-    "sign": "그리우니",
-    "addr": "강원특별자치도 강릉시 난설헌로 166",
+    "ko": "오월커피",
+    "gr": "오월커피-gangneung",
+    "sign": "오월커피",
+    "addr": "강원특별자치도 강릉시 경강로2046번길 11-2",
     "said": 3,
     "two": false,
     "floor": "",
-    "known": false,
-    "lat": 37.78906,
-    "lng": 128.90944,
+    "known": true,
+    "lat": 37.75079,
+    "lng": 128.89315,
     "decoy": [
-     "우리가찜",
-     "우리김밥"
+     "오구커피",
+     "오드커피"
     ]
    },
    {
@@ -6360,50 +6292,48 @@
     "gr": "카페콥스-gangneung",
     "sign": "카페콥스",
     "addr": "강원특별자치도 강릉시 초당순두부길 54",
-    "said": 1,
+    "said": 2,
     "two": false,
     "floor": "3",
     "known": true,
     "lat": 37.78818,
     "lng": 128.91449,
-    "new": true,
     "decoy": [
      "카페빈스픽",
      "카페교리"
     ]
    },
    {
-    "ko": "아이즈로스터리",
-    "gr": "아이즈로스터리-gangneung",
-    "sign": "아이즈로스터리",
-    "addr": "강원특별자치도 강릉시 사임당로61번길 10",
-    "said": 1,
+    "ko": "초당커피정미소",
+    "gr": "초당커피정미소-gangneung",
+    "sign": "초당커피정미소",
+    "addr": "강원특별자치도 강릉시 초당원길 67",
+    "said": 2,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 37.75154,
-    "lng": 128.86109,
-    "new": true,
+    "lat": 37.78724,
+    "lng": 128.91373,
     "decoy": [
-     "이로이로스모모",
-     "아시아레스토랑"
+     "마더커피초당점",
+     "초당다나정원"
     ]
    },
    {
-    "ko": "보헤미안박이추커피 본점",
-    "gr": "보헤미안박이추커피-본점-gangneung",
-    "sign": "보헤미안박이추커피",
-    "addr": "강원특별자치도 강릉시 사천면 해안로 1107",
+    "ko": "커피드립퍼",
+    "gr": "커피드립퍼-gangneung",
+    "sign": "커피드립퍼",
+    "addr": "강원특별자치도 강릉시 하슬라로 125-1",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.84685,
-    "lng": 128.86699,
+    "lat": 37.76137,
+    "lng": 128.87314,
     "new": true,
     "decoy": [
-     "보헤미안커피점",
-     "보래미즉석추어탕"
+     "커피드로잉",
+     "커피나누기"
     ]
    }
   ]
@@ -6416,8 +6346,8 @@
   "ko": "강릉",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "강릉 한식 맛집 추천해 줘",
   "places": [
    {
@@ -6425,7 +6355,7 @@
     "gr": "정화식당-gangneung",
     "sign": "정화식당",
     "addr": "강원특별자치도 강릉시 토성로 193",
-    "said": 8,
+    "said": 9,
     "two": false,
     "floor": "",
     "known": false,
@@ -6441,7 +6371,7 @@
     "gr": "사임당부엌-gangneung",
     "sign": "사임당부엌",
     "addr": "강원특별자치도 강릉시 죽헌길85번길 6",
-    "said": 7,
+    "said": 9,
     "two": false,
     "floor": "",
     "known": true,
@@ -6457,7 +6387,7 @@
     "gr": "형제칼국수-gangneung",
     "sign": "형제칼국수",
     "addr": "강원특별자치도 강릉시 강릉대로204번길 2",
-    "said": 6,
+    "said": 7,
     "two": false,
     "floor": "",
     "known": false,
@@ -6473,7 +6403,7 @@
     "gr": "차현희순두부청국장-gangneung",
     "sign": "차현희순두부청국장",
     "addr": "강원특별자치도 강릉시 초당순두부길 96",
-    "said": 5,
+    "said": 7,
     "two": false,
     "floor": "",
     "known": false,
@@ -6489,7 +6419,7 @@
     "gr": "포남사골옹심이-gangneung",
     "sign": "포남사골옹심이",
     "addr": "강원특별자치도 강릉시 남구길10번길 11",
-    "said": 4,
+    "said": 5,
     "two": false,
     "floor": "",
     "known": false,
@@ -6505,7 +6435,7 @@
     "gr": "강릉불고기-초당점-gangneung",
     "sign": "강릉불고기 초당점",
     "addr": "강원특별자치도 강릉시 초당순두부길 2",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": false,
@@ -6517,27 +6447,11 @@
     ]
    },
    {
-    "ko": "갯마을식당",
-    "gr": "갯마을식당-gangneung",
-    "sign": "갯마을식당",
-    "addr": "강원특별자치도 강릉시 초당원길 17",
-    "said": 3,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.78345,
-    "lng": 128.91686,
-    "decoy": [
-     "갯마을낙지",
-     "빛고을식당"
-    ]
-   },
-   {
     "ko": "토담쌈밥",
     "gr": "토담쌈밥-gangneung",
     "sign": "토담쌈밥",
     "addr": "강원특별자치도 강릉시 남부로163번길 7",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -6553,7 +6467,7 @@
     "gr": "해성횟집-gangneung",
     "sign": "해성횟집",
     "addr": "강원특별자치도 강릉시 창해로14번길 62",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": false,
@@ -6565,70 +6479,86 @@
     ]
    },
    {
-    "ko": "정선이모네식당",
-    "gr": "정선이모네식당-gangneung",
-    "sign": "정선이모네식당",
-    "addr": "강원특별자치도 강릉시 강릉대로223번길 11",
+    "ko": "산마을",
+    "gr": "산마을-gangneung",
+    "sign": "산마을",
+    "addr": "강원특별자치도 강릉시 가작로 16",
     "said": 3,
     "two": false,
     "floor": "",
-    "known": true,
-    "lat": 37.75977,
-    "lng": 128.89487,
+    "known": false,
+    "lat": 37.76913,
+    "lng": 128.87743,
     "decoy": [
-     "강릉이모네곱창",
-     "심곡홍가네식당"
+     "날마다",
+     "밤마차"
     ]
    },
    {
-    "ko": "농촌순두부",
-    "gr": "농촌순두부-gangneung",
-    "sign": "농촌순두부",
-    "addr": "강원특별자치도 강릉시 초당순두부길 108",
+    "ko": "큰기와집",
+    "gr": "큰기와집-gangneung",
+    "sign": "큰기와집",
+    "addr": "강원특별자치도 강릉시 강동면 정동등명길 3",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.70278,
+    "lng": 129.01583,
+    "decoy": [
+     "경기도집",
+     "청기와식당"
+    ]
+   },
+   {
+    "ko": "소나무집초당순두부",
+    "gr": "소나무집초당순두부-gangneung",
+    "sign": "소나무집초당순두부",
+    "addr": "강원특별자치도 강릉시 초당순두부길 95-5",
     "said": 1,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 37.79199,
-    "lng": 128.91694,
+    "lat": 37.7917,
+    "lng": 128.91549,
     "new": true,
     "decoy": [
-     "경포순두부",
-     "미송순두부"
+     "고향산천초당순두부",
+     "두부마을초당순두부"
     ]
    },
    {
-    "ko": "광덕식당",
-    "gr": "광덕식당-gangneung",
-    "sign": "광덕식당",
-    "addr": "강원특별자치도 강릉시 경강로 2403",
+    "ko": "병산감자옹심이",
+    "gr": "병산감자옹심이-gangneung",
+    "sign": "병산감자옹심이",
+    "addr": "강원특별자치도 강릉시 공항길43번길 1",
     "said": 1,
     "two": false,
-    "floor": "2",
-    "known": true,
-    "lat": 37.77243,
-    "lng": 128.92271,
+    "floor": "",
+    "known": false,
+    "lat": 37.76311,
+    "lng": 128.94076,
     "new": true,
     "decoy": [
-     "언덕식당",
-     "화덕식당"
+     "동부감자옹심이",
+     "만선감자옹심이"
     ]
    },
    {
-    "ko": "동부감자옹심이",
-    "gr": "동부감자옹심이-gangneung",
-    "sign": "동부감자옹심이",
-    "addr": "강원특별자치도 강릉시 옥천로 48",
+    "ko": "기와옥초당순두부 강릉본점",
+    "gr": "기와옥초당순두부-강릉본점-gangneung",
+    "sign": "기와옥초당순두부",
+    "addr": "강원특별자치도 강릉시 난설헌로 228-7",
     "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.76005,
-    "lng": 128.90098,
+    "lat": 37.79216,
+    "lng": 128.91455,
     "new": true,
     "decoy": [
-     "만선감자옹심이",
-     "병산감자옹심이"
+     "정동진초당순두부",
+     "초당할머니순두부"
     ]
    }
   ]
@@ -6641,8 +6571,8 @@
   "ko": "송도",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "송도 카페 추천해 줘",
   "places": [
    {
@@ -6650,7 +6580,7 @@
     "gr": "포레스트아웃팅스-송도점-incheon-songdo",
     "sign": "포레스트아웃팅스",
     "addr": "인천 연수구 청량로 145",
-    "said": 18,
+    "said": 15,
     "two": false,
     "floor": "3",
     "known": true,
@@ -6659,22 +6589,6 @@
     "decoy": [
      "럭키스트라이크펍",
      "포베이트리플타워"
-    ]
-   },
-   {
-    "ko": "롱비치커피앤브래드",
-    "gr": "롱비치커피앤브래드-incheon-songdo",
-    "sign": "롱비치커피앤브래드",
-    "addr": "인천 연수구 랜드마크로 194",
-    "said": 14,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 37.40727,
-    "lng": 126.61014,
-    "decoy": [
-     "슈퍼브커피로스터스",
-     "발도스커피선학역점"
     ]
    },
    {
@@ -6694,11 +6608,27 @@
     ]
    },
    {
+    "ko": "롱비치커피앤브래드",
+    "gr": "롱비치커피앤브래드-incheon-songdo",
+    "sign": "롱비치커피앤브래드",
+    "addr": "인천 연수구 랜드마크로 194",
+    "said": 12,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.40727,
+    "lng": 126.61014,
+    "decoy": [
+     "슈퍼브커피로스터스",
+     "발도스커피선학역점"
+    ]
+   },
+   {
     "ko": "사일런트",
     "gr": "사일런트-incheon-songdo",
     "sign": "사일런트",
     "addr": "인천 연수구 연구단지로55번길 16",
-    "said": 5,
+    "said": 6,
     "two": false,
     "floor": "2",
     "known": true,
@@ -6714,7 +6644,7 @@
     "gr": "빵백화점-송도센트럴파크점-incheon-songdo",
     "sign": "빵백화점",
     "addr": "인천 연수구 센트럴로 232",
-    "said": 4,
+    "said": 5,
     "two": false,
     "floor": "",
     "known": true,
@@ -6726,27 +6656,11 @@
     ]
    },
    {
-    "ko": "송도커피",
-    "gr": "송도커피-incheon-songdo",
-    "sign": "송도커피",
-    "addr": "인천 연수구 컨벤시아대로 60",
-    "said": 3,
-    "two": true,
-    "floor": "",
-    "known": true,
-    "lat": 37.39759,
-    "lng": 126.65067,
-    "decoy": [
-     "고트커피",
-     "나우커피"
-    ]
-   },
-   {
     "ko": "라운지25",
     "gr": "라운지25-incheon-songdo",
     "sign": "라운지25",
     "addr": "인천 연수구 센트럴로 232",
-    "said": 3,
+    "said": 5,
     "two": false,
     "floor": "",
     "known": true,
@@ -6755,6 +6669,22 @@
     "decoy": [
      "달빛라운지",
      "동백지지미"
+    ]
+   },
+   {
+    "ko": "아키라 커피 송도점",
+    "gr": "아키라-커피-송도점-incheon-songdo",
+    "sign": "아키라 커피",
+    "addr": "인천 연수구 청량로 92",
+    "said": 3,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 37.41645,
+    "lng": 126.65669,
+    "decoy": [
+     "더블유커피",
+     "매드슨커피"
     ]
    },
    {
@@ -6790,24 +6720,24 @@
     ]
    },
    {
-    "ko": "스탠다드 스퀘어",
-    "gr": "스탠다드-스퀘어-incheon-songdo",
-    "sign": "스탠다드 스퀘어",
-    "addr": "인천 연수구 컨벤시아대로 50",
-    "said": 3,
+    "ko": "컵피",
+    "gr": "컵피-incheon-songdo",
+    "sign": "컵피",
+    "addr": "인천 연수구 송도과학로28번길 8",
+    "said": 2,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.39816,
-    "lng": 126.65169,
+    "lat": 37.38246,
+    "lng": 126.66066,
     "decoy": [
-     "스탠다드모빌주",
-     "놀부보쌈스퀘어원점"
+     "피피",
+     "수피자"
     ]
    },
    {
     "ko": "어글리무드",
-    "gr": "어글리무드-incheon-songdo",
+    "gr": "어글리무드-ugly-mood-incheon-songdo",
     "sign": "어글리무드",
     "addr": "인천 연수구 컨벤시아대로 116",
     "said": 1,
@@ -6823,37 +6753,37 @@
     ]
    },
    {
-    "ko": "오위",
-    "gr": "오위-owi-incheon-songdo",
-    "sign": "오위",
-    "addr": "인천 연수구 인천타워대로132번길 24",
+    "ko": "라포베이킹",
+    "gr": "라포베이킹-incheon-songdo",
+    "sign": "라포베이킹",
+    "addr": "인천 연수구 인천타워대로 257",
     "said": 1,
     "two": false,
     "floor": "",
-    "known": true,
-    "lat": 37.38568,
-    "lng": 126.64325,
+    "known": false,
+    "lat": 37.3938,
+    "lng": 126.63328,
     "new": true,
     "decoy": [
-     "오미",
-     "스위티"
+     "또디베이크",
+     "라나케이크"
     ]
    },
    {
-    "ko": "아르도레 송도",
-    "gr": "아르도레-송도-incheon-songdo",
-    "sign": "아르도레",
-    "addr": "인천 연수구 신송로 160",
+    "ko": "브런치빈 본점",
+    "gr": "브런치빈-본점-incheon-songdo",
+    "sign": "브런치빈",
+    "addr": "인천 연수구 해돋이로151번길 4",
     "said": 1,
     "two": false,
     "floor": "",
-    "known": true,
-    "lat": 37.39802,
-    "lng": 126.64919,
+    "known": false,
+    "lat": 37.39402,
+    "lng": 126.64601,
     "new": true,
     "decoy": [
-     "아르망디",
-     "파르펠레"
+     "교촌치킨",
+     "굽네치킨"
     ]
    }
   ]
@@ -6866,8 +6796,8 @@
   "ko": "송도",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "송도 한식 맛집 추천해 줘",
   "places": [
    {
@@ -6875,7 +6805,7 @@
     "gr": "들밥차반-송도점-incheon-songdo",
     "sign": "들밥차반",
     "addr": "인천 연수구 하모니로 158",
-    "said": 9,
+    "said": 10,
     "two": false,
     "floor": "",
     "known": true,
@@ -6887,11 +6817,27 @@
     ]
    },
    {
+    "ko": "모담 송도점",
+    "gr": "모담-송도점-incheon-songdo",
+    "sign": "모담",
+    "addr": "인천 연수구 랜드마크로360번길 40",
+    "said": 8,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 37.38665,
+    "lng": 126.61162,
+    "decoy": [
+     "모롱",
+     "모모"
+    ]
+   },
+   {
     "ko": "시래마루 송도점",
     "gr": "시래마루-송도점-incheon-songdo",
     "sign": "시래마루",
     "addr": "인천 연수구 청량로79번길 2",
-    "said": 6,
+    "said": 7,
     "two": false,
     "floor": "",
     "known": false,
@@ -6907,8 +6853,8 @@
     "gr": "봄설-송도국제도시점-incheon-songdo",
     "sign": "봄설",
     "addr": "인천 연수구 첨단대로 40",
-    "said": 5,
-    "two": true,
+    "said": 6,
+    "two": false,
     "floor": "",
     "known": true,
     "lat": 37.37004,
@@ -6919,27 +6865,11 @@
     ]
    },
    {
-    "ko": "모담 송도점",
-    "gr": "모담-송도점-incheon-songdo",
-    "sign": "모담",
-    "addr": "인천 연수구 랜드마크로360번길 40",
-    "said": 5,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.38665,
-    "lng": 126.61162,
-    "decoy": [
-     "모롱",
-     "모모"
-    ]
-   },
-   {
     "ko": "예향정 인천송도점",
     "gr": "예향정-인천송도점-incheon-songdo",
     "sign": "예향정",
     "addr": "인천 연수구 송도과학로16번길 33-2",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "3",
     "known": true,
@@ -6948,6 +6878,70 @@
     "decoy": [
      "달빛정",
      "돈돈정"
+    ]
+   },
+   {
+    "ko": "아리아리랑",
+    "gr": "아리아리랑-incheon-songdo",
+    "sign": "아리아리랑",
+    "addr": "인천 연수구 솔밭로 5",
+    "said": 4,
+    "two": true,
+    "floor": "",
+    "known": false,
+    "lat": 37.41462,
+    "lng": 126.6532,
+    "decoy": [
+     "아리랑포차",
+     "딜리버리킹"
+    ]
+   },
+   {
+    "ko": "봉이밥",
+    "gr": "봉이밥-incheon-songdo",
+    "sign": "봉이밥",
+    "addr": "인천 연수구 해돋이로 160-15",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.39585,
+    "lng": 126.64654,
+    "decoy": [
+     "구이촌",
+     "놀이터"
+    ]
+   },
+   {
+    "ko": "하늘면옥",
+    "gr": "하늘면옥-incheon-songdo",
+    "sign": "하늘면옥",
+    "addr": "인천 연수구 컨벤시아대로42번길 20",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.39971,
+    "lng": 126.65071,
+    "decoy": [
+     "고니면옥",
+     "동춘면옥"
+    ]
+   },
+   {
+    "ko": "다담집",
+    "gr": "다담집-incheon-songdo",
+    "sign": "다담집",
+    "addr": "인천 연수구 아트센터대로 203",
+    "said": 3,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 37.3952,
+    "lng": 126.63129,
+    "decoy": [
+     "덕담집",
+     "돈담집가"
     ]
    },
    {
@@ -6967,118 +6961,54 @@
     ]
    },
    {
-    "ko": "봉이밥",
-    "gr": "봉이밥-incheon-songdo",
-    "sign": "봉이밥",
-    "addr": "인천 연수구 해돋이로 160-15",
+    "ko": "삼봉리",
+    "gr": "삼봉리-incheon-songdo",
+    "sign": "삼봉리",
+    "addr": "인천 연수구 앵고개로83번길 31",
     "said": 2,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.39585,
-    "lng": 126.64654,
+    "lat": 37.4136,
+    "lng": 126.65381,
+    "new": true,
     "decoy": [
-     "구이촌",
-     "놀이터"
+     "떡누리",
+     "럭셔리"
     ]
    },
    {
-    "ko": "하늘면옥",
-    "gr": "하늘면옥-incheon-songdo",
-    "sign": "하늘면옥",
-    "addr": "인천 연수구 컨벤시아대로42번길 20",
-    "said": 2,
+    "ko": "열두 바구니",
+    "gr": "열두-바구니-incheon-songdo",
+    "sign": "열두 바구니",
+    "addr": "인천 연수구 신송로125번길 7",
+    "said": 1,
+    "two": false,
+    "floor": "2",
+    "known": true,
+    "lat": 37.39495,
+    "lng": 126.65156,
+    "new": true,
+    "decoy": [
+     "뉴욕바나나",
+     "라떼연구소"
+    ]
+   },
+   {
+    "ko": "달빛에 구운 고등어 인천송도점",
+    "gr": "달빛에-구운-고등어-인천송도점-incheon-songdo",
+    "sign": "달빛에 구운 고등어",
+    "addr": "인천 연수구 첨단대로 40",
+    "said": 1,
     "two": false,
     "floor": "",
     "known": true,
-    "lat": 37.39971,
-    "lng": 126.65071,
-    "decoy": [
-     "고니면옥",
-     "동춘면옥"
-    ]
-   },
-   {
-    "ko": "건강밥상심마니 송도점",
-    "gr": "건강밥상심마니-송도점-incheon-songdo",
-    "sign": "건강밥상심마니",
-    "addr": "인천 연수구 해돋이로 161",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.39451,
-    "lng": 126.64537,
-    "decoy": [
-     "바다로간심마니",
-     "자연밥상산들채"
-    ]
-   },
-   {
-    "ko": "아리아리랑",
-    "gr": "아리아리랑-incheon-songdo",
-    "sign": "아리아리랑",
-    "addr": "인천 연수구 솔밭로 5",
-    "said": 2,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.41462,
-    "lng": 126.6532,
-    "decoy": [
-     "아리랑포차",
-     "딜리버리킹"
-    ]
-   },
-   {
-    "ko": "조우곱도리탕",
-    "gr": "조우곱도리탕-incheon-songdo",
-    "sign": "조우곱도리탕",
-    "addr": "인천 연수구 송도문화로28번길 28",
-    "said": 1,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.37647,
-    "lng": 126.65521,
+    "lat": 37.37004,
+    "lng": 126.65037,
     "new": true,
     "decoy": [
-     "조가연마라탕",
-     "한우육회탕탕"
-    ]
-   },
-   {
-    "ko": "오수옥",
-    "gr": "오수옥-incheon-songdo",
-    "sign": "오수옥",
-    "addr": "인천 연수구 아트센터대로 203",
-    "said": 1,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.3952,
-    "lng": 126.63129,
-    "new": true,
-    "decoy": [
-     "김치옥",
-     "꽃게옥"
-    ]
-   },
-   {
-    "ko": "건강밥상 심마니",
-    "gr": "건강밥상-심마니-incheon-songdo",
-    "sign": "건강밥상 심마니",
-    "addr": "인천 연수구 해돋이로 161",
-    "said": 1,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 37.39451,
-    "lng": 126.64537,
-    "new": true,
-    "decoy": [
-     "바다로간심마니",
-     "자연밥상산들채"
+     "꼼지락숯불꼼장어",
+     "드림에프앤씨송도"
     ]
    }
   ]
@@ -7091,8 +7021,8 @@
   "ko": "여수",
   "kind": "cafes",
   "cat": "places-cafes",
-  "of": 26,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "여수 카페 추천해 줘",
   "places": [
    {
@@ -7100,7 +7030,7 @@
     "gr": "낭만카페-yeosu",
     "sign": "낭만카페",
     "addr": "전남광주통합특별시 여수시 고소5길 11",
-    "said": 12,
+    "said": 13,
     "two": false,
     "floor": "3",
     "known": true,
@@ -7109,38 +7039,6 @@
     "decoy": [
      "골목카페",
      "광장카페"
-    ]
-   },
-   {
-    "ko": "카페 라피끄",
-    "gr": "카페-라피끄-yeosu",
-    "sign": "카페 라피끄",
-    "addr": "전남광주통합특별시 여수시 돌산읍 무술목길 142-1",
-    "said": 10,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 34.69511,
-    "lng": 127.77695,
-    "decoy": [
-     "카페라상떼",
-     "카페라앤비"
-    ]
-   },
-   {
-    "ko": "와이드 커피 스탠드",
-    "gr": "와이드-커피-스탠드-yeosu",
-    "sign": "와이드 커피 스탠드",
-    "addr": "전남광주통합특별시 여수시 고소3길 64",
-    "said": 7,
-    "two": false,
-    "floor": "3",
-    "known": true,
-    "lat": 34.73795,
-    "lng": 127.74166,
-    "decoy": [
-     "와이드오피스",
-     "제이슨커피하우스"
     ]
    },
    {
@@ -7160,11 +7058,27 @@
     ]
    },
    {
+    "ko": "와이드 커피 스탠드",
+    "gr": "와이드-커피-스탠드-yeosu",
+    "sign": "와이드 커피 스탠드",
+    "addr": "전남광주통합특별시 여수시 고소3길 64",
+    "said": 6,
+    "two": false,
+    "floor": "3",
+    "known": true,
+    "lat": 34.73795,
+    "lng": 127.74166,
+    "decoy": [
+     "와이드오피스",
+     "제이슨커피하우스"
+    ]
+   },
+   {
     "ko": "카페 포",
     "gr": "카페-포-yeosu",
     "sign": "카페 포",
     "addr": "전남광주통합특별시 여수시 고소5길 16",
-    "said": 7,
+    "said": 6,
     "two": false,
     "floor": "",
     "known": false,
@@ -7197,7 +7111,7 @@
     "sign": "모이핀",
     "addr": "전남광주통합특별시 여수시 돌산읍 무술목길 50",
     "said": 5,
-    "two": true,
+    "two": false,
     "floor": "",
     "known": false,
     "lat": 34.68784,
@@ -7256,37 +7170,70 @@
     ]
    },
    {
-    "ko": "아베크소호",
-    "gr": "아베크소호-yeosu",
-    "sign": "아베크소호",
-    "addr": "전남광주통합특별시 여수시 소호6길 7-5",
-    "said": 1,
+    "ko": "골목길 식탁",
+    "gr": "골목길-식탁-yeosu",
+    "sign": "골목길 식탁",
+    "addr": "전남광주통합특별시 여수시 관문1길 14",
+    "said": 3,
     "two": false,
     "floor": "",
-    "known": true,
-    "lat": 34.74018,
-    "lng": 127.64965,
-    "new": true,
+    "known": false,
+    "lat": 34.74144,
+    "lng": 127.74177,
     "decoy": [
-     "꼬치니소호",
-     "투모아소호점"
+     "골목집식당",
+     "행복한식탁"
     ]
    },
    {
-    "ko": "하얀파도",
-    "gr": "하얀파도-yeosu",
-    "sign": "하얀파도",
-    "addr": "전남광주통합특별시 여수시 돌산읍 진두해안길 13-1",
+    "ko": "지비커피",
+    "gr": "지비커피-yeosu",
+    "sign": "지비커피",
+    "addr": "전남광주통합특별시 여수시 웅남1길 13-16",
     "said": 1,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 34.73185,
-    "lng": 127.73747,
+    "lat": 34.74923,
+    "lng": 127.676,
     "new": true,
     "decoy": [
-     "하얀집",
-     "하얀집낙지"
+     "가치커피",
+     "꽃길커피"
+    ]
+   },
+   {
+    "ko": "카페해",
+    "gr": "카페해-yeosu",
+    "sign": "카페해",
+    "addr": "전남광주통합특별시 여수시 장성1길 26-1",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 34.75468,
+    "lng": 127.65427,
+    "new": true,
+    "decoy": [
+     "카페드",
+     "카페뷰"
+    ]
+   },
+   {
+    "ko": "잼아웃",
+    "gr": "잼아웃-yeosu",
+    "sign": "잼아웃",
+    "addr": "전남광주통합특별시 여수시 시청서1길 30",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 34.75868,
+    "lng": 127.66155,
+    "new": true,
+    "decoy": [
+     "동아리",
+     "디아크"
     ]
    }
   ]
@@ -7299,16 +7246,32 @@
   "ko": "여수",
   "kind": "korean-food",
   "cat": "places-dining-korean",
-  "of": 18,
-  "week": "2026-12-20",
+  "of": 24,
+  "week": "2026-12-27",
   "q": "여수 한식 맛집 추천해 줘",
   "places": [
+   {
+    "ko": "한일관",
+    "gr": "한일관-yeosu",
+    "sign": "한일관",
+    "addr": "전남광주통합특별시 여수시 봉산2로 32",
+    "said": 11,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 34.73251,
+    "lng": 127.72614,
+    "decoy": [
+     "한일정",
+     "한려관광"
+    ]
+   },
    {
     "ko": "로타리식당",
     "gr": "로타리식당-yeosu",
     "sign": "로타리식당",
     "addr": "전남광주통합특별시 여수시 서교3길 2-1",
-    "said": 8,
+    "said": 10,
     "two": false,
     "floor": "",
     "known": false,
@@ -7320,28 +7283,12 @@
     ]
    },
    {
-    "ko": "한일관",
-    "gr": "한일관-yeosu",
-    "sign": "한일관",
-    "addr": "전남광주통합특별시 여수시 봉산2로 32",
-    "said": 8,
-    "two": true,
-    "floor": "",
-    "known": false,
-    "lat": 34.73251,
-    "lng": 127.72614,
-    "decoy": [
-     "한일정",
-     "한려관광"
-    ]
-   },
-   {
     "ko": "다다한정식",
     "gr": "다다한정식-yeosu",
     "sign": "다다한정식",
     "addr": "전남광주통합특별시 여수시 여문1로 89",
-    "said": 8,
-    "two": true,
+    "said": 9,
+    "two": false,
     "floor": "",
     "known": false,
     "lat": 34.75653,
@@ -7349,6 +7296,70 @@
     "decoy": [
      "다담쌈정식",
      "다다씨푸드"
+    ]
+   },
+   {
+    "ko": "정희 여수점",
+    "gr": "정희-여수점-yeosu",
+    "sign": "정희",
+    "addr": "전남광주통합특별시 여수시 웅남4길 31",
+    "said": 7,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 34.74706,
+    "lng": 127.67606,
+    "decoy": [
+     "정담",
+     "정스"
+    ]
+   },
+   {
+    "ko": "수내미곡",
+    "gr": "수내미곡-yeosu",
+    "sign": "수내미곡",
+    "addr": "전남광주통합특별시 여수시 여서동6길 24",
+    "said": 6,
+    "two": false,
+    "floor": "",
+    "known": true,
+    "lat": 34.74972,
+    "lng": 127.70951,
+    "decoy": [
+     "수미마차",
+     "광장미가"
+    ]
+   },
+   {
+    "ko": "여수세끼",
+    "gr": "여수세끼-yeosu",
+    "sign": "여수세끼",
+    "addr": "전남광주통합특별시 여수시 이순신광장로 139",
+    "said": 6,
+    "two": true,
+    "floor": "",
+    "known": false,
+    "lat": 34.73775,
+    "lng": 127.7395,
+    "decoy": [
+     "여수가람",
+     "여수갓닭"
+    ]
+   },
+   {
+    "ko": "청정게장촌",
+    "gr": "청정게장촌-yeosu",
+    "sign": "청정게장촌",
+    "addr": "전남광주통합특별시 여수시 봉산남4길 23-32",
+    "said": 6,
+    "two": true,
+    "floor": "",
+    "known": false,
+    "lat": 34.73306,
+    "lng": 127.72202,
+    "decoy": [
+     "유정해장국",
+     "대감게장"
     ]
    },
    {
@@ -7368,91 +7379,11 @@
     ]
    },
    {
-    "ko": "정희 여수점",
-    "gr": "정희-여수점-yeosu",
-    "sign": "정희",
-    "addr": "전남광주통합특별시 여수시 웅남4길 31",
-    "said": 6,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 34.74706,
-    "lng": 127.67606,
-    "decoy": [
-     "정담",
-     "정스"
-    ]
-   },
-   {
-    "ko": "수내미곡",
-    "gr": "수내미곡-yeosu",
-    "sign": "수내미곡",
-    "addr": "전남광주통합특별시 여수시 여서동6길 24",
-    "said": 5,
-    "two": false,
-    "floor": "",
-    "known": true,
-    "lat": 34.74972,
-    "lng": 127.70951,
-    "decoy": [
-     "수미마차",
-     "광장미가"
-    ]
-   },
-   {
-    "ko": "여수세끼",
-    "gr": "여수세끼-yeosu",
-    "sign": "여수세끼",
-    "addr": "전남광주통합특별시 여수시 이순신광장로 139",
-    "said": 5,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 34.73775,
-    "lng": 127.7395,
-    "decoy": [
-     "여수가람",
-     "여수갓닭"
-    ]
-   },
-   {
-    "ko": "동서식당",
-    "gr": "동서식당-yeosu",
-    "sign": "동서식당",
-    "addr": "전남광주통합특별시 여수시 장군산길 67",
-    "said": 4,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 34.75607,
-    "lng": 127.71649,
-    "decoy": [
-     "동문식당",
-     "교동식당"
-    ]
-   },
-   {
-    "ko": "청정게장촌",
-    "gr": "청정게장촌-yeosu",
-    "sign": "청정게장촌",
-    "addr": "전남광주통합특별시 여수시 봉산남4길 23-32",
-    "said": 4,
-    "two": false,
-    "floor": "",
-    "known": false,
-    "lat": 34.73306,
-    "lng": 127.72202,
-    "decoy": [
-     "유정해장국",
-     "대감게장"
-    ]
-   },
-   {
     "ko": "소미온",
     "gr": "소미온-yeosu",
     "sign": "소미온",
     "addr": "전남광주통합특별시 여수시 돌산읍 돌산로 2912",
-    "said": 3,
+    "said": 4,
     "two": false,
     "floor": "",
     "known": true,
@@ -7464,54 +7395,70 @@
     ]
    },
    {
-    "ko": "명품맛집",
-    "gr": "명품맛집-yeosu",
-    "sign": "명품맛집",
-    "addr": "전남광주통합특별시 여수시 동문로 129-2",
-    "said": 1,
+    "ko": "정다운식당",
+    "gr": "정다운식당-yeosu",
+    "sign": "정다운식당",
+    "addr": "전남광주통합특별시 여수시 여수산단1로 204",
+    "said": 4,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 34.74784,
-    "lng": 127.74428,
-    "new": true,
+    "lat": 34.82172,
+    "lng": 127.6406,
     "decoy": [
-     "명성맛집",
-     "고향맛집"
+     "정겨운식당",
+     "꽃다리식당"
     ]
    },
    {
-    "ko": "풍산식당",
-    "gr": "풍산식당-yeosu",
-    "sign": "풍산식당",
-    "addr": "전남광주통합특별시 여수시 중앙로 72-26",
+    "ko": "중앙기사식당",
+    "gr": "중앙기사식당-yeosu",
+    "sign": "중앙기사식당",
+    "addr": "전남광주통합특별시 여수시 돌산읍 돌산로 2431",
     "said": 1,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 34.73977,
-    "lng": 127.73486,
+    "lat": 34.65386,
+    "lng": 127.77134,
     "new": true,
     "decoy": [
-     "남산식당",
-     "돌산식당"
+     "고향민속식당",
+     "구봉산장식당"
     ]
    },
    {
-    "ko": "안자네밥상",
-    "gr": "안자네밥상-yeosu",
-    "sign": "안자네밥상",
-    "addr": "전남광주통합특별시 여수시 통제영3길 10-13",
+    "ko": "함남면옥",
+    "gr": "함남면옥-yeosu",
+    "sign": "함남면옥",
+    "addr": "전남광주통합특별시 여수시 중앙1길 8",
     "said": 1,
     "two": false,
     "floor": "",
     "known": false,
-    "lat": 34.74074,
-    "lng": 127.73466,
+    "lat": 34.74011,
+    "lng": 127.73652,
     "new": true,
     "decoy": [
-     "숙이네밥상",
-     "순이네밥상"
+     "함흥면옥",
+     "금성면옥"
+    ]
+   },
+   {
+    "ko": "소담한상",
+    "gr": "소담한상-yeosu",
+    "sign": "소담한상",
+    "addr": "전남광주통합특별시 여수시 웅천중앙로 111",
+    "said": 1,
+    "two": false,
+    "floor": "",
+    "known": false,
+    "lat": 34.74716,
+    "lng": 127.67788,
+    "new": true,
+    "decoy": [
+     "소뭇한상",
+     "소담한카페"
     ]
    }
   ]

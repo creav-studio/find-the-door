@@ -47,7 +47,11 @@
  },
  "up": {
   "known": 295,
-  "up": 94
+  "up": 94,
+  "told": {
+   "times": 546,
+   "silent": 400
+  }
  },
  "away": {
   "name": "필경재",

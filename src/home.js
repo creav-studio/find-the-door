@@ -47,8 +47,9 @@ const S=doors.sent();if(S.length){const box=$('gift'),keep=()=>{S.forEach(s=>doo
 const day=w=>new Date(w+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 const state=(is,t,act)=>{const B=$('state'),b=$('again');B.dataset.is=is;B.firstElementChild.textContent=t;b.hidden=!act;if(act){b.textContent=act[0];b.onclick=act[1]}};
 async function check(){state('wait',`Checking for a newer edition than ${day(week)}.`);const slow=setTimeout(()=>state('slow',`Still checking, the connection is slow. You can already use the names from ${day(week)}.`),3000);
-  try{const r=await fetch('/week.json',{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error(r.status);const w=(await r.json()).week;if(!/^\d{4}-\d\d-\d\d$/.test(w))throw Error('week');
+  try{const r=await fetch('/week.json',{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error(r.status);const {week:w,tried,ok}=await r.json();if(!/^\d{4}-\d\d-\d\d$/.test(w))throw Error('week');
     if(w>week)state('new',`The edition of ${day(w)} is ready. You are looking at ${day(week)}.`,['Show it',()=>location.reload()]);
+    else if(ok===false&&/^\d{4}-\d\d-\d\d$/.test(tried))state('held',`GenRank.com did not answer when we asked for new names on ${day(tried)}. You are looking at ${day(week)}, and we ask again every Sunday.`);
     else if(Date.now()-Date.parse(week)>9*864e5)state('late',`The next edition is late. These names are from ${day(week)}.`);
     else state('ok',`Names from GenRank.com, ${day(week)}. This is the newest we have.`)}
   catch{state('fail',navigator.onLine?`We could not check for a newer edition. The names from ${day(week)} still work.`:`You are offline. The names from ${day(week)} are saved on this phone and the camera still works.`,['Try again',check])}
@@ -56,9 +57,10 @@ async function check(){state('wait',`Checking for a newer edition than ${day(wee
 check();
 street($('scene'),JSON.parse($('signs').textContent),{
   want:s=>['Your friend is at ',ko('strong',s.ko),`. Tap its sign.`],
-  label:n=>`Sign ${n}`,hint:'Cannot read them? Let the phone do it.',light:'Light it up',mine:'Find my own place',
+  label:n=>`Sign ${n}`,hint:'Cannot read them? Let the phone do it.',reading:'Reading every sign in the street.',light:'Light it up',mine:'Find my own place',
   wrong:s=>`That one says ${s.en}. Look again.`,
   right:(s,t)=>`Yes, that is ${s.en}${s.mean?`, ${s.mean}`:''}. It took you ${t} ${t===1?'second':'seconds'}.`,
+  proof:(n,t,k)=>t===k?`Our reader got letters in ${n} places in this photo and read this sign as ${t}.`:`Our reader got letters in ${n} places in this photo. It read this sign as ${t}, close enough to ${k}.`,
   shown:s=>`There it is. ${s.en}${s.mean?`, ${s.mean}`:''}.`,
   go:()=>{$('go').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});I.focus({preventScroll:true})}});
 if((navigator.languages||[navigator.language]).some(l=>/^ko/i.test(l)))$('kor').className='show';

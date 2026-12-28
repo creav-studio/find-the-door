@@ -1,14 +1,24 @@
-// 첫 화면의 거리 사진. 찾는 가게 간판을 눈으로 먼저 찾아 보고, 켜면 거리가 회색이 되고 그 간판만 남는다.
-// 내려받을 것이 없다. 간판 위치와 이름은 street.json, 말은 화면(영어, 한국어)마다 다르다.
-const $=i=>document.getElementById(i);
+// 첫 화면의 거리 사진. 찾는 가게 간판을 눈으로 먼저 찾아 보고, 켜면 휴대폰이 간판을 하나씩 읽은 뒤 그 간판만 남는다.
+// 읽은 위치와 글자(D.read)는 photo/read.mjs 가 같은 사진을 간판 읽기에 넣어 얻은 기록이다. 그래서 내려받을 것이 없다.
+// 손으로 누를 수 있는 자리(D.signs)만 사람이 적었다. 말은 화면(영어, 한국어)마다 다르다.
+const $=i=>document.getElementById(i),still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 export function street(box,D,T){
-  const F=$('scene'),ring=$('ring'),cut=$('cut'),M=$('say'),go=$('light'),next=$('next');let n=0,t0=0,done=false;
+  const F=$('scene'),ring=$('ring'),cut=$('cut'),M=$('say'),go=$('light'),next=$('next'),proof=$('proof');let n=0,t0=0,done=false,busy=0;
   const at=(e,[x,y,w,h])=>{e.style.left=x/D.w*100+'%';e.style.top=y/D.h*100+'%';e.style.width=w/D.w*100+'%';e.style.height=h/D.h*100+'%'};
-  const now=()=>D.signs.find(s=>s.id===D.ask[n]);
-  function ask(){done=false;t0=0;F.className='';ring.className='';M.textContent=T.hint;const s=now();$('who1').replaceChildren(...T.want(s));go.textContent=T.light;next.hidden=true;F.querySelectorAll('button').forEach(b=>b.disabled=false)}
-  function lit(byHand){const s=now(),b=s.box[0];done=true;const m=2;cut.style.clipPath=`inset(${(b[1]-m)/D.h*100}% ${100-(b[0]+b[2]+m)/D.w*100}% ${100-(b[1]+b[3]+m)/D.h*100}% ${(b[0]-m)/D.w*100}%)`;at(ring,[b[0]-m,b[1]-m,b[2]+2*m,b[3]+2*m]);ring.className='lamp';F.className='lit';
-    F.querySelectorAll('button').forEach(b=>b.disabled=true);M.textContent=byHand&&t0?T.right(s,Math.max(1,Math.round((performance.now()-t0)/1000))):T.shown(s);go.textContent=T.mine;next.hidden=false}
-  D.signs.forEach(s=>s.box.forEach((b,k)=>{const e=document.createElement('button');e.type='button';e.setAttribute('aria-label',T.label(D.signs.indexOf(s)+1));at(e,b);
+  const now=()=>D.signs.find(s=>s.id===D.ask[n]),off=v=>F.querySelectorAll('button').forEach(b=>b.disabled=v),clear=()=>F.querySelectorAll('.tag').forEach(e=>e.remove());
+  function ask(){busy++;clear();done=false;t0=0;F.className='';ring.className='';M.textContent=T.hint;proof.hidden=true;go.disabled=false;$('who1').replaceChildren(...T.want(now()));go.textContent=T.light;next.hidden=true;off(false)}
+  // 읽은 간판마다 테두리와 읽은 글자를 잠깐 붙인다. 위에서 아래로 훑는다
+  const tag=r=>{const e=document.createElement('span'),t=document.createElement('b');e.className='tag'+(r.b[0]>D.w*.7?' left':'');e.lang='ko';e.setAttribute('aria-hidden','true');t.textContent=r.t;e.append(t);at(e,r.b);F.append(e);
+    // 글자끼리 겹치면 나중 것은 테두리만 남긴다
+    const a=t.getBoundingClientRect();if([...F.querySelectorAll('.tag b')].some(o=>{if(o===t)return false;const c=o.getBoundingClientRect();return a.left<c.right&&c.left<a.right&&a.top<c.bottom&&c.top<a.bottom}))t.remove()};
+  async function scan(){const id=++busy;go.disabled=true;off(true);ring.className='';F.className='scan';M.textContent=T.reading;
+    for(const r of [...D.read].sort((a,b)=>a.b[1]-b.b[1])){tag(r);await new Promise(f=>setTimeout(f,85));if(id!==busy)return false}
+    await new Promise(f=>setTimeout(f,650));return id===busy}
+  async function lit(byHand){const s=now(),r=D.read[D.hit[s.id]],secs=byHand&&t0?Math.max(1,Math.round((performance.now()-t0)/1000)):0;if(!byHand&&!still()&&!await scan())return;
+    clear();done=true;go.disabled=false;const [x,y,w,h]=r.b,m=Math.min(w,h)*.38,b=[Math.max(0,x-m),Math.max(0,y-m),w+2*m,h+2*m];
+    cut.style.clipPath=`inset(${b[1]/D.h*100}% ${100-(b[0]+b[2])/D.w*100}% ${100-(b[1]+b[3])/D.h*100}% ${b[0]/D.w*100}%)`;at(ring,b);ring.className='lamp';F.className='lit';
+    off(true);M.textContent=secs?T.right(s,secs):T.shown(s);proof.textContent=T.proof(D.read.length,r.t,s.ko);proof.hidden=false;go.textContent=T.mine;next.hidden=false}
+  D.signs.forEach(s=>s.box.forEach(b=>{const e=document.createElement('button');e.type='button';e.setAttribute('aria-label',T.label(D.signs.indexOf(s)+1));at(e,b);
     e.onclick=()=>{if(done)return;if(s===now())return lit(true);at(ring,b);ring.className='miss';M.textContent=T.wrong(s)};F.append(e)}));
   // 사진이 보이기 시작한 때부터 센다
   const seen=new IntersectionObserver(v=>{if(v[0].isIntersecting&&!t0&&!done)t0=performance.now()},{threshold:.6});seen.observe(F);

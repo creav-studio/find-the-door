@@ -2,8 +2,10 @@
 let ort,spot,read,dict;const at=f=>new URL('m/'+f,import.meta.url).href;
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},cx=c=>c.getContext('2d',{willReadFrequently:true});
 async function get(f,tick){const r=await fetch(at(f));if(!r.ok)throw Error('download');const R=r.body.getReader(),out=[];for(;;){const{done,value}=await R.read();if(done)break;out.push(value);tick(value.length)}return new Uint8Array(await new Blob(out).arrayBuffer())}
-let job;export const load=say=>job??=(async()=>{let got=0;const t=n=>say(Math.min(99,Math.round((got+=n)/182500)));ort=await import(at('ort.wasm.min.mjs'));ort.env.wasm.wasmPaths=at('');ort.env.wasm.numThreads=1;ort.env.logLevel='error';
-const [a,b,d]=await Promise.all([get('spot.onnx',t),get('read.onnx',t),fetch(at('dict.json')).then(r=>r.json())]);dict=d;spot=await ort.InferenceSession.create(a);read=await ort.InferenceSession.create(b)})().catch(e=>{job=null;throw e});
+// 준비가 한 번 어긋나면 조용히 한 번 더 해 본다. 내려받기 실패는 바로 알린다
+let job;export const load=say=>job??=start(say).catch(e=>{if(e?.message==='download')throw e;return start(say)}).catch(e=>{job=null;throw e});
+const start=async say=>{let got=0;const t=n=>say(Math.min(99,Math.round((got+=n)/182500)));ort=await import(at('ort.wasm.min.mjs'));ort.env.wasm.wasmPaths=at('');ort.env.wasm.numThreads=1;ort.env.logLevel='error';
+const [a,b,d]=await Promise.all([get('spot.onnx',t),get('read.onnx',t),fetch(at('dict.json')).then(r=>r.json())]);dict=d;spot=await ort.InferenceSession.create(a);read=await ort.InferenceSession.create(b)};
 async function line(c){const w=Math.min(640,Math.max(48,Math.round(c.width*48/c.height))),k=cv(w,48),g=cx(k);g.drawImage(c,0,0,w,48);const d=g.getImageData(0,0,w,48).data;k.width=0;const n=w*48,a=new Float32Array(3*n);for(let i=0;i<n;i++)for(let j=0;j<3;j++)a[j*n+i]=d[i*4+2-j]/127.5-1;
 const r=(await read.run({[read.inputNames[0]]:new ort.Tensor('float32',a,[1,3,48,w])}))[read.outputNames[0]],[,T,V]=r.dims;let s='',l=0;for(let t=0;t<T;t++){let b=0,m=-1;for(let v=0,o=t*V;v<V;v++)if(r.data[o+v]>m){m=r.data[o+v];b=v}if(b&&b!==l)s+=dict[b-1]??' ';l=b}return s}
 async function places(im){const s=960/Math.max(im.width,im.height),W=Math.max(32,Math.round(im.width*s/32)*32),H=Math.max(32,Math.round(im.height*s/32)*32),k=cv(W,H),g=cx(k);g.drawImage(im,0,0,W,H);const d=g.getImageData(0,0,W,H).data;k.width=0;const n=W*H,a=new Float32Array(3*n),M=[.485,.456,.406],S=[.229,.224,.225];for(let i=0;i<n;i++)for(let c=0;c<3;c++)a[c*n+i]=(d[i*4+2-c]/255-M[c])/S[c];

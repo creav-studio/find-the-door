@@ -7,15 +7,17 @@
 
 - 한국어 화면: https://door.creav.kr/ko/
 
-![휴대폰 화면 다섯 장: 대전 밤거리 사진, 그 거리에서 간판 하나만 켜진 모습, 글자를 거꾸로 돌린 한국어 화면, 받은 가게 링크, 실제 거리 사진에서 읽어 낸 봉봉방앗간](docs/phone.png)
+![휴대폰 화면 다섯 장: 대전 밤거리 간판에 읽은 글자가 붙은 모습, 그 거리에서 간판 하나만 켜진 모습, 한국어 화면, 받은 가게 링크, 실제 거리 사진에서 읽어 낸 봉봉방앗간의 한국어 결과](docs/phone.png)
 
 ## 10초 체험
 
-첫 화면은 간판이 빽빽한 실제 대전 거리입니다. 친구가 기다리는 가게를 눈으로 찾아 누릅니다. "Light it up"을 누르면 거리가 회색이 되고 그 간판만 켜집니다. 내려받을 것도 허락할 것도 없습니다.
+첫 화면은 간판이 빽빽한 실제 대전 거리입니다. 친구가 기다리는 가게를 눈으로 찾아 누릅니다. "Light it up"을 누르면 간판마다 읽은 글자가 붙고, 이어서 거리가 회색이 되면서 찾는 간판만 켜집니다. 내려받을 것도 허락할 것도 없습니다.
 
-한국어 화면에서는 같은 거리의 간판 글자를 하나씩 거꾸로 돌려 두었습니다. 한글을 읽는 사람도 한글을 처음 보는 사람처럼 거리를 보게 됩니다. 그다음 외국인 친구에게 가게 링크를 보냅니다. 친구가 링크를 열면 그 가게를 찾는 카메라 단추가 맨 위에 나옵니다.
+한국어 화면은 외국인 친구와 약속을 잡는 한국인이 씁니다. 같은 거리에서 친구 휴대폰에 간판이 어떻게 켜지는지 본 다음, 만날 가게를 링크로 보냅니다. 친구가 링크를 열면 그 가게를 찾는 카메라 단추가 맨 위에 나옵니다.
 
-이 체험의 간판 위치는 사람이 사진을 보고 적어 두었습니다(`src/street.json`). 카메라가 글자를 읽어 찾는 것은 아래의 봉봉방앗간 사진에서 직접 해 볼 수 있습니다.
+화면에 붙는 테두리와 글자, 켜지는 위치는 이 도구의 간판 읽기에 같은 사진을 넣어 얻은 기록입니다(`photo/read.mjs` → `src/street.json`의 `read`, `hit`). 글자가 있는 16군데를 읽었고, "대한곱창"은 "대한곰창"으로 읽었지만 가장 비슷한 이름이라 맞게 켰습니다. 틀리게 읽은 글자도 고치지 않고 보여 줍니다. 손으로 누를 수 있는 간판의 위치와 뜻풀이만 사람이 적었습니다. 카메라 없이 그 자리에서 읽히는 것은 아래의 봉봉방앗간 사진에서 해 볼 수 있습니다.
+
+휴대폰 언어가 한국어면 한국어 화면이 먼저 나옵니다. 친구가 보낸 가게 링크로 왔거나, 저장한 가게가 있거나, 영어를 고른 사람은 넘기지 않습니다. 한국어 화면의 카메라와 실제 사진 읽기도 한국어로 안내합니다.
 
 ## 읽어서 찾은 결과
 
@@ -49,9 +51,10 @@ GenRank.com의 [강릉 카페 답변](https://www.genrank.com/ko-kr/q/places-caf
 | 가게 이름 언급 | 7,115번 |
 | 그 가게의 간판을 말한 것 | 12번 |
 | 층을 아는 295곳(전체 431곳) 가운데 1층이 아닌 곳 | 94곳 |
+| 그 94곳을 말한 546번 가운데 몇 층인지 말하지 않은 것 | 400번 |
 | 등록 주소가 강남 하나인 "필경재"를 추천한 다른 지역 | 11곳 |
 
-세는 법은 `collect/facts.py`에 있습니다. "K푸드의 간판"처럼 대표라는 뜻으로 쓴 문장과, 을지로 전체를 설명한 문장 하나는 뺐습니다. 남은 문장은 모두 사람이 읽을 수 있게 출력됩니다. "외관"을 말한 문장은 간판으로 세지 않았습니다. 질문이 한국어이므로 외국어로 물었을 때의 답은 다를 수 있습니다.
+세는 법은 `collect/facts.py`에 있습니다. 층은 가게 이름이 나온 줄부터 세 줄 안에 층, 지하, 루프탑 같은 말이 하나라도 있으면 말한 것으로 쳤습니다. "3층 건물"처럼 다른 뜻도 말한 것으로 쳤으므로 400번은 적게 센 값입니다. "K푸드의 간판"처럼 대표라는 뜻으로 쓴 문장과, 을지로 전체를 설명한 문장 하나는 뺐습니다. 남은 문장은 모두 사람이 읽을 수 있게 출력됩니다. "외관"을 말한 문장은 간판으로 세지 않았습니다. 질문이 한국어이므로 외국어로 물었을 때의 답은 다를 수 있습니다.
 
 ## 데이터를 쓰는 방법
 
@@ -91,9 +94,9 @@ GenRank.com의 [강릉 카페 답변](https://www.genrank.com/ko-kr/q/places-caf
 | 간판 읽기 파일을 못 받음 | The sign reader did not download. Try again 단추가 나옵니다. |
 | 카메라가 막힘 | 사진 고르기와 연습 거리로 이어집니다. |
 | 이름이 목록에 없음 | 한글 이름을 붙여 넣으라고 알립니다. 한글이면 목록에 없어도 찾습니다. |
-| GenRank API가 응답하지 않음 | `collect/fetch.py`가 기다렸다 다시 부르고, 끝내 안 되면 지난 회차 화면을 그대로 둡니다. |
+| GenRank API가 응답하지 않음 | GenRank.com did not answer when we asked for new names on (날짜). 지금 보는 회차 날짜와 다시 묻는 때를 함께 알립니다. 한국어 화면에도 나옵니다. |
 
-그림의 2099년 날짜는 새 회차 알림을 시험하려고 넣은 것입니다. 위 상황은 인터넷 끊김까지 모두 일부러 일으켜 화면에서 확인했습니다. API 응답 없음은 화면이 아니라 자료를 받는 명령에서 처리합니다.
+그림의 2099년 날짜는 새 회차 알림을 시험하려고 넣은 것입니다. 위 상황은 인터넷 끊김까지 모두 일부러 일으켜 화면에서 확인했습니다. API가 응답하지 않으면 `collect/fetch.py`가 기다렸다 다시 부르고, 끝내 안 되면 매주 도는 작업이 받으려던 날짜를 `week.json`에 적어 화면에 알립니다.
 
 ## 간판을 읽는 방법
 
@@ -159,7 +162,7 @@ GENRANK_API_KEY=... SHOPS=shops.json BASE=https://... python3 collect/refresh.py
 | 주소 | 제목 |
 |---|---|
 | https://door.creav.kr/ | Find the Door: your phone lights up the right Korean sign |
-| https://door.creav.kr/ko/ | 한글을 못 읽는 눈으로 본 한국 거리: Find the Door |
+| https://door.creav.kr/ko/ | 외국인 친구에게 보내는 가게 간판: Find the Door |
 | https://door.creav.kr/gangneung/cafes/ | Gangneung cafes: read the Korean sign, find the door |
 | https://door.creav.kr/seongsu/korean-food/nanpo/ | Nanpo (난포), Seongsu: find the door |
 
@@ -172,5 +175,5 @@ GENRANK_API_KEY=... SHOPS=shops.json BASE=https://... python3 collect/refresh.py
 - PaddleOCR PP-OCRv5 (Apache License 2.0), ONNX Runtime Web 1.31.1 (MIT). 전문은 `src/m/licences.txt`
 - 글꼴: Google Fonts의 Black Han Sans, Do Hyeon, Song Myung, IBM Plex Sans KR
 - 봉봉방앗간 사진: Wikimedia Commons, [최광모, 2016년, CC0](https://commons.wikimedia.org/wiki/File:2016%EB%85%84_4%EC%9B%94_%EA%B0%95%EC%9B%90%EB%8F%84_%EA%B0%95%EB%A6%89%EC%8B%9C_%EB%B4%89%EB%B4%89%EB%B0%A9%EC%95%97%EA%B0%84_DSC00109.jpg). 켜진 결과 그림(`src/real-lit.jpg`)은 이 도구가 그린 그대로입니다.
-- 첫 화면의 대전 밤거리: Wikimedia Commons, [Aatu Dorochenko, 2020년, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Daejeon_lights.jpg). 잘라 냈고, 한국어 화면용은 간판 글자를 거꾸로 돌렸습니다(`photo/turn.py`). 고친 그림 `src/street.jpg`, `src/street-ko.jpg`, `src/og/home.jpg`, `src/og/ko.jpg`도 같은 조건(CC BY-SA 4.0)입니다. 사진 속 가게는 GenRank 자료와 관계가 없습니다.
+- 첫 화면의 대전 밤거리: Wikimedia Commons, [Aatu Dorochenko, 2020년, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Daejeon_lights.jpg). 잘라 냈습니다(`photo/crop.py`). 고친 그림 `src/street.jpg`, `src/og/home.jpg`, `src/og/ko.jpg`도 같은 조건(CC BY-SA 4.0)입니다. 사진 속 가게는 GenRank 자료와 관계가 없습니다.
 - 시험과 화면 그림에 쓴 다른 거리 사진: Wikimedia Commons, CC0 ([사진 1](https://commons.wikimedia.org/wiki/File:20200806_164450_things_places_in_south_korea_IMG_9606.jpg), [사진 2](https://commons.wikimedia.org/wiki/File:2020-07-05_things_places_in_south_korea_IMG_2265.jpg))

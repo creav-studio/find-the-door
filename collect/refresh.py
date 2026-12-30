@@ -1,8 +1,8 @@
 """새 측정 주가 나왔으면 받아서 화면까지 다시 만든다. 새 주가 없으면 아무것도 바꾸지 않는다.
-중간에 실패하면 화면 자료(pages.json, fact.json)를 앞의 것으로 되돌려 지난 회차가 그대로 남는다.
+중간에 실패하면 화면 자료(pages.json, fact.json, around.json)를 앞의 것으로 되돌려 지난 회차가 그대로 남는다.
 쓰기: GENRANK_API_KEY=... SHOPS=... BASE=https://... python3 refresh.py [--again]"""
 import json,os,pathlib,subprocess,sys
-H=pathlib.Path(__file__).resolve().parent;R=H.parent;KEEP=[R/'src/pages.json',R/'src/fact.json']
+H=pathlib.Path(__file__).resolve().parent;R=H.parent;KEEP=[R/'src/pages.json',R/'src/fact.json',R/'src/around.json']
 def run(*a,cwd=H):
     print('$',*a[:3],flush=True);subprocess.run(a,cwd=cwd,check=True,timeout=900)
 def main():
@@ -11,7 +11,7 @@ def main():
     new=max(p.name for p in (H/'raw').glob('20*') if len(list(p.glob('*.json')))==34)
     if new<=have and '--again' not in sys.argv: print(f'새 회차 없음. 지금 화면은 {have}');return
     try:
-        for f in('join.py','pages.py','facts.py'): run(sys.executable,f)
+        for f in('join.py','pages.py','facts.py','around.py'): run(sys.executable,f)
         got=json.loads(KEEP[0].read_text())
         if len(got)!=34 or got[0]['week']!=new or min(len(p['places']) for p in got)<3: raise RuntimeError('가게 목록이 모자람')
         run('node','build.mjs',cwd=R);run('node','src/test.mjs',cwd=R)

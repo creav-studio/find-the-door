@@ -8,9 +8,11 @@ export function street(box,D,T){
   const now=()=>D.signs.find(s=>s.id===D.ask[n]),off=v=>F.querySelectorAll('button').forEach(b=>b.disabled=v),clear=()=>F.querySelectorAll('.tag').forEach(e=>e.remove());
   function ask(){busy++;clear();done=false;t0=0;F.className='';ring.className='';M.textContent=T.hint;proof.hidden=true;go.disabled=false;$('who1').replaceChildren(...T.want(now()));go.textContent=T.light;next.hidden=true;off(false)}
   // 읽은 간판마다 테두리와 읽은 글자를 잠깐 붙인다. 위에서 아래로 훑는다
-  const tag=r=>{const e=document.createElement('span'),t=document.createElement('b');e.className='tag'+(r.b[0]>D.w*.7?' left':'');e.lang='ko';e.setAttribute('aria-hidden','true');t.textContent=r.t;e.append(t);at(e,r.b);F.append(e);
-    // 글자끼리 겹치면 나중 것은 테두리만 남긴다
-    const a=t.getBoundingClientRect();if([...F.querySelectorAll('.tag b')].some(o=>{if(o===t)return false;const c=o.getBoundingClientRect();return a.left<c.right&&c.left<a.right&&a.top<c.bottom&&c.top<a.bottom}))t.remove()};
+  const tag=r=>{const e=document.createElement('span'),t=document.createElement('b');e.className='tag';e.lang='ko';e.setAttribute('aria-hidden','true');t.textContent=r.t;e.append(t);at(e,r.b);F.append(e);
+    // 이름표는 사진 안에 다 보이게 옮기고, 다른 이름표와 겹치면 간판의 아래, 위, 옆을 차례로 써 본다. 다 겹치면 테두리만 남긴다
+    const S=F.getBoundingClientRect(),q=e.getBoundingClientRect(),W=t.offsetWidth,H=t.offsetHeight,used=[...F.querySelectorAll('.tag b')].filter(o=>o!==t).map(o=>o.getBoundingClientRect());
+    const fit=[[0,0],[0,q.height-H],[0,-H],[0,q.height],[q.width,0],[-W,0]].map(([x,y])=>[Math.min(Math.max(q.left+x,S.left+4),S.right-W-4),Math.min(Math.max(q.top+y,S.top+4),S.bottom-H-4)]).find(([x,y])=>!used.some(c=>x<c.right+2&&c.left-2<x+W&&y<c.bottom+2&&c.top-2<y+H));
+    if(!fit)return t.remove();t.style.left=fit[0]-q.left-1+'px';t.style.top=fit[1]-q.top+'px'};
   async function scan(){const id=++busy;go.disabled=true;off(true);ring.className='';F.className='scan';M.textContent=T.reading;
     for(const r of [...D.read].sort((a,b)=>a.b[1]-b.b[1])){tag(r);await new Promise(f=>setTimeout(f,85));if(id!==busy)return false}
     await new Promise(f=>setTimeout(f,650));return id===busy}

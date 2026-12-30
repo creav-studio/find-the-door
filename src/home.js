@@ -1,5 +1,5 @@
 // 첫 화면: 간판 벽에서 누르거나 이름을 적으면 그 간판만 켜지고, 바로 카메라로 찾는다.
-import {roman} from './roman.js';import {name,floor,hue} from './words.js';import {open as find} from './find.js';import * as doors from './doors.js';import {street} from './street.js';
+import {roman} from './roman.js';import {name,floor,hue} from './words.js';import {open as find} from './find.js';import * as doors from './doors.js';import {street} from './street.js';import * as meet from './meet.js';
 const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},ko=(t,s,c='')=>el(t,{lang:'ko',textContent:s,className:c});
 const nz=s=>s.toLowerCase().replace(/[^a-z0-9가-힣]/g,''),I=$('name'),WALL=[...$('wall').children],LIT=$('wall').querySelector('.on');
 const {week,pages,real}=JSON.parse($('all').textContent);
@@ -33,15 +33,20 @@ if(real&&$('real'))$('real').onclick=()=>find(want(info(real.s)),real.others,'/r
 $('save').onclick=()=>{doors.has(now.s)?doors.drop(now.s):doors.save({s:now.s,at:Date.now()})||say('This browser does not let us save.');mark();list()};
 addEventListener('door-found',e=>{doors.save({...e.detail,found:Date.now()});mark();list()});
 
+// 갈 시간을 정하면 달력이 10분 전에 알리고, 달력 속 주소가 이 가게를 다시 연다
+const plan=d=>{const i=el('input',{type:'datetime-local',value:d.at2||''}),go=el('button',{type:'button',textContent:'Add to calendar',onclick:()=>{if(!meet.good(i.value)){i.focus();i.showPicker?.();return}doors.save({s:d.s,at2:i.value});meet.put(d.s,i.value);list()}}),s=el('summary',{textContent:d.at2?'Change the time':'Remind me there'});
+  i.setAttribute('aria-label',`When you go to ${name(d.s)}, Korean time`);return el('details',{className:'plan'},s,el('p',{textContent:'Your calendar tells you ten minutes before, and its link opens this door with the camera ready. Korean time.'}),i,go)};
 const date=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
 function list(){const D=doors.all();$('mine').replaceChildren(...D.map(d=>{const x=info(d.s),art=d.pic?el('img',{src:d.pic,alt:`Your photo of the ${name(d.s)} sign`}):el('span',{className:'mini'},ko('span',d.s));
   const rm=el('button',{type:'button',className:'rm',textContent:'Remove',onclick:()=>{doors.drop(d.s);mark();list()}});rm.setAttribute('aria-label',`Remove ${name(d.s)}`);
-  return el('li',{className:d.found?'done':''},art,el('div',{},x.url?el('a',{href:x.url,textContent:name(d.s)}):el('strong',{textContent:name(d.s)}),el('small',{textContent:d.found?`Found ${date(d.found)}`:[x.en,'not found yet'].filter(Boolean).join(', ')})),d.found?'':el('button',{type:'button',textContent:'Find',onclick:()=>{light(x);go()}}),rm)}));
+  return el('li',{className:d.found?'done':''},art,el('div',{},x.url?el('a',{href:x.url,textContent:name(d.s)}):el('strong',{textContent:name(d.s)}),el('small',{textContent:d.found?`Found ${date(d.found)}`:meet.good(d.at2)?meet.when(d.at2):[x.en,'not found yet'].filter(Boolean).join(', ')})),d.found?'':el('button',{type:'button',textContent:'Find',onclick:()=>{light(x);go()}}),rm,...(d.found?[]:[plan(d)]))}));
   $('empty').hidden=!!D.length;$('back').hidden=!D.length;$('back').textContent=`Your doors (${D.length})`;$('send').hidden=!D.length}
 $('send').onclick=async()=>{const url=doors.link(),n=doors.all().length;try{if(navigator.share)await navigator.share({title:'Doors to find in Korea',text:`${n} ${n===1?'place':'places'} to find`,url});else{await navigator.clipboard.writeText(url);$('send').textContent='Link copied'}}catch(e){if(e.name!=='AbortError')$('send').textContent='Could not copy the link'}};
 // 누가 보낸 가게로 들어오면 맨 위에 보여 주고 바로 카메라로 이어 준다
-const S=doors.sent();if(S.length){const box=$('gift'),keep=()=>{S.forEach(s=>doors.has(s)||doors.save({s,at:Date.now()}));history.replaceState(null,'',location.pathname);mark();list()};
-  box.hidden=false;box.querySelector('h2').textContent=S.length===1?`Someone is taking you to ${name(S[0])}`:`Someone sent you ${S.length} doors`;box.querySelector('ul').replaceChildren(...S.map(s=>el('li',{},ko('strong',s),...(S.length>1?[el('span',{textContent:name(s)})]:[]))));light(info(S[0]));
+// 저장한 약속이 하루 안으로 다가오면 다시 열었을 때도 맨 위에 그 가게가 나온다
+const near=doors.sent().length?null:meet.soon(doors.all()),S=near?[near.s]:doors.sent(),T=near?near.at2:doors.sentAt();if(S.length){const box=$('gift'),keep=()=>{S.forEach(s=>{if(!doors.has(s))doors.save({s,at:Date.now()});if(meet.good(T))doors.save({s,at2:T})});history.replaceState(null,'',location.pathname);mark();list()};
+  box.hidden=false;box.querySelector('h2').textContent=S.length===1?near?`You are going to ${name(S[0])}`:`Someone is taking you to ${name(S[0])}`:`Someone sent you ${S.length} doors`;box.querySelector('ul').replaceChildren(...S.map(s=>el('li',{},ko('strong',s),...(S.length>1?[el('span',{textContent:name(s)})]:[]))));light(info(S[0]));
+  if(meet.good(T)){$('at').hidden=false;$('at').textContent=meet.when(T)+', Korean time';$('cal').hidden=false;$('cal').onclick=()=>{keep();meet.put(S[0],T);$('cal').textContent='Added. It opens this door again.'}}if(near)$('take').hidden=true;
   $('gofind').textContent=`Find ${name(S[0])} with my camera`;$('gofind').onclick=()=>{keep();go()};$('take').onclick=()=>{keep();box.hidden=true;$('doors').scrollIntoView()}}
 // 새 회차가 있는지 묻는다. 기다림, 느림, 실패, 늦음, 새 회차를 모두 말로 알리고 지금 보는 날짜를 밝힌다
 const day=w=>new Date(w+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});

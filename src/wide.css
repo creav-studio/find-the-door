@@ -1,0 +1,176 @@
+/* 넓은 화면의 배치 (폭 860px 부터). 본문은 1080px 안에서 두 줄로 놓는다. */
+:root {
+  --side: max(40px, calc(50vw - 540px));
+}
+
+.street {
+  padding: 48px var(--side) 56px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: 56px;
+  row-gap: 20px;
+}
+.street h1 {
+  font-size: 46px;
+}
+.street:not(.pickup) {
+  grid-template-rows: repeat(6, auto) 1fr auto;
+  padding-bottom: 40px;
+}
+/* 거리 사진은 위와 오른쪽 끝까지 넓히고, 사진 설명은 그 아래에 둔다 */
+#scene {
+  grid-column: 2;
+  grid-row: 1/8;
+  align-self: start;
+  margin: -48px max(calc(var(--side) * -1), -420px) 0 0;
+}
+.street:not(.pickup) > .cred:last-child {
+  grid-column: 2;
+  grid-row: 8;
+}
+.pickup {
+  border-top: 1px solid #434b50;
+  grid-template-rows: auto auto 1fr;
+}
+.pickup h2,
+.crowd h2 {
+  font-size: 34px;
+}
+.wall {
+  grid-column: 2;
+  grid-row: 1/4;
+  grid-auto-rows: 104px;
+  gap: 12px;
+}
+.state {
+  padding: 0 var(--side);
+}
+
+.home main > section,
+.home footer {
+  padding: 64px var(--side) 0;
+}
+.home footer {
+  padding-bottom: 48px;
+}
+.home section > p {
+  margin-top: 12px;
+  max-width: 38em;
+}
+.home .gift {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.gift button {
+  max-width: 420px;
+}
+.home .crowd {
+  padding-top: 56px;
+  padding-bottom: 48px;
+}
+.block button {
+  max-width: 420px;
+}
+.one .crowd {
+  padding: 40px 32px 32px;
+  margin: 0 -32px;
+}
+.one .crowd > p {
+  margin-top: 12px;
+}
+
+.real {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0 56px;
+  grid-template-rows: auto auto auto 1fr;
+}
+.real figure {
+  grid-column: 2;
+  grid-row: 1/5;
+}
+.real .line {
+  justify-self: start;
+  align-self: start;
+}
+.real .links {
+  align-content: start;
+}
+.mine {
+  max-width: 640px;
+}
+.tiles {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 16px;
+}
+.areas {
+  gap: 40px;
+}
+.areas ul {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.hundred {
+  max-width: 720px;
+}
+.lead {
+  padding: 24px var(--side) 48px;
+}
+.lead h1 {
+  font-size: 46px;
+  max-width: 16em;
+}
+.why h2 {
+  font-size: 46px;
+}
+.night {
+  margin: 20px 0;
+  padding: 32px;
+}
+.home .near,
+.proof,
+.asked {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 44px;
+}
+.plan {
+  max-width: 420px;
+}
+
+.one main {
+  padding: 0 32px 48px;
+}
+.one header {
+  margin: 0 -32px;
+  padding: 16px 32px 28px;
+}
+.door header {
+  margin-bottom: -32px;
+}
+.door .sign {
+  margin: 0 -32px;
+  height: 200px;
+}
+.four > * {
+  font-size: min(38px, calc(200px / var(--n)));
+}
+.four .a {
+  font-size: min(46px, calc(420px / var(--n)));
+}
+
+/* 한국어 화면의 보내기: 왼쪽은 설명, 오른쪽은 적는 곳 */
+.home #invite {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 56px;
+  padding-bottom: 64px;
+}
+#send-form {
+  grid-column: 2;
+  grid-row: 1/3;
+  margin-top: 0;
+}
+.dots {
+  max-width: 720px;
+}

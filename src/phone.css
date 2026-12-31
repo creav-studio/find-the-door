@@ -1,0 +1,148 @@
+/* 휴대폰 화면의 배치 (폭 859px 까지). 모든 화면이 <link> 로 읽는다.
+   한 줄로 쌓고, 양옆 여백은 20px, 사진과 간판 벽은 화면 끝까지 넓힌다.
+
+   실제 Chrome 에서 확인한 첫 화면의 위치와 크기 (px)
+   폭 320: 이름 입력 위 165, 184×56 | 거리 사진 위 283, 320×280 | 가로 넘침 0
+   폭 360: 이름 입력 위 172, 224×56 | 거리 사진 위 268, 360×315 | 가로 넘침 0
+   폭 390: 이름 입력 위 172, 254×56 | 거리 사진 위 268, 390×341 | 가로 넘침 0
+   누르는 것은 모두 높이 44px 이상, 글자 대비는 4.5:1 이상 */
+:root {
+  --side: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+/* 첫 화면: 제목, 이름 입력, 간판 하나만 켜진 거리 사진이 스크롤 없이 한 화면에 들어온다 */
+.street {
+  padding: 20px var(--side) 24px;
+  gap: 12px;
+}
+.street header p {
+  font-size: 15px;
+}
+#scene {
+  margin: 0 calc(var(--side) * -1);
+}
+.pickup {
+  border-top: 1px solid #434b50;
+  padding-top: 36px;
+}
+.wall {
+  grid-auto-rows: 60px;
+}
+.state {
+  padding: 0 var(--side);
+}
+
+/* 아래로 이어지는 부분 */
+.lead {
+  padding: 8px var(--side) 28px;
+}
+.home main > section,
+.home footer {
+  padding: 40px var(--side) 0;
+}
+.home section > p {
+  margin-top: 12px;
+}
+.home footer {
+  margin-top: 40px;
+  padding: 0 var(--side) calc(40px + env(safe-area-inset-bottom));
+}
+.home .gift,
+.home .crowd {
+  padding-top: 32px;
+  padding-bottom: 28px;
+}
+.home #invite {
+  padding-bottom: 40px;
+}
+.crowd .block ul {
+  margin: 0 calc(4px - var(--side));
+}
+.real figure,
+.night {
+  margin: 20px calc(var(--side) * -1) 0;
+}
+.night {
+  padding: 24px var(--side) 20px;
+}
+.home .night + p {
+  margin-top: 20px;
+}
+.real .line {
+  width: 100%;
+}
+.areas ul {
+  grid-template-columns: 1fr 1fr;
+}
+.tiles {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* 지역 목록과 가게 화면: 머리와 간판을 어두운 거리로 이어 붙인다 */
+.one main {
+  padding: 0 var(--side) calc(40px + env(safe-area-inset-bottom));
+}
+.one header {
+  margin: 0 calc(var(--side) * -1);
+  padding: 8px var(--side) 20px;
+}
+.one nav {
+  margin-top: -20px;
+}
+.door header {
+  margin-bottom: -32px;
+}
+.door .sign {
+  margin: 0 calc(var(--side) * -1);
+}
+.one .crowd {
+  margin: 0 calc(var(--side) * -1);
+  padding: 32px var(--side) 28px;
+}
+.one .crowd > p {
+  margin-top: 12px;
+}
+
+/* 낮은 화면(예: 375×667)에서도 거리 사진이 다 보이게 줄인다 */
+@media (max-height: 760px) {
+  .street {
+    padding-top: 14px;
+    gap: 10px;
+  }
+  .wall {
+    grid-auto-rows: 48px;
+  }
+  .home:not(.ko) #scene {
+    aspect-ratio: 8/6;
+  }
+  .home:not(.ko) #scene img {
+    object-position: 50% 50%;
+  }
+}
+
+/* 좁은 화면(320px): 글자를 줄이고 단추를 두 줄로 */
+@media (max-width: 359px) {
+  h1,
+  h2 {
+    font-size: 25px;
+  }
+  #say {
+    min-height: 2.9em;
+  }
+  .wall {
+    grid-auto-rows: 48px;
+  }
+  .do {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mine li {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+  }
+  .mine img,
+  .mine .mini {
+    width: 72px;
+  }
+  .four {
+    grid-template-columns: 1fr 1fr 64px;
+  }
+}

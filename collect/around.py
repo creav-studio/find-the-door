@@ -1,5 +1,5 @@
 """가게 문 앞 50m 안에 다른 식당과 카페가 몇 곳 있는지, AI 가 그 가게를 말할 때 주소도 말했는지 센다 → ../src/around.json
-주변: 상가 정보에 등록된 식당, 카페, 술집. 이름이 같은 곳은 한 번만 센다. 좌표는 건물마다 하나라 같은 건물의 가게는 한 점에 모인다.
+주변: 상가 정보에 등록된 식당, 카페, 술집의 수와 이름(names, 가까운 순서). 이름이 같은 곳은 한 번만 센다. 좌표는 건물마다 하나라 같은 건물의 가게는 한 점에 모인다.
 주소: 이름이 나온 곳부터 다음 가게 이름 전까지(길어도 450자) 도로명 주소나 지번 주소가 하나라도 있거나 네이버·카카오·구글 지도 링크가 있으면 알려 준 것으로 친다. 다른 뜻의 숫자가 걸려도 알려 준 것으로 치므로 '알려 주지 않음'은 적게 센 값이다."""
 import json,re,math,collections,pathlib,random,statistics,sys
 from join import F,WEEKS,ROAD,nz
@@ -14,16 +14,16 @@ key=lambda q:q['sign']+'|'+q['addr']
 def around(P):
     G=collections.defaultdict(list)
     for r in json.load(open(F)):
-        if r[5] and r[6]: G[int(float(r[5])*1000),int(float(r[6])*1000)].append((re.sub(r'\s','',r[1]),float(r[5]),float(r[6])))
+        if r[5] and r[6]: G[int(float(r[5])*1000),int(float(r[6])*1000)].append((re.sub(r'\s','',r[1]),float(r[5]),float(r[6]),r[1].strip()))
     out={}
     for q in P:
         la,lo=q['lat'],q['lng'];me={re.sub(r'\s','',q[k]) for k in('ko','sign')};N={}
         for a in(-1,0,1):
             for b in(-1,0,1):
-                for n,y,x in G.get((int(la*1000)+a,int(lo*1000)+b),()):
+                for n,y,x,show in G.get((int(la*1000)+a,int(lo*1000)+b),()):
                     dx,dy=(x-lo)*111320*math.cos(math.radians(la)),(y-la)*111320
-                    if math.hypot(dx,dy)<=R and n not in me: N.setdefault(n,(round(dx),round(dy)))
-        out[key(q)]=dict(n=len(N),at=[[x,y,c] for (x,y),c in sorted(collections.Counter(N.values()).items())])
+                    if math.hypot(dx,dy)<=R and n not in me: N.setdefault(n,(round(math.hypot(dx,dy)),show))
+        out[key(q)]=dict(n=len(N),names=[s for _,s in sorted(N.values())])  # 가까운 순서
     return out
 def spoken(t,name,others):
     """답변에서 이 가게를 말한 부분"""

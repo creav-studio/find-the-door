@@ -17,6 +17,28 @@ python3 -m http.server 8080 -d site
 
 http://localhost:8080 을 엽니다. `npm test`는 로마자 표기, 간판 이름 비교, 저장, 보내는 주소, 약속 시간을 검사합니다.
 
+## 빈 결과, 느린 응답, API 오류를 알리는 화면
+
+코드는 `src/home.js`의 `check()`, `src/find.js`의 `ready()`와 `fail()`, `src/sw.js`입니다.
+
+![상태 화면 여섯 장: 느린 확인, 확인 실패와 다시 시도, 새 회차 알림, 카메라 거부, 간판 읽기 파일 실패, 목록에 없는 이름](docs/states.jpg)
+
+| 상황 | 화면에 나오는 말과 다음 행동 |
+|---|---|
+| 새 회차를 확인하는 중 | Checking for a newer edition than 27 December 2026. |
+| 3초 넘게 걸림 | Still checking, the connection is slow. You can already use the names from 27 December 2026. |
+| 확인 실패 | We could not check for a newer edition. 지금 이름은 그대로 쓸 수 있고 Try again 단추가 나옵니다. |
+| 인터넷 끊김 | You are offline. 저장된 회차 날짜를 밝히고 카메라는 계속 됩니다. |
+| 새 회차가 나옴 | The edition of (날짜) is ready. Show it 단추가 나옵니다. |
+| 새 회차가 9일 넘게 늦음 | The next edition is late. 지금 회차 날짜를 밝힙니다. |
+| 휴대폰에 저장할 공간이 없음 | 읽기 파일을 저장하지 못해도 받은 것으로 바로 찾습니다. 다음에 다시 받습니다. |
+| 간판 읽기 파일을 못 받음 | The sign reader did not download. Try again 단추가 나옵니다. |
+| 카메라가 막힘 | 사진 고르기와 연습 거리로 이어집니다. |
+| 이름이 목록에 없음 | 한글 이름을 붙여 넣으라고 알립니다. 한글이면 목록에 없어도 찾습니다. |
+| GenRank API가 응답하지 않음 | GenRank.com did not answer when we asked for new names on (날짜). 지금 보는 회차 날짜와 다시 묻는 때를 함께 알립니다. 한국어 화면에도 나옵니다. |
+
+그림의 2099년 날짜는 새 회차 알림을 시험하려고 넣은 것입니다. 위 상황은 인터넷 끊김까지 모두 일부러 일으켜 화면에서 확인했습니다. API가 응답하지 않으면 `collect/fetch.py`가 기다렸다 다시 부르고, 끝내 안 되면 매주 도는 작업이 받으려던 날짜를 `week.json`에 적어 화면에 알립니다.
+
 ## 휴대폰 화면 (폭 390)
 
 ![왼쪽부터: 거리 사진의 간판마다 읽은 글자가 붙음, 친구가 있는 가게만 켜짐, 온지심 주변 50m의 이름 58개, 온지심 하나만 켜짐](docs/phone-1.jpg)
@@ -101,8 +123,6 @@ http://localhost:8080 을 엽니다. `npm test`는 로마자 표기, 간판 이�
 | `src/home.js`, `src/ko.js`, `src/places.js` | 첫 화면, 한국어 화면, 가게 목록과 회차 비교 |
 | `src/meet.js`, `src/doors.js` | 약속과 달력, 저장과 보내는 주소 |
 | `collect/` | GenRank.com에서 받기, 주소 잇기, 사실 세기 |
-
-느린 연결, 끊김, API 응답 없음, 카메라 거부, 저장 공간 부족, 없는 이름을 처리합니다. [상태 그림](docs/states.jpg)과 [설명](docs/detail.md)
 
 ### 새 회차 받기
 

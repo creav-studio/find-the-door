@@ -4,8 +4,8 @@ import { FACT, AROUND } from './data.mjs';
 export const PHOTO = 'https://commons.wikimedia.org/wiki/File:Daejeon_lights.jpg';
 
 export const scene = (alt) => `<div id="scene" role="group" aria-label="${alt}">
-<img src="/street.jpg" width="1280" height="1120" alt="${alt}" fetchpriority="high">
-<img id="cut" src="/street.jpg" width="1280" height="1120" alt=""><i id="ring"></i>
+<div id="pan"><img src="/street.jpg" width="1280" height="1120" alt="${alt}" fetchpriority="high">
+<img id="cut" src="/street.jpg" width="1280" height="1120" alt=""><i id="ring"></i></div>
 </div>`;
 
 /**

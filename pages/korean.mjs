@@ -9,17 +9,16 @@ const S = FACT.sign;
 const ends = (w) => (w.charCodeAt(w.length - 1) - 44032) % 28 > 0; // 받침
 const until = S.to.slice(0, 4) === S.from.slice(0, 4) ? kday(S.to).slice(6) : kday(S.to);
 
-const street = `<div class="street">
+const street = `<div class="street first">
 <p class="top"><b>Find the Door</b><a id="eng" href="/" lang="en" hreflang="en">English</a></p>
 <header><h1>외국인 친구는 <span class="tie">이 간판들을</span> 읽지 못합니다</h1>
-<p id="who1">친구에게 <strong>${STREET.signs[0].ko}</strong>에서 만나자고 했다면, 친구 휴대폰에서는 그 간판만 켜집니다.</p></header>
+<p id="who1">친구와 <strong>${STREET.signs[0].ko}</strong>에서 만나기로 했다면?</p></header>
 ${scene('한글 간판이 빽빽한 대전의 밤거리')}
-<p id="say" aria-live="polite" hidden></p>
-<div class="two"><button type="button" id="light" class="main" hidden>간판 켜기</button><a id="jump" class="main" href="#invite">가게 보내기</a><button type="button" id="next">다른 간판 켜 보기</button></div>
-<p id="proof" class="cred" hidden></p>
-<div class="gap"><p>AI는 ${e(H.p.ko)}의 <a href="#block">${e(H.x.sign)}</a>${ends(H.x.sign) ? '을' : '를'} ${H.o.named}번 추천하면서 주소는 한 번도 말하지 않았습니다. ${AROUND.r}m 안에 다른 가게가 ${H.o.n}곳 있습니다.</p>
+<div class="one-step"><button type="button" id="light" class="main" onclick="this.dataset.early=1">그 간판만 켜기</button><a id="jump" class="main" href="#invite" hidden>친구에게 가게 보내기</a>
+<p id="tip" aria-live="polite"></p></div>
+<div class="gap"><p>AI는 ${e(H.p.ko)}의 <a href="#block">${e(H.x.sign)}</a>${ends(H.x.sign) ? '을' : '를'} ${H.o.named}번 추천하면서 주소는 한 번도 말하지 않았습니다.</p>
 <p class="links"><a href="${shopOf(H.x)}">GenRank.com ${e(H.x.sign)}</a><a href="${questionOf(H.p)}">${e(H.p.ko)} 답변, ${kday(WEEK)}</a></p></div>
-<p class="cred">실제 거리에서는 휴대폰 카메라로 비춘 간판을 이렇게 읽습니다. <a href="${PHOTO}">사진: Aatu Dorochenko</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a>. 잘라 냈습니다.</p>
+<p class="cred">화면에 붙는 글자는 간판 읽기가 이 사진에서 읽은 그대로이고, 틀린 글자도 고치지 않았습니다. 실제 거리에서는 휴대폰 카메라로 읽습니다. <a href="${PHOTO}">사진: Aatu Dorochenko</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a>. 잘라 냈습니다.</p>
 </div>`;
 
 const invite = `<section id="invite"><h2>외국인 친구에게 가게를 보내세요</h2>

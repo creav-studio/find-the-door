@@ -14,21 +14,19 @@ const gift = `<section id="gift" class="gift" hidden>
 <button type="button" id="take">Keep for later</button>
 </section>`;
 
-const street = `<div class="street">
+// 처음 보이는 것은 질문 하나, 거리 사진, 이름을 적는 곳과 단추 하나뿐이다
+const street = `<div class="street first">
 <p class="top"><b>Find the Door</b><a id="back" href="#doors" hidden>Your doors</a><a id="kor" href="/ko/" lang="ko" hreflang="ko">한국어</a></p>
-<header><h1>Hold up your phone. Only your door lights up.</h1></header>
-<form id="go"><label for="name">Which place are you looking for?</label>
-<div class="ask"><input id="name" aria-describedby="tip" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="24" placeholder="Nanpo or 난포"><button class="main">Find</button></div>
-<p id="tip" aria-live="polite">Any shop works if you paste its Korean name.</p><ul id="hits" class="hits"></ul></form>
+<header><h1>Hold up your phone. Only your door lights up.</h1>
+<p id="who1">Can you find <strong lang="ko">${STREET.signs[0].ko}</strong> here?</p></header>
 ${scene('A night street in Daejeon with a dozen Korean shop signs')}
-<p id="who1">Looking for <strong lang="ko">${STREET.signs[0].ko}</strong>? Only its sign stays lit.</p>
-<p id="say" aria-live="polite" hidden></p>
-<div class="two"><button type="button" id="light" class="main" hidden>Light it up</button><button type="button" id="next">Try it on another sign</button></div>
-<p id="proof" class="cred" hidden></p>
-<div class="gap"><p>AI recommended <a href="#block">${name(H.x.sign)}</a> ${H.o.named} times and never gave its address. ${H.o.n} other places are within ${AROUND.r} metres.</p>
+<form id="go" onsubmit="this.dataset.early=1;return false"><div class="ask"><input id="name" aria-label="The place you are looking for, in English or Korean" aria-describedby="tip" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="24" placeholder="Or your place"><button id="light" class="main">Light it up</button></div>
+<p id="tip" aria-live="polite"></p><ul id="hits" class="hits"></ul></form>
+<div class="gap"><p>AI recommended <a href="#block">${name(H.x.sign)}</a> ${H.o.named} times and never gave its address.</p>
 <p class="links"><a href="${shopOf(H.x)}">${name(H.x.sign)} on GenRank.com</a><a href="${questionOf(H.p)}">${e(H.p.en)} answers, ${day(WEEK)}</a></p></div>
-<p class="cred">The frames and letters are what our sign reader got from this photo. In a real street it reads your camera, on your phone. <a href="${PHOTO}">Photo: Aatu Dorochenko</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped.</p>
-</div>`;
+<p class="cred">Every letter it shows was read from this photo by our sign reader, mistakes included. In the street it reads your camera, on your phone. <a href="${PHOTO}">Photo: Aatu Dorochenko</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped.</p>
+</div>
+<div class="state" id="state" data-is="wait"><p role="status">Checking for a newer edition than ${day(WEEK)}.</p><button type="button" id="again" hidden>Try again</button></div>`;
 
 const { tall, cells } = D.wall;
 const cell = (w, n) => {
@@ -38,7 +36,7 @@ const cell = (w, n) => {
   return `<button type="button" class="${cls}" data-s="${e(w.x.sign)}" data-hue="${on ? hue(w.x.sign) : ''}" aria-pressed="${on}" aria-label="${name(w.x.sign)}"><span lang="ko" style="--n:${len(w.x.sign)}">${text}</span></button>`;
 };
 const picker = `<div class="street pickup">
-<header><h2>Or start from a place AI recommends</h2></header>
+<header><h2>Start from a place AI recommends</h2></header>
 <div class="wall" id="wall">${cells.map(cell).join('')}</div>
 <section class="pick" aria-live="polite">
 <div><h2 id="who">${name(H.x.sign)}</h2><p id="where">${[H.p.en, floor(H.x.floor)].filter(Boolean).join(', ')}</p></div>
@@ -46,8 +44,7 @@ const picker = `<div class="street pickup">
 <p id="told" class="links">${proof(H.p, H.x)}${shopLink(H.x)}</p>
 <button type="button" id="find" class="main">Find ${name(H.x.sign)} with my camera</button>
 <div class="also"><a id="more" href="${H.x.path}">Show a taxi driver</a><button type="button" id="practice">Practice on a drawing</button></div>
-</section></div>
-<div class="state" id="state" data-is="wait"><p role="status">Checking for a newer edition than ${day(WEEK)}.</p><button type="button" id="again" hidden>Try again</button></div>`;
+</section></div>`;
 
 const neighbours = `<section class="crowd" id="block">
 <h2>${H.o.n + 1} names within ${AROUND.r}&nbsp;metres. One is ${name(H.x.sign)}.</h2>
@@ -133,7 +130,7 @@ export const home = () =>
     cls: 'home',
   }) +
   `<main>
-${[gift, street, picker, neighbours, news, mine, photo, where, why].join('\n')}
+${[gift, street, neighbours, news, picker, mine, photo, where, why].join('\n')}
 ${footer}
 </main>
 <script type="application/json" id="signs">${json(STREET)}</script>

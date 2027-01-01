@@ -16,23 +16,21 @@ const bat = (w) => {
   const c = w.charCodeAt(w.length - 1) - 44032;
   return c >= 0 && c < 11172 && c % 28 > 0;
 };
-const meetAt = (s) => [
-  '친구에게 ',
-  el('strong', { textContent: s.ko }),
-  '에서 만나자고 했다면, 친구 휴대폰에서는 그 간판만 켜집니다.',
-];
-street($('scene'), JSON.parse($('signs').textContent), {
-  want: meetAt,
-  only: meetAt,
+// 단추는 늘 하나다. 간판을 켜고 나면 같은 곳에서 가게 보내기로 이어진다
+const show = street(JSON.parse($('signs').textContent), {
   label: (n) => `간판 ${n}`,
-  hint: '간판 켜기를 눌러 친구가 볼 화면을 확인하세요.',
   reading: '거리의 간판을 하나씩 읽습니다.',
-  wrong: (s) => `${s.ko} 간판입니다. 친구와 만날 가게가 아닙니다.`,
-  right: (s) => `맞습니다. 한글을 못 읽는 친구는 휴대폰으로 ${s.ko}${bat(s.ko) ? '을' : '를'} 이렇게 찾습니다.`,
-  proof: (n, t, k) =>
-    `이 사진을 간판 읽기에 넣은 결과입니다. 글자가 있는 곳 ${n}군데를 읽었고 이 간판은 ${t}${bat(t) ? '으' : ''}로 읽었습니다.`,
-  shown: (s) => `한글을 못 읽는 친구도 휴대폰으로 ${s.ko}${bat(s.ko) ? '을' : '를'} 이렇게 찾습니다.`,
+  wrong: (s) => `${s.ko} 간판입니다.`,
+  title: (s) => ['이 간판은 ', el('strong', { textContent: s.ko }), '입니다.'],
+  right: (s, t) => `${t}초 만에 찾으셨습니다. 한글을 못 읽는 친구는 휴대폰으로 이렇게 찾습니다.`,
+  shown: () => '친구 휴대폰에서는 이렇게 보입니다. 다른 간판도 눌러 보세요.',
+  done: () => {
+    $('light').hidden = true;
+    $('jump').hidden = false;
+  },
 });
+$('light').onclick = () => show.run();
+if ($('light').dataset.early) show.run(); // 코드가 내려오기 전에 누른 경우
 const I = $('kname'),
   N = $('note'),
   B = $('share'),

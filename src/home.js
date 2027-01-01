@@ -17,8 +17,7 @@ const I = $('name'),
   WALL = [...$('wall').children],
   LIT = $('wall').querySelector('.on');
 let now = info({ s: LIT.dataset.s });
-const TIP = $('tip').textContent,
-  say = (t) => ($('tip').textContent = t),
+const say = (t) => ($('tip').textContent = t),
   kr = (v) => /[가-힣]/.test(v);
 
 function light(x, cell) {
@@ -87,7 +86,8 @@ function match(v) {
 }
 const typed = () => I.value.replace(/[^가-힣A-Za-z0-9 &.'+-]/g, '').trim();
 I.oninput = () => {
-  say(TIP);
+  say('');
+  label();
   const m = match(I.value),
     s = typed();
   // 한글을 적었는데 똑같은 이름이 없으면 적은 그대로 찾고, 비슷한 가게는 아래에 보여 준다
@@ -129,9 +129,9 @@ const go = () => {
 $('go').onsubmit = (e) => {
   e.preventDefault();
   const s = typed();
-  if (!s) {
-    say('Type the name of the place first, in English or Korean.');
-    I.focus();
+  if (!s || show.sign(s)) {
+    I.blur();
+    show.run(show.sign(s));
     return;
   }
   if (!match(I.value).length && !(kr(s) && plain(s).length > 1)) {
@@ -390,22 +390,20 @@ async function check() {
 addEventListener('hashchange', () => doors.sent().length && location.reload());
 blocks();
 check();
-street($('scene'), JSON.parse($('signs').textContent), {
-  want: (s) => ['Your friend is at ', ko('strong', s.ko), `. Tap its sign.`],
-  only: (s) => ['Looking for ', ko('strong', s.ko), '? Only its sign stays lit.'],
+// 적은 것이 없으면 사진 속 간판을 켜고, 이름을 적으면 카메라로 찾는다. 단추는 늘 하나다
+const label = () => ($('light').textContent = typed() && !show.sign(typed()) ? 'Find it' : 'Light it up');
+const show = street(JSON.parse($('signs').textContent), {
   label: (n) => `Sign ${n}`,
-  hint: 'Cannot read them? Let the phone do it.',
   reading: 'Reading every sign in the street.',
-  wrong: (s) => `That one says ${s.en}. Look again.`,
-  right: (s, t) =>
-    `Yes, that is ${s.en}${s.mean ? `, ${s.mean}` : ''}. It took you ${t} ${t === 1 ? 'second' : 'seconds'}.`,
-  proof: (n, t, k) =>
-    t === k
-      ? `Our reader got letters in ${n} places in this photo and read this sign as ${t}.`
-      : `Our reader got letters in ${n} places in this photo. It read this sign as ${t}, close enough to ${k}.`,
-  shown: (s) => `There it is. ${s.en}${s.mean ? `, ${s.mean}` : ''}.`,
+  wrong: (s) => `That one says ${s.en}.`,
+  title: (s) => ['This one is ', ko('strong', s.ko), '.'],
+  right: (s, t) => `You found it in ${t} ${t === 1 ? 'second' : 'seconds'}. Tap any other sign, or type your place.`,
+  shown: (s) => `${s.en}${s.mean ? `, ${s.mean}` : ''}. Tap any other sign, or type your place.`,
+  done: () => (I.placeholder = 'English or 한국어'),
+  hold: () => document.activeElement === I || !!I.value,
 });
 if ((navigator.languages || [navigator.language]).some((l) => /^ko/i.test(l))) $('kor').className = 'show';
 list();
 mark();
+if ($('go').dataset.early) $('go').requestSubmit(); // 코드가 내려오기 전에 누른 경우
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

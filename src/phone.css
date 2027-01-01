@@ -1,10 +1,10 @@
 /* 휴대폰 화면의 배치 (폭 859px 까지). 모든 화면이 <link> 로 읽는다.
    한 줄로 쌓고, 양옆 여백은 20px, 사진과 간판 벽은 화면 끝까지 넓힌다.
 
-   실제 Chrome 에서 확인한 첫 화면의 위치와 크기 (px)
-   폭 320: 이름 입력 위 165, 184×56 | 거리 사진 위 283, 320×280 | 가로 넘침 0
-   폭 360: 이름 입력 위 172, 224×56 | 거리 사진 위 268, 360×315 | 가로 넘침 0
-   폭 390: 이름 입력 위 172, 254×56 | 거리 사진 위 268, 390×341 | 가로 넘침 0
+   실제 Chrome 에서 확인한 첫 화면의 위치와 크기 (px, 높이 844)
+   폭 320: 거리 사진 위 170, 320×446 | 이름 입력 위 628, 164×56 | 단추 116×56 | 가로 넘침 0
+   폭 360: 거리 사진 위 177, 360×446 | 이름 입력 위 635, 188×56 | 단추 132×56 | 가로 넘침 0
+   폭 390: 거리 사진 위 177, 390×446 | 이름 입력 위 635, 218×56 | 단추 132×56 | 가로 넘침 0
    누르는 것은 모두 높이 44px 이상, 글자 대비는 4.5:1 이상 */
 :root {
   --side: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
@@ -18,8 +18,13 @@
 .street header p {
   font-size: 15px;
 }
+/* 거리 사진이 화면의 반을 넘게 차지하고, 단추는 엄지가 닿는 아래에 온다 */
 #scene {
   margin: 0 calc(var(--side) * -1);
+  height: clamp(250px, calc(100svh - 398px), 520px);
+}
+.home .new {
+  padding-bottom: 36px;
 }
 .pickup {
   border-top: 1px solid #434b50;
@@ -112,22 +117,19 @@
   .wall {
     grid-auto-rows: 48px;
   }
-  .home:not(.ko) #scene {
-    aspect-ratio: 8/6;
-  }
-  .home:not(.ko) #scene img {
-    object-position: 50% 50%;
-  }
 }
 
 /* 좁은 화면(320px): 글자를 줄이고 단추를 두 줄로 */
 @media (max-width: 359px) {
+  .ask {
+    grid-template-columns: minmax(0, 1fr) 116px;
+  }
+  #name {
+    padding: 0 12px;
+  }
   h1,
   h2 {
     font-size: 25px;
-  }
-  #say {
-    min-height: 2.9em;
   }
   .wall {
     grid-auto-rows: 48px;

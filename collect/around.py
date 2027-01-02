@@ -1,7 +1,7 @@
 """가게 문 앞 50m 안에 다른 식당과 카페가 몇 곳 있는지, AI 가 그 가게를 말할 때 주소도 말했는지 센다 → ../src/around.json
 주변: 상가 정보에 등록된 식당, 카페, 술집의 수와 이름(names, 가까운 순서). 이름이 같은 곳은 한 번만 센다. 좌표는 건물마다 하나라 같은 건물의 가게는 한 점에 모인다.
 주소: 이름이 나온 곳부터 다음 가게 이름 전까지(길어도 450자) 도로명 주소나 지번 주소가 하나라도 있거나 네이버·카카오·구글 지도 링크가 있으면 알려 준 것으로 친다. 다른 뜻의 숫자가 걸려도 알려 준 것으로 치므로 '알려 주지 않음'은 적게 센 값이다."""
-import json,re,math,collections,pathlib,random,statistics,sys
+import bisect,json,re,unicodedata,math,collections,pathlib,random,statistics,sys
 from join import F,WEEKS,ROAD,nz
 from pages import core
 R=50
@@ -10,6 +10,9 @@ LOT=re.compile(r'[가-힣]+\d?(?:동|가|리)\s?\d+(?:-\d+)?(?!\d*\s?(?:원|분|
 MAP=re.compile(r'[가-힣]+로\d+[가-힣]*길|map\.naver|naver\.me|map\.kakao|kko\.to|google\.[a-z.]+/maps|maps\.(?:google|app)')
 # 화면에 보일 문장. 원문에 그대로 있을 때만 쓴다
 QUOTE=('분카샤','골목 구석에 있어서 찾아가기 힘들었다는 후기가 있어요','It is tucked away in an alley, and reviewers say it was hard to find')
+# 화면(match.js)은 읽은 글자에서 숫자를 떼고 비교하므로 여기서도 뗀다: '153부대찌게'와 '부대찌게'는 같은 이름으로 본다
+letters=lambda s:re.sub(r'[^가-힣a-z]','',unicodedata.normalize('NFKC',s).lower())
+bare=lambda s:re.sub(r'[^가-힣A-Za-z0-9]','',s).lower()
 key=lambda q:q['sign']+'|'+q['addr']
 def around(P):
     G=collections.defaultdict(list)
@@ -22,8 +25,21 @@ def around(P):
             for b in(-1,0,1):
                 for n,y,x,show in G.get((int(la*1000)+a,int(lo*1000)+b),()):
                     dx,dy=(x-lo)*111320*math.cos(math.radians(la)),(y-la)*111320
-                    if math.hypot(dx,dy)<=R and n not in me: N.setdefault(n,(round(math.hypot(dx,dy)),show))
+                    d=math.hypot(dx,dy)
+                    if d<=R and any(bare(m) in bare(n) and(len(bare(m))>2 or d<=10) for m in me): continue # '솥내음종로인점'처럼 지점 이름이 붙은 자기 가게
+                    if d<=R and n not in me: N.setdefault(n,(round(d),show))
         out[key(q)]=dict(n=len(N),names=[s for _,s in sorted(N.values())])  # 가까운 순서
+    # 보이면 거의 다 왔다고 알릴 이웃: 전국 어디든 100m 넘게 떨어진 곳에 같은 이름이나 그 이름으로 시작하는 가게(체인점)가 있으면 뺀다
+    # '만선타운1, 2, 3'처럼 이웃끼리 이름이 겹쳐도 어느 가게인지 가릴 수 없어 뺀다
+    A=sorted((letters(n),y,x) for v in G.values() for n,y,x,_ in v)
+    for q in P:
+        o=out[key(q)];la,lo=q['lat'],q['lng'];o['only']=[]
+        for s in o['names']:
+            b=letters(s);i=bisect.bisect_left(A,(b,));alone=len(b)>2 and not any(n!=s and (letters(n).startswith(b) or letters(n) and b.startswith(letters(n))) for n in o['names'])
+            while alone and i<len(A) and A[i][0].startswith(b):
+                _,y,x=A[i];i+=1
+                alone=math.hypot((x-lo)*111320*math.cos(math.radians(la)),(y-la)*111320)<=100
+            if alone: o['only'].append(s)
     return out
 def spoken(t,name,others):
     """답변에서 이 가게를 말한 부분"""

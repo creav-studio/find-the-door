@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { BASE, head, json } from './pages/html.mjs';
-import { PAGES, WEEK, around, read } from './pages/data.mjs';
+import { PAGES, WEEK, around, landmarks, read } from './pages/data.mjs';
 import { home } from './pages/home.mjs';
 import { korean } from './pages/korean.mjs';
 import { facts } from './pages/facts.mjs';
@@ -17,9 +17,9 @@ const out = (file, text) => {
 };
 const COPY = [
   ...['style.css', 'phone.css', 'wide.css'],
-  ...['home.js', 'ko.js', 'app.js', 'street.js', 'block.js', 'find.js', 'eye.js', 'match.js'],
+  ...['home.js', 'ko.js', 'app.js', 'street.js', 'block.js', 'find.js', 'clip.js', 'eye.js', 'match.js'],
   ...['meet.js', 'doors.js', 'places.js', 'roman.js', 'words.js'],
-  ...['street.jpg', 'real.jpg', 'real-lit.jpg', 'icon-192.png', 'icon-512.png'],
+  ...['street.jpg', 'real.jpg', 'moment.jpg', 'moment.mp4', 'icon-192.png', 'icon-512.png'],
 ];
 
 fs.rmSync('site', { recursive: true, force: true }); // 빠진 가게의 옛 숫자가 남지 않게 새로 만든다
@@ -48,8 +48,8 @@ out(
     `<main><header><h1>Page not found</h1><p>This address does not exist. Places change every week. <a href="/">Go to the wall of signs</a> and start again.</p></header></main></body></html>`,
 );
 
-// 문 앞 이웃 이름. 카메라가 비슷한 옆 가게를 켜지 않게 비교하는 데 쓴다
-out('names.json', json(Object.fromEntries(PAGES.flatMap((p) => p.places.map((x) => [x.path, around(x).names])))));
+// 문 앞 이웃 이름: [켜지 않으려고 비교할 이름, 보이면 거의 다 왔다고 알릴 이름]
+out('neighbours.json', json(Object.fromEntries(PAGES.flatMap((p) => p.places.map((x) => [x.path, [around(x).names, landmarks(x)]])))));
 
 // tried, ok: 마지막으로 GenRank API 를 부른 날과 결과. 실패하면 화면에 알린다
 const status = fs.existsSync('src/status.json') ? read('status.json') : {};

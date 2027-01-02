@@ -6,9 +6,9 @@ import { actions, sign, footer, dialog } from './shop.mjs';
 
 const row = (p) => (x, n) => {
   const notes = [floor(x.floor), x.new ? 'New this week' : ''].filter(Boolean).join(', ');
-  const panel = `<section id="panel">${sign(x)}${actions(x)}
+  const panel = `<section id="panel" hidden>${sign(x)}${actions(x)}
 <p class="links">${proof(p, x)}${shopLink(x)}<a id="page" href="${x.path}">All about this door</a></p></section>`;
-  return `<li><button aria-expanded="${!n}"><strong lang="ko">${e(x.sign)}</strong><span>${name(x.sign)}</span>${notes ? `<em>${notes}</em>` : ''}</button><a class="count" href="${shopOf(x)}" aria-label="${name(x.sign)} on GenRank.com, ${x.said} of ${p.of} answers"><b>${x.said}</b> of ${p.of}</a>${n ? '' : panel}</li>`;
+  return `<li><button aria-expanded="false"><strong lang="ko">${e(x.sign)}</strong><span>${name(x.sign)}</span>${notes ? `<em>${notes}</em>` : ''}</button><a class="count" href="${shopOf(x)}" aria-label="${name(x.sign)} on GenRank.com, ${x.said} of ${p.of} answers"><b>${x.said}</b> of ${p.of}</a>${n ? '' : panel}</li>`;
 };
 
 export function area(p) {

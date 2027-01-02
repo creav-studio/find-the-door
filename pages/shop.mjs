@@ -1,7 +1,7 @@
 // 가게 화면 /seongsu/korean-food/nanpo/
 import { name, floor, look, cap } from '../src/words.js';
 import { roman } from '../src/roman.js';
-import { e, json, day, head, block, proof, shopLink, questionOf } from './html.mjs';
+import { e, json, len, day, head, block, proof, shopLink, questionOf } from './html.mjs';
 import { AROUND, FACT, around, nearest, kinds } from './data.mjs';
 
 export const dialog = '<dialog id="dlg"><div class="card" id="card"></div></dialog>';
@@ -22,15 +22,17 @@ const times = (n) => (n === 1 ? 'once' : `${n} times`);
 /** AI 가 이 가게를 말하면서 주소도 알려 주었나 */
 function address(o) {
   if (!o.named) return '';
-  const since = `AI named it ${times(o.named)} since ${day(FACT.sign.from)}`;
+  // 위의 횟수는 GenRank 의 한 항목, 여기는 '난포 서울숲'처럼 다르게 적힌 이름까지 더한 횟수라 서로 다를 수 있다
+  const since = `${o.named > 1 ? 'Counting other spellings, ' : ''}AI named it ${times(o.named)}`;
   if (!o.told) return `${since} and never gave an address or a map link.`;
-  const also = o.told === o.named ? 'Each time' : o.told === 1 ? 'Once' : `${o.told} times`;
-  return `${since}. ${also} it also gave an address or a map link.`;
+  return o.told === o.named
+    ? `${since}, always with an address or a map link.`
+    : `${since}, but gave an address or a map link only ${times(o.told)}.`;
 }
 
 // 같은 이름도 간판마다 글씨가 다르다. 자주 보이는 네 가지를 글꼴로 보여 준다
 const looks = (x) => `<section class="looks"><h2>How the letters can look</h2>
-<p>Korean signs use very different lettering, and many run downwards. This is the same name four ways. Read it from left to right or from top to bottom.</p>
+<p>One name, four kinds of sign. Read it from left to right or from top to bottom.</p>
 <div class="four" lang="ko" style="--n:${[...x.sign].length}">
 <span class="a">${e(x.sign)}</span><span class="v">${[...x.sign.replace(/ /g, '')].join('<br>')}</span><span class="b">${e(x.sign)}</span><span class="c">${e(x.sign)}</span>
 </div>
@@ -44,7 +46,7 @@ const crowd = (p, x, o) => {
   const names = o.names.slice(0, 23);
   const all = names.length === o.names.length;
   return `<section class="crowd"><h2>The names around its door</h2>
-<p>${all ? `All ${o.n}` : `The nearest ${names.length} of ${o.n}`} other restaurants, cafes and bars registered within ${AROUND.r} metres. If you see some of these, you are close. The camera also checks them, so a similar name next door does not light up as yours.</p>
+<p>${all ? `All ${o.n}` : `The nearest ${names.length} of ${o.n}`} other restaurants, cafes and bars registered within ${AROUND.r} metres. If you see some of these, you are close. A similar name next door will not light up.</p>
 ${block({
   sign: x.sign,
   names,
@@ -86,11 +88,12 @@ export function shop(p, x) {
     }) +
     `<main>
 <header><p class="crumb"><a href="/">Find the Door</a><a href="/${p.slug}/${p.kind}/">${e(p.en)} ${kinds[p.kind]}</a></p>
-<h1>${en}</h1><p>A ${p.kind === 'cafes' ? 'cafe' : 'Korean restaurant'} in ${e(p.en)}. This is how its name looks in Korean.</p>${x.floor ? `<p class="level">${where}</p>` : ''}</header>
+<h1 style="--w:${Math.max(...en.split(' ').map(len))}">${en}</h1><p>A ${p.kind === 'cafes' ? 'cafe' : 'Korean restaurant'} in ${e(p.en)}. This is how its name looks in Korean.</p>${x.floor ? `<p class="level">${where}</p>` : ''}</header>
 <section>${sign(x)}${actions(x)}
 <p class="links">${proof(p, x)}${shopLink(x)}</p>
 <dl>${x.floor ? '' : `<dt>Floor</dt><dd>${where}</dd>`}
-<dt>Around it</dt><dd>${others} to eat or drink within ${AROUND.r} m. ${address(o)}</dd>
+<dt>Around it</dt><dd>${others} to eat or drink within ${AROUND.r} m.</dd>
+${o.named ? `<dt>Since ${day(FACT.sign.from).replace(/ \d{4}$/, '')}</dt><dd>${address(o)}</dd>` : ''}
 <dt>Address</dt><dd lang="ko">${e(x.addr)}</dd>
 ${x.new ? `<dt>New</dt><dd>First named in the edition of ${day(p.week)}.</dd>` : ''}</dl></section>
 ${looks(x)}

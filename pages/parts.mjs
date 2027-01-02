@@ -31,3 +31,7 @@ export function dots(label) {
   const tall = Math.ceil(FACT.sign.answers / wide) * 10;
   return `<svg class="dots" viewBox="0 0 400 ${tall}" role="img" aria-label="${label}"><path fill="#4a5257" d="${off.join('')}"/><path fill="#ffd84a" d="${on.join('')}"/></svg>`;
 }
+
+// 찾은 순간 영상의 견본. 화면에 들어올 때만 소리 없이 되풀이한다 (src/clip.js 가 만든 것)
+export const moment = (label) =>
+  `<video id="moment" src="/moment.mp4" poster="/moment.jpg" width="720" height="868" muted loop playsinline preload="none" aria-label="${label}"></video>`;

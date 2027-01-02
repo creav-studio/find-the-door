@@ -2,13 +2,13 @@
 import { name, floor, hue } from '../src/words.js';
 import { e, json, num, len, day, head, block, told, proof, shopLink, shopOf, questionOf } from './html.mjs';
 import * as D from './data.mjs';
-import { PHOTO, scene, hundred } from './parts.mjs';
+import { PHOTO, scene, hundred, moment } from './parts.mjs';
 
 const { FACT, AROUND, PAGES, WEEK, STREET, star, hidden: H, real } = D;
 const S = FACT.sign;
 
 const gift = `<section id="gift" class="gift" hidden>
-<h2></h2><ul></ul><p id="at" hidden></p>
+<h2></h2><ul></ul><p id="there"></p><p id="at" hidden></p>
 <button type="button" id="gofind" class="main"></button>
 <button type="button" id="cal" class="soft" hidden>Add to my calendar</button>
 <button type="button" id="take">Keep for later</button>
@@ -20,11 +20,11 @@ const street = `<div class="street first">
 <header><h1>Hold up your phone. Only your door lights up.</h1>
 <p id="who1">Can you find <strong lang="ko">${STREET.signs[0].ko}</strong> here?</p></header>
 ${scene('A night street in Daejeon with a dozen Korean shop signs')}
-<form id="go" onsubmit="this.dataset.early=1;return false"><div class="ask"><input id="name" aria-label="The place you are looking for, in English or Korean" aria-describedby="tip" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="24" placeholder="Or your place"><button id="light" class="main">Light it up</button></div>
+<form id="go" onsubmit="this.dataset.early=1;return false"><div class="ask"><input id="name" aria-label="The place you are looking for, in English or Korean" aria-describedby="tip" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="24" placeholder="Or a shop name"><button id="light" class="main">Light it up</button></div>
 <p id="tip" aria-live="polite"></p><ul id="hits" class="hits"></ul></form>
 <div class="gap"><p>AI recommended <a href="#block">${name(H.x.sign)}</a> ${H.o.named} times and never gave its address.</p>
 <p class="links"><a href="${shopOf(H.x)}">${name(H.x.sign)} on GenRank.com</a><a href="${questionOf(H.p)}">${e(H.p.en)} answers, ${day(WEEK)}</a></p></div>
-<p class="cred">Every letter it shows was read from this photo by our sign reader, mistakes included. In the street it reads your camera, on your phone. <a href="${PHOTO}">Photo: Aatu Dorochenko</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped.</p>
+<p class="cred">White frames are where our reader found lettering in this photo. In the street it reads your camera, on your phone. <a href="${PHOTO}">Photo: Aatu Dorochenko</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped.</p>
 </div>
 <div class="state" id="state" data-is="wait"><p role="status">Checking for a newer edition than ${day(WEEK)}.</p><button type="button" id="again" hidden>Try again</button></div>`;
 
@@ -48,7 +48,7 @@ const picker = `<div class="street pickup">
 
 const neighbours = `<section class="crowd" id="block">
 <h2>${H.o.n + 1} names within ${AROUND.r}&nbsp;metres. One is ${name(H.x.sign)}.</h2>
-<p>These are the restaurants, cafes and bars registered around its door in ${e(H.p.en)}. Find <strong lang="ko">${e(H.x.sign)}</strong> yourself, or light it up.</p>
+<p>The restaurants, cafes and bars registered around its door in ${e(H.p.en)}. Find <strong lang="ko">${e(H.x.sign)}</strong>, or light it up. In the street, a neighbour’s sign can tell you that you are close.</p>
 ${block({
   sign: H.x.sign,
   names: H.o.names,
@@ -62,10 +62,10 @@ ${block({
 const photo = !real
   ? ''
   : `<section class="real"${real.shown ? '' : ' hidden'}>
-<h2>A real door in Gangneung</h2>
-<p>${name(real.x.sign)} is a cafe that AI recommends there. We gave the reader this street photo and its name. It read the painted sign and turned the rest grey.</p>
-<figure><img src="/real-lit.jpg" width="1280" height="853" loading="lazy" alt="A two-storey house in grey. Only its shop sign, ${e(real.x.sign)}, is in colour with a yellow frame."></figure>
-<button type="button" id="real" class="line">Run it on this photo yourself</button>
+<h2>Found it? Send the moment.</h2>
+<p>When your phone finds the sign, it makes a 4 second clip of it. Nothing leaves your phone until you send it. This is the clip it made from a photo of ${name(real.x.sign)}, a cafe in Gangneung that AI recommends.</p>
+<figure>${moment(`A street turns grey and only one shop sign, ${e(real.x.sign)}, stays in colour with a yellow frame.`)}</figure>
+<button type="button" id="real" class="line">Make this clip yourself</button>
 <p class="links"><a href="${questionOf(real.p)}">${told(real.p, real.x)}, four weeks to ${day(WEEK)}</a><a href="${shopOf(real.x)}">${name(real.x.sign)} on GenRank.com</a><a href="${real.x.path}">About this door</a><a href="${real.photo}">Photo: Choe Kwangmo, 2016, CC0</a></p>
 </section>`;
 
@@ -130,7 +130,7 @@ export const home = () =>
     cls: 'home',
   }) +
   `<main>
-${[gift, street, neighbours, news, picker, mine, photo, where, why].join('\n')}
+${[gift, street, photo, neighbours, news, picker, mine, where, why].join('\n')}
 ${footer}
 </main>
 <script type="application/json" id="signs">${json(STREET)}</script>

@@ -14,7 +14,9 @@ const quote = AROUND.quote;
 const why = `<section class="why">
 <h2>AI는 ${num(AROUND.named)}번 가운데 <span class="tie">${num(AROUND.named - AROUND.addr)}번</span> 주소를 말하지 않았습니다</h2>
 ${hundred('번호판 하나가 AI가 가게를 말한 100번 중 한 번입니다. 채운 것만 주소나 지도 링크가 있었습니다.', true)}
-<p>주소도 지도 링크도 없었던 횟수입니다. 화면에 있는 가게 ${AROUND.seen}곳 중 ${AROUND.never}곳은 ${kday(S.from)} 뒤로 한 번도 알려 준 적이 없습니다. 가게 절반은 ${AROUND.r}m 안에 다른 식당과 카페가 ${AROUND.mid}곳 이상 있고, ${AROUND.many}곳은 20곳 이상입니다. AI가 가게를 말한 것은 모두 ${num(S.names)}번이고, 답변 본문에서 이름을 다시 찾지 못한 ${num(S.names - AROUND.named)}번은 뺐습니다.</p>
+<p>주소도 지도 링크도 없었던 횟수입니다. 화면에 있는 가게 ${AROUND.seen}곳 중 ${AROUND.never}곳은 ${kday(S.from)} 뒤로 한 번도 알려 준 적이 없습니다. 가게 절반은 ${AROUND.r}m 안에 다른 식당과 카페가 ${AROUND.mid}곳 이상 있고, ${AROUND.many}곳은 20곳 이상입니다.</p>
+<p><b>${D.lost}곳은 둘 다 해당합니다.</b> AI가 주소를 한 번도 알려 주지 않았고, 문 앞 ${AROUND.r}m에 다른 이름이 20개 이상 있습니다. 근처에 도착해도 어느 문인지 알기 어렵습니다.</p>
+<p>AI가 가게를 말한 것은 모두 ${num(S.names)}번이고, 답변 본문에서 이름을 다시 찾지 못한 ${num(S.names - AROUND.named)}번은 뺐습니다.</p>
 ${
   quote
     ? `<ul class="proof"><li><strong>${e(quote.sign)}</strong> <q>${e(quote.ko)}</q><span>AI가 추천하면서 한 말입니다. 이 답변에도 주소는 없습니다.</span> ${ask(quote.q, quote.week)}</li></ul>`

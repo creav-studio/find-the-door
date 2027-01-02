@@ -1,7 +1,7 @@
 // 한국어 화면 /ko/
 import { e, json, num, kday, head, block, question, questionOf, shopOf } from './html.mjs';
 import * as D from './data.mjs';
-import { PHOTO, scene, hundred } from './parts.mjs';
+import { PHOTO, scene, hundred, moment } from './parts.mjs';
 import { search } from './home.mjs';
 
 const { FACT, AROUND, WEEK, STREET, star, hidden: H, real } = D;
@@ -18,7 +18,7 @@ ${scene('한글 간판이 빽빽한 대전의 밤거리')}
 <p id="tip" aria-live="polite"></p></div>
 <div class="gap"><p>AI는 ${e(H.p.ko)}의 <a href="#block">${e(H.x.sign)}</a>${ends(H.x.sign) ? '을' : '를'} ${H.o.named}번 추천하면서 주소는 한 번도 말하지 않았습니다.</p>
 <p class="links"><a href="${shopOf(H.x)}">GenRank.com ${e(H.x.sign)}</a><a href="${questionOf(H.p)}">${e(H.p.ko)} 답변, ${kday(WEEK)}</a></p></div>
-<p class="cred">화면에 붙는 글자는 간판 읽기가 이 사진에서 읽은 그대로이고, 틀린 글자도 고치지 않았습니다. 실제 거리에서는 휴대폰 카메라로 읽습니다. <a href="${PHOTO}">사진: Aatu Dorochenko</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a>. 잘라 냈습니다.</p>
+<p class="cred">흰 테두리는 이 사진에서 글자를 찾은 곳입니다. 실제 거리에서는 휴대폰 카메라로 읽습니다. <a href="${PHOTO}">사진: Aatu Dorochenko</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a>. 잘라 냈습니다.</p>
 </div>`;
 
 const invite = `<section id="invite"><h2>외국인 친구에게 가게를 보내세요</h2>
@@ -61,10 +61,10 @@ const test = real && {
 };
 const photo = !real?.shown
   ? ''
-  : `<section class="real"><h2>강릉의 실제 거리에서 찾은 간판</h2>
-<p>AI가 추천한 카페 ${e(real.x.sign)}입니다. 거리 사진과 이름만 넣었더니 간판 글자를 읽고 나머지를 회색으로 바꿨습니다.</p>
-<figure><img src="/real-lit.jpg" width="1280" height="853" loading="lazy" alt="회색 거리에서 ${e(real.x.sign)} 간판만 색이 남은 사진"></figure>
-<button type="button" id="real" class="line" data-real="${e(JSON.stringify(test))}">이 사진을 직접 읽혀 보기</button>
+  : `<section class="real"><h2>간판을 찾은 순간이 영상으로 남습니다</h2>
+<p>친구 휴대폰이 간판을 찾으면 4초 영상을 만듭니다. 친구는 그 영상을 보내 잘 찾았다고 알릴 수 있습니다. 보내기 전에는 휴대폰 밖으로 나가지 않습니다. 아래는 AI가 추천한 강릉 카페 ${e(real.x.sign)} 사진으로 만든 영상입니다.</p>
+<figure>${moment(`거리가 회색으로 바뀌고 ${e(real.x.sign)} 간판만 색이 남는 영상`)}</figure>
+<button type="button" id="real" class="line" data-real="${e(JSON.stringify(test))}">이 영상을 직접 만들어 보기</button>
 <p class="links"><a href="${questionOf(real.p)}">AI 답변 ${real.p.of}개 중 ${real.x.said}개가 추천, ${kday(WEEK)}까지 4주</a><a href="${shopOf(real.x)}">GenRank.com ${e(real.x.sign)}</a><a href="${real.photo}">사진: 최광모, 2016, CC0</a></p></section>`;
 
 // 센 결과는 /ko/facts/ 에 모으고, 여기에는 한 가지만 보여 준다
@@ -91,7 +91,7 @@ const news = !D.fresh.length
 const where = `<section class="where"><h2>AI가 추천한 가게의 간판 보기</h2>
 <div class="areas"><ul>${D.areas.map((a) => `<li><strong><b>${e(a.ko)}</b>${e(a.en)}</strong><a href="/${a.slug}/korean-food/">한식</a><a href="/${a.slug}/cafes/">카페</a></li>`).join('')}</ul></div></section>`;
 
-const footer = `<footer>출처: <a href="${questionOf(star.p)}">GenRank.com</a>, ${kday(WEEK)} 회차. <span id="held" hidden></span> AI 답변에 나온 횟수이며 품질 순위가 아닙니다. 주소, 층, 주변 가게: 소상공인시장진흥공단 상가 정보. 문을 닫은 곳이 늦게 빠질 수 있습니다. AI 도구로 만들었습니다. 간판 글자는 휴대폰 안에서 읽으며 사진을 어디로도 보내지 않습니다.</footer>`;
+const footer = `<footer>출처: <a href="${questionOf(star.p)}">GenRank.com</a>, ${kday(WEEK)} 회차. <span id="held" hidden></span> AI 답변에 나온 횟수이며 품질 순위가 아닙니다. 주소, 층, 주변 가게: 소상공인시장진흥공단 상가 정보. 문을 닫은 곳이 늦게 빠질 수 있습니다. AI 도구로 만들었습니다. 간판 글자는 휴대폰 안에서 읽습니다. 찾은 순간의 영상은 직접 보낼 때만 휴대폰 밖으로 나갑니다.</footer>`;
 
 export const korean = () =>
   head({

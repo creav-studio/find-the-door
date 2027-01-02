@@ -75,7 +75,8 @@ export function block({ sign, names, light, hint, label }) {
   const at = Math.floor(names.length * 0.35) + (sign.charCodeAt(0) % Math.max(1, Math.ceil(names.length * 0.3)));
   const all = [...names.slice(0, at), sign, ...names.slice(at)];
   const cells = all.map(
-    (n, i) => `<li class="c${(n.charCodeAt(0) + i) % 6}"${i === at ? ' data-you' : ''}>${e(n)}</li>`,
+    // 셋 중 둘은 흰색과 아이보리, 나머지는 거리에서 흔한 진한 간판
+    (n, i) => `<li class="c${i === at ? 3 : [4, 1, 0, 1, 4, 3, 1, 4, 5, 1, 4, 2, 1][i % 13]}"${i === at ? ' data-you' : ''}>${e(n)}</li>`,
   );
   return `<div class="block" data-sign="${e(sign)}">
 <ul lang="ko" aria-label="${e(label)}">${cells.join('')}</ul>

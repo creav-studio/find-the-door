@@ -17,7 +17,8 @@ const proofs = (list) => `<ul class="proof">${list.join('')}</ul>`;
 const why = `<section class="why">
 <h2>AI gave no address ${num(AROUND.named - AROUND.addr)} times out of ${num(AROUND.named)}</h2>
 ${hundred('One plate is one in a hundred times AI named a place. Filled: it also gave an address or a map link.')}
-<p>That is no address and no map link. ${AROUND.never} of the ${AROUND.seen} places here never got one since ${day(S.from)}. Half of them have ${AROUND.mid} or more other places within ${AROUND.r} metres, and ${AROUND.many} have 20 or more. So you can arrive and still not know which door it is.</p>
+<p>That is no address and no map link. ${AROUND.never} of the ${AROUND.seen} places here never got one since ${day(S.from)}. Half of them have ${AROUND.mid} or more other places within ${AROUND.r} metres, and ${AROUND.many} have 20 or more.</p>
+<p><b>${D.lost} places have both problems.</b> AI has never given an address for them, and 20 or more other names share the ${AROUND.r} metres around the door. You can arrive and still not know which door it is.</p>
 <p>AI named a place ${num(S.names)} times in all. We left out ${num(S.names - AROUND.named)} where the answer spells the name in a way we could not find again in its text.</p>
 ${
   quote

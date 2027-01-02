@@ -1,6 +1,7 @@
 // src/*.json 을 읽어 화면에 쓸 것만 고른다
 import fs from 'node:fs';
 import { roman } from '../src/roman.js';
+import { alike, nextDoor } from '../src/match.js';
 import { len } from './html.mjs';
 
 export const read = (f) => JSON.parse(fs.readFileSync('src/' + f, 'utf8'));
@@ -39,6 +40,36 @@ export function nearest(p, x) {
     .filter((v) => !seen.has(v.y.sign) && seen.add(v.y.sign));
 }
 
+// 보이면 거의 다 온 것으로 볼 이웃. 전국에 같은 이름이 있는 것은 collect/around.py 가 뺐고(only),
+// 여기서는 화면에 있는 가게와 그 이웃 가운데 100m 넘게 떨어진 곳의 비슷한 이름까지 뺀다
+export const landmarks = (() => {
+  const letters = (s) => [...new Set(s.replace(/[^가-힣A-Za-z]/g, '').toLowerCase())];
+  const index = new Map(); // 글자 → 그 글자가 든 이름과 그 이름이 있는 곳
+  const spots = new Map();
+  for (const p of PAGES)
+    for (const x of p.places)
+      for (const s of [x.sign, ...around(x).names]) {
+        if (!spots.has(s)) {
+          spots.set(s, []);
+          for (const c of letters(s)) index.set(c, [...(index.get(c) || []), s]);
+        }
+        spots.get(s).push(x);
+      }
+  const twins = new Map();
+  const same = (s) => {
+    if (!twins.has(s))
+      twins.set(
+        s,
+        [...new Set(letters(s).flatMap((c) => index.get(c)))].filter((o) => alike(o, s) >= 0.85),
+      );
+    return twins.get(s);
+  };
+  return (x) =>
+    around(x).only.filter(
+      (s) => s !== x.sign && nextDoor([s], [s], x.sign) && !same(s).some((o) => spots.get(o).some((y) => metres(x, y) > 100)),
+    );
+})();
+
 // 이름을 적는 곳에 보기로 보여 주는 가게
 const starPage = PAGES.find((p) => p.slug === 'seongsu' && p.kind === 'korean-food');
 export const star = { p: starPage, x: starPage.places[0] };
@@ -62,6 +93,9 @@ const hardest = PAGES.flatMap((p) => p.places.map((x) => ({ p, x, o: around(x) }
   .filter((v) => !unseen.has(v.x.sign) && unseen.add(v.x.sign));
 export const hidden = hardest.find((v) => v.o.named > 4) || hardest[0];
 export const hard = hardest.filter((v) => v !== hidden).slice(0, 5);
+
+// 한 번도 주소를 알려 주지 않았고 문 앞에 다른 이름이 20곳 넘게 있는 가게
+export const lost = Object.values(AROUND.each).filter((o) => o.named && !o.told && o.n >= 20).length;
 
 // 이름 벽: 지역마다 가장 많이 언급된 이름을 하나씩. 위에서 이야기한 가게(hidden)를 켜 둔다
 export const wall = (() => {
@@ -108,7 +142,7 @@ const realShop = realPage.places.find((x) => x.sign === '봉봉방앗간');
 export const real = realShop && {
   p: realPage,
   x: realShop,
-  shown: fs.existsSync('src/real-lit.jpg'),
+  shown: fs.existsSync('src/moment.mp4'),
   others: [...realShop.decoy, ...realPage.places.map((y) => y.sign)],
   photo:
     'https://commons.wikimedia.org/wiki/File:2016%EB%85%84_4%EC%9B%94_%EA%B0%95%EC%9B%90%EB%8F%84_%EA%B0%95%EB%A6%89%EC%8B%9C_%EB%B4%89%EB%B4%89%EB%B0%A9%EC%95%97%EA%B0%84_DSC00109.jpg',

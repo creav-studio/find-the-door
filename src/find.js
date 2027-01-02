@@ -1,5 +1,7 @@
 import { load, look } from './eye.js';
-import { isIt } from './match.js';
+import { exact, isIt, nextDoor } from './match.js';
+import { make } from './clip.js';
+import { pack } from './doors.js';
 import { name, look as lookUp } from './words.js';
 // 한국어 화면에서 열면 한국어로 말한다
 const w = (en, ko) => (document.documentElement.lang === 'ko' ? ko : en);
@@ -16,13 +18,15 @@ const V = E.querySelector('video'),
   L = E.querySelector('.told'),
   say = (t) => {
     M.textContent = t;
+    M.classList.toggle('near', t.startsWith(NEAR));
     L.hidden = true;
   };
+const NEAR = w('You are close.', '거의 다 왔습니다.');
 let run = 0,
   stream,
   P,
   O,
-  near = [], // 문 앞 이웃 이름. 읽은 글자가 여기에 더 가까우면 켜지 않는다
+  around50, // 문 앞 50m 의 이름(Promise). names: 읽은 글자가 더 가까우면 켜지 않는다, beside: 보이면 거의 다 왔다, lost: 못 받음, blind: 견줄 이름이 없음
   last;
 const stop = () => {
   run++;
@@ -73,11 +77,7 @@ const dim = (im) => {
   const v = Math.round(255 * Math.min(0.85, Math.max(0.42, 52 / (s / 256 + 1))));
   return `rgb(${v},${v},${v})`;
 };
-function paint(im, B, hit) {
-  C.width = im.width;
-  C.height = im.height;
-  const g = C.getContext('2d');
-  g.drawImage(im, 0, 0);
+const fade = (g, im) => {
   for (const [op, col] of [
     ['saturation', '#808080'],
     ['multiply', dim(im)],
@@ -87,13 +87,51 @@ function paint(im, B, hit) {
     g.fillRect(0, 0, im.width, im.height);
   }
   g.globalCompositeOperation = 'source-over';
+};
+// 켤 네모: 읽은 글자보다 조금 넓게
+const around = (im, hit) => {
+  const m = Math.min(hit.w, hit.h) * 0.12,
+    mx = hit.w > hit.h ? hit.h * 0.45 : m,
+    x = Math.max(0, hit.x - mx),
+    y = Math.max(0, hit.y - m);
+  return { x, y, w: Math.min(im.width - x, hit.w + 2 * mx), h: Math.min(im.height - y, hit.h + 2 * m) };
+};
+// 이웃 간판은 반쯤 밝히고 흰 테두리와 영문 이름을 붙인다. im 이 없으면(카메라 위) 테두리와 이름만
+function tag(g, size, B, im) {
+  const width = size.width,
+    s = Math.max(16, width / 32);
+  for (const n of B) {
+    if (!n.beside) continue;
+    const b = { ...around(size, n), beside: n.beside };
+    if (im) {
+      g.globalAlpha = 0.6;
+      g.drawImage(im, b.x, b.y, b.w, b.h, b.x, b.y, b.w, b.h);
+      g.globalAlpha = 1;
+    }
+    g.strokeStyle = '#fff';
+    g.lineWidth = s / 6;
+    g.strokeRect(b.x, b.y, b.w, b.h);
+    g.font = `600 ${s}px "IBM Plex Sans KR", sans-serif`;
+    g.textBaseline = 'top';
+    const t = name(b.beside),
+      w = g.measureText(t).width + s,
+      x = Math.max(0, Math.min(b.x, width - w)),
+      y = b.y > s * 1.6 ? b.y - s * 1.6 : b.y + b.h;
+    g.fillStyle = '#fff';
+    g.fillRect(x, y, w, s * 1.6);
+    g.fillStyle = '#1c2023';
+    g.fillText(t, x + s / 2, y + s * 0.25);
+  }
+}
+function paint(im, B, hit) {
+  C.width = im.width;
+  C.height = im.height;
+  const g = C.getContext('2d');
+  g.drawImage(im, 0, 0);
+  fade(g, im);
+  tag(g, im, B, im);
   if (hit) {
-    const m = Math.min(hit.w, hit.h) * 0.12,
-      mx = hit.w > hit.h ? hit.h * 0.45 : m,
-      x = Math.max(0, hit.x - mx),
-      y = Math.max(0, hit.y - m),
-      w = Math.min(im.width - x, hit.w + 2 * mx),
-      h = Math.min(im.height - y, hit.h + 2 * m);
+    const { x, y, w, h } = around(im, hit);
     g.drawImage(im, x, y, w, h, x, y, w, h);
     g.lineWidth = Math.max(5, im.width / 130);
     g.strokeStyle = '#ffd84a';
@@ -130,6 +168,7 @@ function trace(w, h, B) {
   g.strokeStyle = '#fff';
   g.lineWidth = Math.max(2, w / 400);
   for (const b of B) g.strokeRect(b.x, b.y, b.w, b.h);
+  tag(g, { width: w, height: h }, B);
   clearTimeout(wipe);
   wipe = setTimeout(() => {
     if (C.className === 'live') g.clearRect(0, 0, w, h);
@@ -137,7 +176,12 @@ function trace(w, h, B) {
 }
 async function check(im) {
   const B = await look(im).catch(() => look(im)); // 한 번은 다시 읽어 본다
-  return { B, hit: B.find((b) => isIt(b.reads, P.sign, [...O, ...near])) || null };
+  const { names, beside, lost, blind } = await around50; // 이웃 이름이 오기 전에는 켜지 않는다. 길어도 6초 안에 정해진다
+  // 비교할 이웃 이름이 없으면 찾는 이름이 그대로 읽힌 간판만 켠다
+  const hit = B.find((b) => blind ? exact(b.reads, P.sign) : isIt(b.reads, P.sign, [...O, ...names])) || null;
+  // 이웃은 거의 그대로 읽혔을 때만 알린다. 잘못 알리면 엉뚱한 골목에서 멈춘다
+  for (const b of B) if (b !== hit) b.beside = nextDoor(b.reads, beside, P.sign);
+  return { B, hit, by: B.find((b) => b.beside)?.beside, lost };
 }
 // 찾은 간판만 작게 잘라 알린다. 저장은 doors.js 가 이 휴대폰 안에 한다
 function tell(im, h) {
@@ -164,6 +208,71 @@ const named = () => {
     `GenRank.com AI 답변 ${P.of}개 중 ${P.said}개에 나옴, ${P.when}까지 4주`,
   );
 };
+const closeBy = (s) =>
+  w(
+    `${NEAR} ${name(s)} is registered within 50 metres of ${name(P.sign)}. Look around you.`,
+    `${NEAR} ${P.sign}에서 50m 안에 등록된 가게 ${s}의 간판이 보입니다.`,
+  );
+// 이웃 이름을 못 받았을 때 덧붙이는 말
+const noNames = () =>
+  w(
+    ' The names next door did not load, so we cannot say when you are close.',
+    ' 이웃 가게 이름을 받지 못해 가까이 왔는지는 알려 드리지 못합니다.',
+  );
+// 찾은 순간을 짧은 영상으로 만들어 두고, 단추를 눌러야 보낸다
+async function keep(im, B, hit, ...rest) {
+  const id = run,
+    grey = document.createElement('canvas');
+  grey.width = im.width;
+  grey.height = im.height;
+  const g = grey.getContext('2d');
+  g.drawImage(im, 0, 0);
+  fade(g, im);
+  btn([w('Making your clip', '영상을 만드는 중'), () => {}], ...rest);
+  R.firstChild.disabled = true;
+  const got = await make(
+    { im, grey, B, box: around(im, hit), sign: P.sign, name: name(P.sign) },
+    (c, h) => {
+      if (C.width !== c.width || C.height !== h) {
+        C.width = c.width;
+        C.height = h;
+      }
+      C.getContext('2d').drawImage(c, 0, 0);
+    },
+    () => id !== run || !E.open,
+  ).catch((e) => console.error('clip:', e.message));
+  grey.width = 0;
+  if (id !== run || !E.open) return;
+  paint(im, B, hit);
+  if (!got) {
+    M.textContent += w(' The clip could not be made on this browser.', ' 이 브라우저에서는 영상을 만들지 못했습니다.');
+    return btn(...rest);
+  }
+  const film = got.ext === 'mp4',
+    f = new File([got.blob], `find-the-door.${got.ext}`, { type: got.blob.type }),
+    url = new URL('/#doors=' + pack({ s: P.sign, u: P.u }), location.href).href,
+    text = `I found ${name(P.sign)} (${P.sign}) in Korea. Find it with your phone: ${url}`,
+    what = film ? w('clip', '영상') : w('picture', '사진');
+  const save = [
+      w(`Save this ${what}`, `이 ${what} 저장`),
+      () => {
+        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(f), download: f.name });
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 3e4);
+      },
+    ],
+    send = [
+      w(`Send this ${what}`, `이 ${what} 보내기`),
+      () =>
+        navigator.share({ files: [f], text }).catch((e) => {
+          if (e.name === 'AbortError' || id !== run) return;
+          // 앱 안의 브라우저처럼 보내기가 막힌 곳에서는 저장으로 바꿔 준다
+          M.textContent = w('It could not be sent from here. Save it instead.', '여기서는 보낼 수 없습니다. 대신 저장하세요.');
+          btn(save, ...rest);
+        }),
+    ];
+  btn(navigator.canShare?.({ files: [f], text }) ? send : save, ...rest);
+}
 const word = (n) => (n === 1 ? '1 sign' : n + ' signs');
 async function ready(id) {
   say(
@@ -204,8 +313,9 @@ const fail = (e) => {
   );
   btn([w('Try again', '다시 시도'), () => last()], CLOSE);
 };
-async function still(im, real) {
-  last = () => still(im, real);
+// from: 'mine' 내 사진, 'page' 화면에 실은 사진, 없으면 연습 그림
+async function still(im, from) {
+  last = () => still(im, from);
   stop();
   const id = run;
   paint(im, [], null);
@@ -214,25 +324,28 @@ async function still(im, real) {
     await ready(id);
     if (id !== run) return;
     say(w('Reading the signs.', '간판을 읽는 중입니다.'));
-    const { B, hit } = await check(im);
+    const { B, hit, by, lost } = await check(im);
     if (id !== run) return;
     paint(im, B, hit);
-    if (hit && real) tell(im, hit);
+    if (hit && from === 'mine') tell(im, hit);
     say(
       hit
         ? `${found()} ${w(`We read ${word(B.length)}.`, `글자가 있는 곳 ${B.length}군데를 읽었습니다.`)}`
-        : B.length
-          ? w(
-              `Not here. We read ${word(B.length)} and none is ${name(P.sign)}.`,
-              `이 사진에는 없습니다. ${B.length}군데를 읽었지만 ${P.sign} 간판은 없었습니다.`,
-            )
+        : by
+          ? closeBy(by)
+          : B.length
+            ? w(
+                `Not here. We read ${word(B.length)} and none is ${name(P.sign)}.`,
+                `이 사진에는 없습니다. ${B.length}군데를 읽었지만 ${P.sign} 간판은 없었습니다.`,
+              ) + (lost ? noNames() : '')
           : w(
               'No lettering found. Move closer or use a sharper photo.',
               '글자를 찾지 못했습니다. 더 가까이 가거나 선명한 사진을 쓰세요.',
             ),
     );
     if (hit) named();
-    btn(CAM, PHOTO, DRAWN, CLOSE);
+    if (hit && from) keep(im, B, hit, CAM, PHOTO, CLOSE);
+    else btn(CAM, PHOTO, DRAWN, CLOSE);
   } catch (e) {
     if (id === run) fail(e);
   }
@@ -250,8 +363,9 @@ async function camera() {
     ),
   );
   btn(CLOSE);
+  let mine;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({
+    mine = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 } },
       audio: false,
     });
@@ -267,10 +381,9 @@ async function camera() {
     }
     return;
   }
-  if (id !== run) {
-    stream.getTracks().forEach((t) => t.stop());
-    return;
-  }
+  // 허용을 늦게 눌러 이미 닫았거나 다시 연 뒤라면 이 카메라만 끈다
+  if (id !== run) return mine.getTracks().forEach((t) => t.stop());
+  stream = mine;
   V.srcObject = stream;
   try {
     await V.play();
@@ -278,22 +391,30 @@ async function camera() {
     say(w('Point at the signs across the street. Go slowly.', '길 건너 간판을 천천히 비추세요.'));
     btn(PHOTO, CLOSE);
     R.firstChild.className = '';
-    let quiet = 0;
+    let quiet = 0,
+      seen = '', // 방금 본 이웃. 몇 초 동안 안내를 남긴다
+      until = 0;
     while (id === run) {
       if (!V.videoWidth) {
         await new Promise((r) => setTimeout(r, 120));
         continue;
       }
       const im = shot(V, V.videoWidth, V.videoHeight),
-        { B, hit } = await check(im);
+        { B, hit, by, lost } = await check(im);
       if (id !== run) return;
+      if (B.length) quiet = 0;
+      if (by) {
+        if (by !== seen) navigator.vibrate?.(60);
+        seen = by;
+        until = performance.now() + 6000;
+      }
       if (hit) {
         // 막 들어온 순간에 멈추지 않게 조금 더 보고, 가장 크게 잡힌 화면을 고른다
         let best = { im, B, hit };
         say(w('I see it. Hold still.', '찾았습니다. 잠깐 그대로 계세요.'));
         trace(im.width, im.height, [hit]);
-        const until = performance.now() + 1600;
-        for (let k = 0; k < 4 && performance.now() < until; k++) {
+        const end = performance.now() + 1600;
+        for (let k = 0; k < 4 && performance.now() < end; k++) {
           await new Promise((r) => setTimeout(r, 200));
           if (id !== run) return;
           const m = shot(V, V.videoWidth, V.videoHeight),
@@ -307,25 +428,30 @@ async function camera() {
         named();
         tell(best.im, best.hit);
         stop();
-        btn([w('Keep looking', '계속 찾기'), camera], CLOSE);
+        keep(best.im, best.B, best.hit, [w('Keep looking', '계속 찾기'), camera], CLOSE);
         return;
       }
       trace(im.width, im.height, B);
       im.width = 0;
       say(
-        B.length
-          ? w(
-              `Read ${word(B.length)}. Not here yet, keep turning.`,
-              `${B.length}군데를 읽었습니다. 아직 없으니 천천히 더 돌려 보세요.`,
-            )
-          : ++quiet > 4
-            ? w('No lettering in view. Move closer to the signs.', '글자가 보이지 않습니다. 간판에 더 가까이 가세요.')
-            : w('Point at the signs across the street.', '길 건너 간판을 비추세요.'),
+        performance.now() < until
+          ? closeBy(seen)
+          : B.length
+            ? w(
+                `Read ${word(B.length)}. Not here yet, keep turning.`,
+                `${B.length}군데를 읽었습니다. 아직 없으니 천천히 더 돌려 보세요.`,
+              ) + (lost ? noNames() : '')
+            : ++quiet > 4
+              ? w('No lettering in view. Move closer to the signs.', '글자가 보이지 않습니다. 간판에 더 가까이 가세요.')
+              : w('Point at the signs across the street.', '길 건너 간판을 비추세요.'),
       );
       await new Promise((r) => setTimeout(r, 60));
     }
   } catch (e) {
-    if (id === run) fail(e);
+    if (id !== run) return;
+    stop(); // 읽지 못하면 카메라도 끈다
+    V.hidden = true;
+    fail(e);
   }
 }
 file.onchange = async () => {
@@ -334,7 +460,7 @@ file.onchange = async () => {
   if (!f) return;
   try {
     const b = await createImageBitmap(f);
-    still(shot(b, b.width, b.height), true);
+    still(shot(b, b.width, b.height), 'mine');
   } catch {
     say(w('That photo could not be opened. Try a JPG or PNG.', '사진을 열 수 없습니다. JPG나 PNG로 해 보세요.'));
   }
@@ -420,10 +546,10 @@ function street() {
 /** p: 찾는 가게, others: 화면에 있는 다른 이름, rivals: 문 앞 이웃 이름(Promise) */
 export async function open(p, others, now, rivals) {
   P = p;
-  near = [];
-  rivals?.then((list) => {
-    if (P === p) near = list.filter((x) => x !== p.sign);
-  });
+  around50 = Promise.resolve(rivals || { names: [], beside: [] }).then((r) => ({
+    ...r,
+    names: r.names.filter((x) => x !== p.sign),
+  }));
   O = [...new Set(others)].filter((x) => x !== p.sign);
   E.querySelector('.want strong').textContent = p.sign;
   const aim = E.querySelector('.aim b');
@@ -453,7 +579,7 @@ async function picture(u) {
     const r = await fetch(u);
     if (!r.ok) throw 0;
     const b = await createImageBitmap(await r.blob());
-    if (id === run) still(shot(b, b.width, b.height));
+    if (id === run) still(shot(b, b.width, b.height), 'page');
   } catch {
     if (id === run) {
       say(

@@ -36,3 +36,27 @@ export function isIt(reads, name, others = []) {
   }
   return best >= ([...name].length < 3 ? 0.8 : 0.68) ? best : 0;
 }
+/** 찾는 이름이 그대로 읽힌 간판인가. 비교할 이웃 이름이 없을 때는 이것만 믿는다 */
+export const exact = (reads, name) => reads.some((r) => jamo(r).join() === jamo(name).join());
+const plain = (s) => jamo(String(s).replace(/[0-9-]/g, ''));
+// 이웃 간판은 띄어 쓴 낱말이나 한 줄 전체가 그 이름일 때만 믿는다. 긴 이름의 일부가 같은 다른 가게를 막는다
+export const alike = (read, name) => {
+  const b = jamo(name);
+  return Math.max(
+    ...[...new Set([read, ...String(read).split(/\s+/)])].map((w) => {
+      // 전화번호는 떼고 비교하되, 숫자까지 이름인 가게는 그대로 맞으면 먼저 고른다
+      if (jamo(w).join() === b.join()) return 1;
+      const a = plain(w);
+      // 길이만으로도 0.85 가 될 수 없으면 비교하지 않는다
+      return Math.min(a.length, b.length) / Math.max(a.length, b.length) < 0.85 ? 0 : near(a, b) * 0.99;
+    }),
+  );
+};
+/** 읽은 글자에 가장 가까운 이웃. 찾는 이름에 더 가까우면 알리지 않는다 */
+export const nextDoor = (reads, beside, sign) => {
+  const own = Math.max(0, ...reads.map((r) => score(r, sign)));
+  const [a] = beside
+    .map((s) => [Math.max(0, ...reads.map((r) => alike(r, s))), s])
+    .sort((x, y) => y[0] - x[0]);
+  return a && a[0] >= 0.85 && a[0] > own ? a[1] : undefined;
+};

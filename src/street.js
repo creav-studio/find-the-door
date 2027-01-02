@@ -24,41 +24,13 @@ export function street(D, T) {
   };
   const clear = () => P.querySelectorAll('.tag').forEach((e) => e.remove());
 
-  // 읽은 간판마다 테두리와 읽은 글자를 붙인다
+  // 읽은 간판마다 테두리를 두른다
   const tag = (r) => {
-    const e = document.createElement('span'),
-      t = document.createElement('b');
+    const e = document.createElement('span');
     e.className = 'tag';
-    e.lang = 'ko';
     e.setAttribute('aria-hidden', 'true');
-    t.textContent = r.t;
-    e.append(t);
     at(e, r.b);
     P.append(e);
-    // 이름표는 사진 안에 다 보이게 옮기고, 다른 이름표와 겹치면 간판의 아래, 위, 옆을 차례로 써 본다. 다 겹치면 테두리만 남긴다
-    const S = F.getBoundingClientRect(),
-      q = e.getBoundingClientRect(),
-      W = t.offsetWidth,
-      H = t.offsetHeight,
-      used = [...P.querySelectorAll('.tag b')].filter((o) => o !== t).map((o) => o.getBoundingClientRect());
-    const fit = [
-      [0, 0],
-      [0, q.height - H],
-      [0, -H],
-      [0, q.height],
-      [q.width, 0],
-      [-W, 0],
-    ]
-      .map(([x, y]) => [
-        Math.min(Math.max(q.left + x, S.left + 4), S.right - W - 4),
-        Math.min(Math.max(q.top + y, S.top + 4), S.bottom - H - 4),
-      ])
-      .find(
-        ([x, y]) => !used.some((c) => x < c.right + 2 && c.left - 2 < x + W && y < c.bottom + 2 && c.top - 2 < y + H),
-      );
-    if (!fit) return t.remove();
-    t.style.left = fit[0] - q.left - 1 + 'px';
-    t.style.top = fit[1] - q.top + 'px';
   };
 
   // 읽은 간판 하나만 남기고 나머지 불을 끈다

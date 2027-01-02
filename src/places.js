@@ -1,4 +1,4 @@
-// 화면에 실은 가게 목록(첫 HTML 의 #all)과 문 앞 50m 의 이웃 이름(names.json)
+// 화면에 실은 가게 목록(첫 HTML 의 #all)과 문 앞 50m 의 이웃 이름(neighbours.json)
 import { roman } from './roman.js';
 import { name } from './words.js';
 
@@ -34,13 +34,16 @@ export const info = (d) => {
 // 찾는 이름과 헷갈릴 수 있는 이름: 목록에 있으면 그 문 앞의 이웃, 없으면 목록의 모든 가게
 let names;
 export const rivals = async (x) => {
-  if (!x.u) return shops.map((y) => y.s);
+  const all = { names: shops.map((y) => y.s), beside: [] };
+  if (!x.u) return all;
+  // 받지 못하면 목록의 모든 가게와 비교하고, 이웃 안내는 못 한다고 알린다
   try {
-    names ??= fetch('/names.json').then((r) => (r.ok ? r.json() : Promise.reject()));
-    return (await names)[x.u] || [];
+    names ??= fetch('/neighbours.json', { signal: AbortSignal.timeout(6000) }).then((r) => (r.ok ? r.json() : Promise.reject()));
+    const N = await names;
+    return { names: [...N[x.u][0]], beside: N[x.u][1] };
   } catch {
     names = null;
-    return shops.map((y) => y.s);
+    return { ...all, lost: true, blind: true };
   }
 };
 

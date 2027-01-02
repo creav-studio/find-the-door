@@ -1,5 +1,5 @@
 /* 어느 폭에서나 같은 것: 색, 글자, 단추, 간판. 배치는 phone.css(859px까지)와 wide.css(860px부터)에 있다.
-   간격은 4의 배수, 글자는 15·17·20·28·34. 노랑은 켜진 간판과 찾기 단추에만 쓴다. */
+   간격은 4의 배수, 글자는 15·17·20·28·34. 노랑은 켜진 간판과 가장 먼저 누를 단추에 쓴다. 보조 단추는 가는 테두리로 물러난다. */
 :root {
   --ink: #17201c;
   --dim: #55605a;
@@ -9,7 +9,9 @@
   --street: #1c2023;
   --off: #33393d;
   --pale: #c3cacd;
-  --glow: 0 0 56px 10px rgb(255 216 74 / 0.42); /* 켜진 간판에서 번지는 빛 */
+  --glow: 0 0 56px 10px rgb(255 216 74 / 0.42); /* 사진에서 켜진 간판의 빛 */
+  --soft: 0 0 24px rgb(255 216 74 / 0.18); /* 그린 간판의 빛은 약하게 */
+  --edge: #75807b; /* 보조 단추와 입력란의 가는 테두리. 흰 바탕과 3:1 이상 */
 }
 * {
   box-sizing: border-box;
@@ -97,8 +99,8 @@ button {
 .line {
   min-height: 52px;
   padding: 0 18px;
-  border: 2px solid currentColor;
-  font-weight: 600;
+  border: 1px solid var(--edge);
+  font-weight: 500;
 }
 .links {
   display: flex;
@@ -255,18 +257,6 @@ footer {
   pointer-events: none;
   outline: 1px solid #fff;
 }
-.tag b {
-  position: absolute;
-  left: 0;
-  top: 0;
-  background: #fff;
-  color: var(--ink);
-  font-size: 15px;
-  line-height: 1.25;
-  font-weight: 600;
-  padding: 0 4px;
-  white-space: nowrap;
-}
 .scan img:first-child {
   filter: brightness(0.5);
 }
@@ -419,7 +409,7 @@ footer {
 .pick #save {
   min-width: 76px;
   min-height: 48px;
-  border: 2px solid #fff;
+  border: 1px solid rgb(255 255 255 / 0.5);
   font-weight: 600;
 }
 .pick #save[aria-pressed='true'] {
@@ -468,6 +458,37 @@ footer {
   text-underline-offset: 3px;
 }
 
+/* 느림, 실패, 늦음, 새 회차: 평소보다 크고 밝게 알린다 */
+.state:is([data-is='slow'], [data-is='fail'], [data-is='held'], [data-is='late'], [data-is='new']) {
+  background: #fff;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-block: 6px;
+  font-size: 17px;
+}
+.state:not([data-is='ok'], [data-is='wait']) button {
+  border: 1px solid var(--edge);
+  padding: 0 16px;
+  text-decoration: none;
+}
+/* 목록에 없는 이름을 적었을 때 */
+#tip.none {
+  background: #fff;
+  color: var(--ink);
+  padding: 12px 16px;
+}
+#there {
+  margin: 4px 0 -4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  align-items: center;
+}
+#there a {
+  line-height: 44px;
+  text-underline-offset: 3px;
+}
+
 /* 이웃 간판 벽: 문 앞 50m 의 실제 이름들. 켜면 하나만 남는다 */
 .crowd {
   background: var(--street);
@@ -509,6 +530,25 @@ footer {
   white-space: nowrap;
   cursor: pointer;
 }
+.block .c0 {
+  background: #93292c;
+}
+.block .c1 {
+  background: #f4f2ec;
+}
+.block .c2 {
+  background: #2f5585;
+}
+.block .c3 {
+  background: #2b5f48;
+}
+.block .c4 {
+  background: #e0dacc;
+  color: #7d2a26;
+}
+.block .c5 {
+  background: #4b382e;
+}
 .block li:nth-child(5n + 2) {
   font-family: 'IBM Plex Sans KR', sans-serif;
   font-size: 17px;
@@ -537,7 +577,7 @@ footer {
 .block .lit [data-you] {
   background: var(--sign);
   color: #fff;
-  outline: 4px solid var(--lamp);
+  outline: 3px solid var(--lamp);
   outline-offset: 0;
   position: relative;
   z-index: 1;
@@ -576,11 +616,11 @@ footer {
   font-weight: 600;
 }
 .gift .soft {
-  border: 2px solid #fff;
+  border: 1px solid rgb(255 255 255 / 0.5);
 }
 .gift #take {
   min-height: 48px;
-  border: 1px solid #fff;
+  border: 0;
   font-weight: 400;
   font-size: 15px;
 }
@@ -591,8 +631,8 @@ footer {
   margin-top: 12px;
   min-height: 52px;
   padding: 0 18px;
-  border: 2px solid var(--ink);
-  font-weight: 600;
+  border: 1px solid var(--edge);
+  font-weight: 500;
 }
 .mine {
   margin-top: 16px;
@@ -649,8 +689,8 @@ footer {
 .mine button {
   min-height: 44px;
   padding: 0 12px;
-  border: 2px solid var(--ink);
-  font-weight: 600;
+  border: 1px solid var(--edge);
+  font-weight: 500;
 }
 .mine .rm {
   order: 1;
@@ -696,7 +736,7 @@ footer {
   font: inherit;
   height: 52px;
   padding: 0 12px;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--edge);
   border-radius: 0;
   background: #fff;
   color: var(--ink);
@@ -707,7 +747,7 @@ footer {
   min-width: 0;
   height: 52px;
   padding: 0 12px;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--edge);
   border-radius: 0;
   background: #fff;
   color: var(--ink);
@@ -720,10 +760,11 @@ footer {
 }
 
 /* 실제 사진, 새 이름, 지역 */
-.real img {
+.real video {
   display: block;
   width: 100%;
   height: auto;
+  max-width: 480px;
   background: #2b3034;
 }
 .real .line {
@@ -765,7 +806,7 @@ footer {
 .plate + a {
   font-weight: 600;
   text-decoration: none;
-  padding-top: 8px;
+  padding: 11px 0;
   line-height: 1.3;
 }
 .tiles span {
@@ -826,6 +867,7 @@ footer {
   max-width: 560px;
 }
 #send-form label {
+  font-size: 15px;
   font-weight: 600;
 }
 #kname {
@@ -833,7 +875,7 @@ footer {
   font-size: 20px;
   height: 56px;
   padding: 0 14px;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--edge);
   border-radius: 0;
   color: var(--ink);
   background: #fff;
@@ -843,7 +885,7 @@ footer {
   font: inherit;
   height: 52px;
   padding: 0 12px;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--edge);
   border-radius: 0;
   background: #fff;
   color: var(--ink);
@@ -879,7 +921,7 @@ footer {
 .ticket strong {
   font: 400 34px/1 'Black Han Sans';
   background: var(--sign);
-  outline: 4px solid var(--lamp);
+  outline: 3px solid var(--lamp);
   padding: 0.32em 0.5em 0.2em;
   white-space: nowrap;
   max-width: 100%;
@@ -1009,6 +1051,7 @@ footer {
 }
 .proof {
   margin-top: 16px;
+  color: var(--dim);
 }
 .proof li {
   padding: 14px 0;
@@ -1102,7 +1145,9 @@ footer {
   padding: 12px 0;
 }
 .door h1 {
-  font-size: 34px;
+  /* 영문 이름이 길면 휴대폰 폭에 맞춰 줄인다 */
+  font-size: min(34px, calc((100vw - 40px) / (var(--w) * 0.6)));
+  overflow-wrap: anywhere;
 }
 .one footer {
   border-top: 1px solid var(--line);
@@ -1121,8 +1166,8 @@ footer {
 .sign span {
   line-height: 1;
   background: var(--sign);
-  outline: 4px solid var(--lamp);
-  box-shadow: var(--glow);
+  outline: 3px solid var(--lamp);
+  box-shadow: var(--soft);
   padding: 0.3em 0.36em 0.18em;
 }
 .key {
@@ -1180,14 +1225,16 @@ footer {
 .do {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  gap: 0;
   margin-top: 8px;
 }
 .do > * {
   display: grid;
   place-items: center;
   min-height: 52px;
-  border: 2px solid var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  position: relative;
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
@@ -1198,6 +1245,19 @@ footer {
   grid-column: 1/-1;
   font-size: 17px;
   min-height: 60px;
+}
+.do > :not(.main) + *::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 1px;
+  background: var(--line);
+}
+.do .main {
+  border: 0;
+  font-weight: 600;
 }
 .do [aria-pressed='true'] {
   background: var(--ink);
@@ -1319,8 +1379,8 @@ dialog::backdrop {
 }
 .close {
   min-height: 52px;
-  border: 2px solid var(--ink);
-  font-weight: 600;
+  border: 1px solid var(--edge);
+  font-weight: 500;
 }
 
 /* 카메라로 찾는 화면: 어느 폭에서나 화면 전체를 쓴다 */
@@ -1352,8 +1412,8 @@ dialog::backdrop {
 .aim b {
   font: 400 min(72px, calc(66vw / var(--n, 3))) / 1 'Black Han Sans';
   background: var(--sign);
-  outline: 4px solid var(--lamp);
-  box-shadow: var(--glow);
+  outline: 3px solid var(--lamp);
+  box-shadow: var(--soft);
   padding: 0.3em 0.36em 0.18em;
   white-space: nowrap;
 }
@@ -1381,7 +1441,9 @@ dialog::backdrop {
 }
 .want {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  word-break: keep-all;
+  gap: 0 14px;
   align-items: baseline;
   margin: 0;
 }
@@ -1396,6 +1458,12 @@ dialog::backdrop {
 .msg {
   margin: 8px 0 0;
   min-height: 3em;
+}
+/* 이웃 간판을 읽어 거의 다 왔을 때 */
+.msg.near {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
 }
 .told {
   font-size: 15px;
@@ -1416,11 +1484,29 @@ dialog::backdrop {
 }
 .row button {
   min-height: 52px;
-  border: 2px solid #fff;
-  font-weight: 600;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  font-weight: 500;
 }
 .row .main {
   border-color: var(--lamp);
+  font-weight: 600;
+}
+/* 닫기는 글자만 둔다 */
+.row button:last-child:not(.main) {
+  border-color: transparent;
+  color: var(--pale);
+  font-weight: 400;
+}
+.row .main:only-child {
+  background: none;
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.5);
+  font-weight: 500;
+}
+/* 영상을 만드는 동안 */
+.row .main:disabled {
+  background: none;
+  color: var(--lamp);
 }
 /* 단추가 셋 이상이면 큰 단추를 한 줄로 */
 .row .main:not(:nth-last-child(-n + 2)),

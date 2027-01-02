@@ -31,6 +31,7 @@ function show(n, move) {
   const p = P[n];
   if (rows.length) {
     rows[n].append($('panel'));
+    $('panel').hidden = false;
     rows.forEach((r, k) => r.firstElementChild.setAttribute('aria-expanded', k === n));
     const s = document.createElement('span');
     s.lang = 'ko';
@@ -53,12 +54,17 @@ function show(n, move) {
     });
 }
 rows.forEach((r, n) => (r.firstElementChild.onclick = () => show(n, true)));
-addEventListener('resize', fit);
+addEventListener('resize', () => $('sign').clientWidth && fit());
 let names;
 const rivals = async (p) => {
-  if (D.around) return D.around;
-  names ??= fetch('/names.json').then((r) => r.json());
-  return names.then((n) => n[p.path] || []).catch(() => ((names = null), []));
+  names ??= fetch('/neighbours.json', { signal: AbortSignal.timeout(6000) }).then((r) => (r.ok ? r.json() : Promise.reject()));
+  try {
+    const N = await names;
+    return { names: N[p.path][0], beside: N[p.path][1] };
+  } catch {
+    names = null;
+    return { names: D.around || [], beside: [], lost: true, blind: !D.around };
+  }
 };
 const others = () => [...P.map((p) => p.sign), ...(D.near || []), ...P[i].decoy];
 const want = (p) => ({ ...p, u: p.path, of: D.of, src: D.src, when: D.when });
@@ -98,6 +104,6 @@ const at = P.findIndex((p) => {
     return false;
   }
 });
-show(at < 0 ? 0 : at, at > 0);
+if (at >= 0 || !rows.length) show(Math.max(0, at), at > 0);
 if (location.hash === '#practice') find(want(P[0]), others(), 'drawn');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

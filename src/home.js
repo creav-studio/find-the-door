@@ -1,4 +1,5 @@
 // 첫 화면: 간판 벽에서 누르거나 이름을 적으면 그 간판만 켜지고, 바로 카메라로 찾는다.
+import { sample } from './clip.js';
 import { name, floor, hue } from './words.js';
 import { open as find } from './find.js';
 import * as doors from './doors.js';
@@ -87,6 +88,7 @@ function match(v) {
 const typed = () => I.value.replace(/[^가-힣A-Za-z0-9 &.'+-]/g, '').trim();
 I.oninput = () => {
   say('');
+  $('tip').className = '';
   label();
   const m = match(I.value),
     s = typed();
@@ -96,8 +98,10 @@ I.oninput = () => {
   else if (m.length) {
     light(m[0]);
     say(`Looking for ${m[0].s}, ${name(m[0].s)} in ${m[0].en}.`);
-  } else if (plain(s).length > 2)
-    say('Not on our list in English. Paste the Korean name from your map app or booking.');
+  } else if (plain(s).length > 2) {
+    say(`No shop called “${s}” on our list. Paste its Korean name from your map app or booking, and the camera can still find it.`);
+    $('tip').className = 'none';
+  }
   $('hits').replaceChildren(
     ...(exact ? m : m.slice(1)).map((x) => {
       const b = el(
@@ -117,13 +121,13 @@ I.oninput = () => {
   );
 };
 const want = (x) => ({ sign: x.s, u: x.u, floor: x.floor, said: x.said, of: x.of, src: x.src, when: day(week) });
-const go = () => {
+const go = (x = now) => {
   I.blur();
   find(
-    want(now),
+    want(x),
     WALL.map((b) => b.dataset.s),
     true,
-    rivals(now),
+    rivals(x),
   );
 };
 $('go').onsubmit = (e) => {
@@ -140,7 +144,7 @@ $('go').onsubmit = (e) => {
   }
   go();
 };
-$('find').onclick = go;
+$('find').onclick = () => go();
 $('practice').onclick = () =>
   find(
     want(now),
@@ -315,7 +319,17 @@ if (S.length) {
         el('li', {}, ko('strong', d.s), ...(S.length > 1 ? [el('span', { textContent: name(d.s) })] : [])),
       ),
     );
-  light(info(S[0]));
+  const to = info(S[0]);
+  light(to);
+  // 같은 이름의 가게가 다른 지역에도 있어서 어느 지역의 몇 층인지 먼저 밝힌다
+  if (S.length === 1 && to.u)
+    $('there').append(
+      el('b', { textContent: [to.en, floor(to.floor)].filter(Boolean).join(', ') }),
+      el('a', { href: to.u, textContent: 'Address for a taxi' }),
+    );
+  else $('there').hidden = true;
+  // 갈 곳이 정해져 있으니 거리 사진 체험은 이웃 간판 다음으로 내린다
+  $('block').after(document.querySelector('.first'));
   if (meet.good(T)) {
     $('at').hidden = false;
     $('at').textContent = meet.when(T) + ', Korean time';
@@ -330,7 +344,7 @@ if (S.length) {
   $('gofind').textContent = `Find ${name(S[0].s)} with my camera`;
   $('gofind').onclick = () => {
     keep();
-    go();
+    go(to);
   };
   $('take').onclick = () => {
     keep();
@@ -391,7 +405,9 @@ addEventListener('hashchange', () => doors.sent().length && location.reload());
 blocks();
 check();
 // 적은 것이 없으면 사진 속 간판을 켜고, 이름을 적으면 카메라로 찾는다. 단추는 늘 하나다
-const label = () => ($('light').textContent = typed() && !show.sign(typed()) ? 'Find it' : 'Light it up');
+let lit = false;
+const label = () =>
+  ($('light').textContent = typed() && !show.sign(typed()) ? 'Find it' : lit ? 'Play again' : 'Light it up');
 const show = street(JSON.parse($('signs').textContent), {
   label: (n) => `Sign ${n}`,
   reading: 'Reading every sign in the street.',
@@ -399,7 +415,11 @@ const show = street(JSON.parse($('signs').textContent), {
   title: (s) => ['This one is ', ko('strong', s.ko), '.'],
   right: (s, t) => `You found it in ${t} ${t === 1 ? 'second' : 'seconds'}. Tap any other sign, or type your place.`,
   shown: (s) => `${s.en}${s.mean ? `, ${s.mean}` : ''}. Tap any other sign, or type your place.`,
-  done: () => (I.placeholder = 'English or 한국어'),
+  done: () => {
+    I.placeholder = 'English or 한국어';
+    lit = true;
+    label();
+  },
   hold: () => document.activeElement === I || !!I.value,
 });
 if ((navigator.languages || [navigator.language]).some((l) => /^ko/i.test(l))) $('kor').className = 'show';
@@ -407,3 +427,4 @@ list();
 mark();
 if ($('go').dataset.early) $('go').requestSubmit(); // 코드가 내려오기 전에 누른 경우
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+sample(document.getElementById('moment'));

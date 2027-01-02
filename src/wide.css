@@ -82,7 +82,7 @@
 
 .real {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 0 56px;
   grid-template-rows: auto auto auto 1fr;
 }

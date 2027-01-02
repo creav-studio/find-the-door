@@ -1,4 +1,5 @@
 // 한국어 화면: 외국인 친구의 휴대폰에서 간판이 어떻게 켜지는지 보고, 친구에게 가게 링크를 보낸다.
+import { sample } from './clip.js';
 import { street } from './street.js';
 import { name } from './words.js';
 import { open as find } from './find.js';
@@ -67,7 +68,7 @@ I.oninput = () => {
   ticket(ok ? s : I.placeholder);
   areas(s);
   if (ok) V.href = link(shop());
-  N.textContent = ok ? `친구 화면에 보이는 이름: ${name(s)}` : '간판에 적힌 한글 이름을 그대로 적으세요.';
+  N.textContent = ok ? '' : '간판에 적힌 한글 이름을 그대로 적으세요.';
 };
 Q.onchange = () => I.oninput();
 // 적는 대로 친구가 볼 간판을 보여 준다
@@ -193,3 +194,4 @@ try {
   };
 } catch {}
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+sample(document.getElementById('moment'));

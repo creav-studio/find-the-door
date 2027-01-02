@@ -76,6 +76,9 @@
 .real .line {
   width: 100%;
 }
+.home .real {
+  padding-bottom: 24px;
+}
 .areas ul {
   grid-template-columns: 1fr 1fr;
 }
@@ -147,4 +150,9 @@
   .four {
     grid-template-columns: 1fr 1fr 64px;
   }
+}
+
+/* 거리 사진과 입력란 사이 */
+#go {
+  margin-top: 4px;
 }
